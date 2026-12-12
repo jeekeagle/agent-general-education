@@ -39,10 +39,18 @@
   --ochre-line:#E8C4B2;
 
   /* 字体：全站统一霞鹜文楷，中英文由同一字体处理；
-     均保留系统楷体/宋体作为缺字与加载失败时的回落 */
+     均保留系统楷体/宋体作为缺字与加载失败时的回落。
+     --mono 的语义已改为「技术微文本」而非「等宽」：霞鹜文楷的
+     汉字全角 1000、数字统一 600（等宽数字），所以中文标签与
+     01–10 这类纯数字编号仍能纵向对齐，不必换字体；
+     只有拉丁字母宽度不等（A=690 / I=304 / M=855），
+     故纯拉丁处改用下面的 --code 真等宽。 */
   --sans:"LXGW WenKai","霞鹜文楷","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   --serif:"LXGW WenKai","霞鹜文楷","Songti SC","Source Han Serif SC","Noto Serif SC","SimSun",serif;
   --mono:"LXGW WenKai","霞鹜文楷","SF Mono","Cascadia Mono","JetBrains Mono","Consolas",monospace;
+  /* 真等宽：只用于键盘键帽这类要求字符宽度齐平的纯拉丁小元件。
+     不参与正文，也不引入额外字体文件（全部为系统内置）。 */
+  --code:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
 
   --w:1160px;
   --pad:44px;
@@ -100,8 +108,11 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-h
 .brand-logo{width:34px;height:34px;flex-shrink:0}
 .brand-txt{display:flex;flex-direction:column;line-height:1.25}
 .brand-txt b{font-size:15.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+/* 品牌副标题：全大写拉丁。保留楷体与中文标题同一调性，
+   但字距从 .12em 收到 .07em —— 楷体大写字母本身留白比黑体多，
+   再叠大正字距会散成孤立字母。 */
 .brand-txt span{
-  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;
   color:var(--ink-4);text-transform:uppercase;
 }
 
@@ -392,15 +403,22 @@ h1.hero-h1 .muted{color:var(--ink-3)}
 }
 .stat{padding:26px 24px 30px;border-right:1px solid #3A3E45;min-width:0}
 .stat:last-child{border-right:none}
+/* 40px 大号数字：字距从 -.045em 收到 -.01em。
+   负字距原本是为黑体的方正字形设计的，楷体的曲线字形在 40px 下
+   收得太紧会让 6/8 几乎相触、% 贴住 8；数字本身已等宽（统一 600），
+   不需要靠负字距来压缩宽度。 */
 .stat-n{
   font-family:var(--mono);font-size:40px;font-weight:700;
-  color:var(--ochre);line-height:1;letter-spacing:-.045em;
+  color:var(--ochre);line-height:1;letter-spacing:-.01em;
 }
-.stat-n small{font-size:18px;font-weight:600}
+.stat-n small{font-size:18px;font-weight:600;letter-spacing:0}
 .stat-l{font-size:13.5px;color:#9DA2AA;margin-top:13px;line-height:1.65}
+/* 数据来源：整段是英文文献引用，字距从 .06em 收到 .01em。
+   楷体的拉丁字母本身带书写斜势，再叠 0.06em 正字距会散成一片，
+   长串在 10.5px 下尤其难读；.01em 只留一点点呼吸，不破坏词的整体感。 */
 .src{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
-  color:#6E737B;margin-top:26px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.01em;
+  color:#6E737B;margin-top:26px;line-height:1.75;
 }
 
 /* 四象限 */
@@ -884,10 +902,13 @@ a.rd-chap-i:hover i{color:var(--ink-3)}
   margin-top:26px;padding-top:16px;border-top:1px solid var(--paper-line);
   font-size:11.5px;color:var(--ink-4);line-height:1.6;
 }
+/* 键帽：J / K / Esc 三个纯拉丁字符。楷体里 J=492、K=630、Esc 更宽，
+   并排时宽度参差；改真等宽后三只是同一格宽，视觉才像一排按键。 */
 .rd-keys kbd{
-  font-family:var(--mono);font-size:10.5px;
+  font-family:var(--code);font-size:10.5px;
   border:1px solid var(--paper-line);border-radius:3px;
   padding:1px 5px;color:var(--ink-3);background:var(--paper-soft);
+  display:inline-block;min-width:1.9em;text-align:center;
 }
 
 /* 右：正文 */
