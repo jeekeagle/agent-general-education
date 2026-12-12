@@ -8,6 +8,12 @@
 源稿目录默认 C:/Users/Lenovo/Downloads，输出到本文件所在目录。
 首页 index.html、全书脉络 book.html、资源页 resources.html 不在此生成，
 只有阅读页由本脚本产出，避免误伤手工排版的页面。
+
+产出两块：
+    read.html        全书画在一页，左侧是可展开的章节目录树，
+                     点章名展开该章小节，点小节直接滚到位置；
+    <slug>.html      旧的单章页 → 只留一个跳转桩，指回 read.html 对应锚点，
+                     保住外部链接与书签。
 """
 
 import html
@@ -295,6 +301,10 @@ def plain(text):
 # ---------------------------------------------------------------------------
 # 锚点
 # ---------------------------------------------------------------------------
+CN_NUM = {"一": "1", "二": "2", "三": "3", "四": "4", "五": "5",
+          "六": "6", "七": "7", "八": "8", "九": "9", "十": "10"}
+
+
 def make_id(text, used):
     t = plain(text).strip()
 
@@ -308,11 +318,17 @@ def make_id(text, used):
     if m:
         base = "s-" + m.group(1).replace(".", "")
     else:
+        # 编写指南里的「一、二、三」与「第一部分」
         m = re.match(r"^([一二三四五六七八九十]+)、", t)
         if m:
-            base = "s-p" + m.group(1)
+            base = "s-p" + CN_NUM.get(m.group(1), "x")
         else:
-            base = "s-" + re.sub(r"[^0-9a-zA-Z\u4e00-\u9fa5]", "", t)[:12]
+            m = re.match(r"^第([一二三四五六七八九十]+)部分", t)
+            if m:
+                base = "s-f" + CN_NUM.get(m.group(1), "x")
+            else:
+                # 兜底：非 ASCII 的 id 在 URL 片段里要转义，能避则避
+                base = "s-" + re.sub(r"[^0-9a-zA-Z\u4e00-\u9fa5]", "", t)[:12]
 
     cand, k = base, 2
     while cand in used:
@@ -321,7 +337,7 @@ def make_id(text, used):
     return cand
 
 
-def toc_label(text):
+def toc_label(text, maxlen=18):
     """侧栏条目：编号 + 冒号前的标题。"""
     t = plain(text).strip()
     if t.startswith("配套在线实践练习"):
@@ -331,9 +347,17 @@ def toc_label(text):
         if len(head) <= 22:
             t = head
     t = re.sub(r"（`?EXP-\d+`?）", "", t).strip()
-    if len(t) > 18:
-        t = t[:17] + "…"
+    # 侧栏里编号单独成列，标题里不再重复
+    t = re.sub(r"^\d+(?:\.\d+)+\s*", "", t).strip()
+    if len(t) > maxlen:
+        t = t[:maxlen - 1] + "…"
     return t
+
+
+def section_no(text):
+    """标题里的小节号：1.2.3 → "1.2.3"；没有编号的（本章小结）返回空串。"""
+    m = re.match(r"^(\d+(?:\.\d+)+)", plain(text).strip())
+    return m.group(1) if m else ""
 
 
 # ---------------------------------------------------------------------------
@@ -400,12 +424,20 @@ def render_fig(fname, alt):
 # 组装
 # ---------------------------------------------------------------------------
 def build_item(item, blocks):
-    """渲染正文，返回 (html, toc, first_id, char_count)。"""
-    # 标题锚点
+    """渲染正文，返回 (html, toc, char_count)。
+
+    toc 是 [{id, num, label, lv, children}]，lv=2 为节、lv=3 为其下小节，
+    直接喂给侧栏树。
+
+    锚点一律带篇目前缀（chapter-01-s-111）：全书现在放在同一页里，
+    各篇自带的 s-intro / s-sum / s-ref / s-exp 会互相撞车。
+    """
+    pre = item["slug"] + "-"
     used = set()
     for b in blocks:
         if b["t"] == "h" and b["lv"] in (2, 3):
             b["id"] = make_id(b["text"], used)
+            b["aid"] = pre + b["id"]
             used.add(b["id"])
 
     # 图挂载
@@ -445,7 +477,6 @@ def build_item(item, blocks):
 
     html_parts = []
     toc = []
-    first_id = None
     nchar = 0
     mode = None          # 'goal' / 'concept' / 'exp'
     pending_cap = None   # (no, title)
@@ -492,23 +523,28 @@ def build_item(item, blocks):
                 tag = m.group(0) if m else "实践练习"
                 mode = "exp"
                 html_parts.append(
-                    '<h2 id="s-exp">配套在线实践练习</h2>\n<div class="doc-note">\n'
-                    '<div class="doc-note-k">%s · 无代码</div>' % tag)
+                    '<h2 id="%s">配套在线实践练习</h2>\n<div class="doc-note">\n'
+                    '<div class="doc-note-k">%s · 无代码</div>' % (b["aid"], tag))
+                toc.append({"id": b["aid"], "num": "", "label": "配套在线实践练习",
+                            "lv": 2, "children": []})
                 continue
 
+            num = section_no(txt)
             if b["lv"] == 2:
-                if not first_id:
-                    first_id = b["id"]
-                html_parts.append('<h2 id="%s">%s</h2>' % (b["id"], inline(b["text"])))
-                toc.append((b["id"], toc_label(b["text"]), 2))
+                html_parts.append('<h2 id="%s">%s</h2>' % (b["aid"], inline(b["text"])))
+                toc.append({"id": b["aid"], "num": num,
+                            "label": toc_label(b["text"], 20), "lv": 2, "children": []})
             elif b["lv"] == 3:
-                if not first_id:
-                    first_id = b["id"]
-                html_parts.append('<h3 id="%s">%s</h3>' % (b["id"], inline(b["text"])))
+                html_parts.append('<h3 id="%s">%s</h3>' % (b["aid"], inline(b["text"])))
                 # 开篇导引排在第一个 h2 之前，视作一级
                 has_h2 = any(x["t"] == "h" and x["lv"] == 2
                              for x in blocks[:idx])
-                toc.append((b["id"], toc_label(b["text"]), 3 if has_h2 else 2))
+                node = {"id": b["aid"], "num": num, "label": toc_label(b["text"], 17),
+                        "lv": 3 if has_h2 else 2, "children": []}
+                if node["lv"] == 3 and toc and toc[-1]["lv"] == 2:
+                    toc[-1]["children"].append(node)
+                else:
+                    toc.append(node)
             continue
 
         if mode == "goal":
@@ -585,11 +621,7 @@ def build_item(item, blocks):
     if refs_open:
         html_parts.append("</ul>")
 
-    return "\n\n".join(html_parts), toc, first_id, nchar
-
-
-def head_title(item, h1_text):
-    return "%s · %s | 面向经管专业的智能体通识" % (item["name"], h1_text)
+    return "\n\n".join(html_parts), toc, nchar
 
 
 def page_h1(item, h1_raw):
@@ -636,7 +668,7 @@ TEMPLATE = """<!DOCTYPE html>
     </a>
     <div class="rd-progress"><i id="progressBar"></i></div>
     <div class="rd-top-r">
-      <span class="rd-state">{state}</span>
+      <span class="rd-state" id="rdState">{state}</span>
       <button class="rd-menu" id="rdMenu" type="button" aria-label="打开目录" aria-expanded="false">
         <em aria-hidden="true"></em> 目录
       </button>
@@ -652,11 +684,8 @@ TEMPLATE = """<!DOCTYPE html>
       <button class="rd-close" id="rdClose" type="button" aria-label="关闭目录">×</button>
     </div>
 
-    {toc_block}
-
-    <div class="rd-lbl" style="margin-top:30px;">全书</div>
-    <ul class="rd-chap">
-{books}
+    <ul class="sb" id="rdOut">
+{tree}
     </ul>
 
     <div class="rd-keys">
@@ -666,34 +695,19 @@ TEMPLATE = """<!DOCTYPE html>
 
   <div class="rd-scrim" id="rdScrim" hidden></div>
 
-  <main class="rd-main">
+  <main class="rd-main" id="rdMain">
     <nav class="rd-crumb" aria-label="位置">
-      <a href="index.html">首页</a><s>／</s><a href="book.html">全书脉络</a><s>／</s><span>{name}</span>
+      <a href="index.html">首页</a><s>／</s><a href="book.html">全书脉络</a><s>／</s><span>全稿</span>
     </nav>
 
-    <article class="doc">
+{parts}
 
-  <div class="doc-head">
-    <h1>{h1}</h1>
-    <div class="doc-meta">
-      <span class="m-book">《面向经管专业的智能体通识》</span>
-      <span class="m-facts"><i>约 {words} 字</i><i>阅读约 {mins} 分钟</i></span>
+    <div class="book-end">
+      <div class="book-end-k">全书完</div>
+      <p>十二章正文到此结束。配套课件、案例与作业将陆续放到
+        <a href="resources.html">课程资源</a>页，全书的结构与章节脉络见
+        <a href="book.html">全书脉络</a>。</p>
     </div>
-  </div>
-
-{body}
-
-  <div class="doc-end">
-    <div class="doc-end-k">{endk}</div>
-    <p>{endp}</p>
-  </div>
-
-    <nav class="doc-nav">
-      {prev}
-      {next}
-    </nav>
-
-    </article>
   </main>
 </div>
 
@@ -709,7 +723,7 @@ TEMPLATE = """<!DOCTYPE html>
       <span>《面向经管专业的智能体通识》</span>
     </div>
     <div class="foot-meta">
-      <span>{name} · 王益国 著</span>
+      <span>王益国 著 · 中国海洋大学管理学院</span>
       <a href="index.html">全部目录</a>
     </div>
   </div>
@@ -720,168 +734,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div class="figbox-hint">点击任意处关闭　·　Esc</div>
 </div>
 
-<script>
-(function(){{
-  'use strict';
-
-  var bar = document.getElementById('progressBar');
-  function upd(){{
-    if(!bar) return;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
-    bar.style.width = Math.min(100, Math.max(0, p)) + '%';
-  }}
-
-  var rd = document.getElementById('rd');
-  var menu = document.getElementById('rdMenu');
-  var close = document.getElementById('rdClose');
-  var scrim = document.getElementById('rdScrim');
-
-  function setDrawer(on){{
-    if(!rd) return;
-    rd.classList.toggle('open', on);
-    if(scrim) scrim.hidden = !on;
-    if(menu) menu.setAttribute('aria-expanded', on ? 'true' : 'false');
-    document.body.style.overflow = on ? 'hidden' : '';
-  }}
-  if(menu) menu.addEventListener('click', function(){{ setDrawer(!rd.classList.contains('open')); }});
-  if(close) close.addEventListener('click', function(){{ setDrawer(false); }});
-  if(scrim) scrim.addEventListener('click', function(){{ setDrawer(false); }});
-
-  var links = [];
-  var nodes = [];
-  var outList = document.getElementById('rdOut');
-  if(outList){{
-    links = [].slice.call(outList.querySelectorAll('a'));
-    nodes = links.map(function(a){{
-      return document.getElementById(a.getAttribute('href').slice(1));
-    }}).filter(Boolean);
-  }}
-
-  var active = null;
-
-  function mark(idx){{
-    var a = links[idx];
-    if(!a || a === active) return;
-    if(active) active.classList.remove('on');
-    a.classList.add('on');
-    active = a;
-    var side = document.getElementById('rdSide');
-    if(side && window.innerWidth > 1024){{
-      var at = a.offsetTop, ah = a.offsetHeight;
-      var st = side.scrollTop, sh = side.clientHeight;
-      if(at - 90 < st) side.scrollTop = Math.max(0, at - 90);
-      else if(at + ah + 90 > st + sh) side.scrollTop = at + ah + 90 - sh;
-    }}
-  }}
-
-  function sync(){{
-    upd();
-    if(!nodes.length) return;
-    var line = window.innerHeight * 0.28;
-    var idx = 0;
-    for(var i = 0; i < nodes.length; i++){{
-      if(nodes[i].getBoundingClientRect().top <= line) idx = i;
-    }}
-    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){{
-      idx = nodes.length - 1;
-    }}
-    mark(idx);
-  }}
-
-  document.addEventListener('click', function(e){{
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if(!a) return;
-    var id = a.getAttribute('href');
-    if(!id || id.length < 2) return;
-    var t = document.getElementById(id.slice(1));
-    if(!t) return;
-    e.preventDefault();
-    var idx = links.indexOf(a);
-    if(idx >= 0) mark(idx);
-    var top = t.getBoundingClientRect().top + window.scrollY - 78;
-    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    window.scrollTo({{ top: top, behavior: reduce ? 'auto' : 'smooth' }});
-    history.replaceState(null, '', id);
-    if(window.innerWidth <= 1024) setDrawer(false);
-  }});
-
-  document.addEventListener('keydown', function(e){{
-    if(e.metaKey || e.ctrlKey || e.altKey) return;
-    var tag = (e.target.tagName || '').toLowerCase();
-    if(tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
-    var k = e.key.toLowerCase();
-    if(k !== 'j' && k !== 'k') return;
-    if(!nodes.length) return;
-    var i = links.indexOf(active);
-    if(i < 0) i = 0;
-    var next = k === 'j' ? Math.min(nodes.length - 1, i + 1) : Math.max(0, i - 1);
-    if(next === i) return;
-    e.preventDefault();
-    var href = links[next].getAttribute('href');
-    var t = document.getElementById(href.slice(1));
-    if(!t) return;
-    mark(next);
-    var top = t.getBoundingClientRect().top + window.scrollY - 78;
-    window.scrollTo({{ top: top, behavior: 'smooth' }});
-    history.replaceState(null, '', href);
-  }});
-
-  window.addEventListener('scroll', sync, {{passive:true}});
-  window.addEventListener('resize', function(){{
-    if(window.innerWidth > 1024 && rd && rd.classList.contains('open')) setDrawer(false);
-    sync();
-  }});
-
-  function jump(id){{
-    var t = document.getElementById(id);
-    if(!t) return;
-    var root = document.documentElement;
-    var prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    var top = t.getBoundingClientRect().top + window.scrollY - 78;
-    window.scrollTo(0, top);
-    root.style.scrollBehavior = prev;
-  }}
-  window.addEventListener('load', function(){{
-    if(location.hash.length > 1) jump(location.hash.slice(1));
-    sync();
-  }});
-  if(location.hash.length > 1) jump(location.hash.slice(1));
-
-  /* 插图放大 */
-  var box = document.getElementById('figBox');
-  var boxImg = document.getElementById('figBoxImg');
-  function closeBox(){{
-    if(!box) return;
-    box.hidden = true;
-    document.body.style.overflow = '';
-  }}
-  if(box){{
-    box.addEventListener('click', closeBox);
-    document.addEventListener('keydown', function(e){{
-      if(e.key === 'Escape' && !box.hidden) closeBox();
-    }});
-  }}
-  document.addEventListener('click', function(e){{
-    var fig = e.target.closest && e.target.closest('.fig');
-    if(!fig || !box || !boxImg) return;
-    boxImg.src = fig.getAttribute('data-src');
-    boxImg.alt = fig.getAttribute('data-alt') || '';
-    box.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }});
-  document.addEventListener('keydown', function(e){{
-    if((e.key === 'Enter' || e.key === ' ') && e.target.classList &&
-       e.target.classList.contains('fig')){
-      e.preventDefault();
-      e.target.click();
-    }}
-  }});
-
-  sync();
-}})();
-</script>
+<script src="assets/reader.js" defer></script>
 
 </body>
 </html>
@@ -897,23 +750,108 @@ def fill(tpl, **kw):
     return tpl.replace("\x01", "{").replace("\x02", "}")
 
 
-def build_books_list(cur_slug):
+def num_tag(num):
+    """侧栏编号：1.2 / 1.2.3 单独成列，与标题分开排。"""
+    return "<em>%s</em>" % num if num else ""
+
+
+def build_tree(parts):
+    """侧栏目录树：一篇一行，展开后是该篇的节，再下一层是节下的小节。"""
+    caret = ('<span class="cv" aria-hidden="true">'
+             '<svg viewBox="0 0 12 12" width="12" height="12">'
+             '<path d="M4.4 2.6L7.8 6l-3.4 3.4" fill="none" stroke="currentColor" '
+             'stroke-width="1.4" stroke-linecap="square"/></svg></span>')
     out = []
-    for it in BOOK:
-        if it["slug"] == cur_slug:
-            out.append('<li><a class="rd-chap-i on" href="%s.html" aria-current="page">'
-                       '<i>%s</i><b>%s</b></a></li>'
-                       % (it["slug"], it["num"], html.escape(it["short"])))
-        else:
-            out.append('<li><a class="rd-chap-i" href="%s.html">'
-                       '<i>%s</i><b>%s</b></a></li>'
-                       % (it["slug"], it["num"], html.escape(it["short"])))
+    for p in parts:
+        it = p["item"]
+        pid = "p-" + it["slug"]
+        nodes = p["toc"]
+
+        out.append('<li class="sb-part%s" data-part="%s">'
+                   % ("" if nodes else " no-sub", pid))
+        out.append('  <a class="sb-hd" href="#%s"><i>%s</i><b>%s</b>%s</a>'
+                   % (pid, it["num"], html.escape(it["short"]),
+                      caret if nodes else ""))
+
+        if nodes:
+            out.append('  <ul class="sb-sub">')
+            for n in nodes:
+                out.append('    <li>')
+                out.append('      <a href="#%s">%s%s</a>'
+                           % (n["id"], num_tag(n["num"]), html.escape(n["label"])))
+                if n["children"]:
+                    out.append('      <ul class="sb-sub2">')
+                    for c in n["children"]:
+                        out.append('        <li><a href="#%s">%s%s</a></li>'
+                                   % (c["id"], num_tag(c["num"]),
+                                      html.escape(c["label"])))
+                    out.append('      </ul>')
+                out.append('    </li>')
+            out.append('  </ul>')
+
+        out.append("</li>")
     return "\n".join(out)
 
 
+def build_part(p):
+    """一篇的正文骨架：篇首（章号 + 大标题 + 字数）→ 正文 → 篇末标记。"""
+    it = p["item"]
+    words = int(round(p["nchar"] / 100.0)) * 100
+    mins = max(1, int(round(p["nchar"] / 400.0)))
+
+    return (
+        '<article class="part" id="p-%s">\n'
+        '  <div class="doc">\n\n'
+        '    <div class="part-hd">\n'
+        '      <div class="doc-kicker">%s</div>\n'
+        '      <h1>%s</h1>\n'
+        '      <div class="doc-meta">\n'
+        '        <span class="m-book">《面向经管专业的智能体通识》</span>\n'
+        '        <span class="m-facts"><i>约 %d 字</i><i>阅读约 %d 分钟</i></span>\n'
+        '      </div>\n'
+        '    </div>\n\n'
+        '%s\n\n'
+        '    <div class="part-end"><span>%s　完</span></div>\n\n'
+        '  </div>\n'
+        '</article>'
+        % (it["slug"], html.escape(it["name"]), p["h1"], words, mins,
+           p["body"], html.escape(it["name"]))
+    )
+
+
+STUB = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{name}｜面向经管专业的智能体通识</title>
+<link rel="canonical" href="read.html#{pid}">
+<meta name="robots" content="noindex">
+<script>
+/* 旧版单章页，只为接住外部链接与书签，落地到全书单页的对应锚点。
+   地址带小节哈希时（#s-112）要把篇目前缀补回去。 */
+location.replace(location.hash.length > 1
+  ? "read.html#{slug}-" + location.hash.slice(1)
+  : "read.html#{pid}");
+</script>
+<meta http-equiv="refresh" content="0;url=read.html#{pid}">
+<style>
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;background:#fff;color:#17191D;
+  font:16px/1.9 "LXGW WenKai","Songti SC","SimSun",serif}
+a{color:#C2410C;text-decoration:none;border-bottom:1px solid #E8C4B2}
+</style>
+</head>
+<body>
+<p>本篇已并入<a href="read.html#{pid}">全书单页阅读</a>，正在跳转。</p>
+</body>
+</html>
+"""
+
+
 def main():
-    total = 0
-    for i, item in enumerate(BOOK):
+    parts = []
+    for item in BOOK:
         path = os.path.join(SRC, item["f"])
         if not os.path.exists(path):
             print("缺文件：", path)
@@ -930,83 +868,43 @@ def main():
                 h1_raw = b["text"]
                 break
 
-        body, toc, first_id, nchar = build_item(item, blocks)
+        body, toc, nchar = build_item(item, blocks)
 
-        # 无标题的篇目（引言）补一个全文锚点
-        if not toc:
-            body = '<h2 id="s-full" class="sr-only">全文</h2>\n' + body
-            toc = [("s-full", "全文", 2)]
+        parts.append(dict(
+            item=item, body=body, toc=toc, nchar=nchar,
+            h1=page_h1(item, h1_raw) if h1_raw else item["short"],
+        ))
 
-        toc_html = []
-        for tid, label, lv in toc:
-            cls = ' class="lv3"' if lv == 3 else ""
-            toc_html.append('<li%s><a href="#%s">%s</a></li>'
-                            % (cls, tid, html.escape(label)))
+        print("%-12s %6d 字  %2d 条目录  %s"
+              % (item["slug"], nchar, len(toc), plain(h1_raw)[:30]))
 
-        # 只有一条（引言这种整篇无小标题的）就不必占一块目录
-        if len(toc_html) <= 1:
-            toc_block = ""
-        else:
-            toc_block = ('<div class="rd-lbl">本篇小节</div>\n'
-                         '    <ul class="rd-out" id="rdOut">\n%s\n    </ul>'
-                         % "\n".join(toc_html))
+    total = sum(p["nchar"] for p in parts)
+    desc = ("《面向经管专业的智能体通识》全书在线阅读。王益国著，"
+            "中国海洋大学管理学院。共 %d 篇，约 %.1f 万字。"
+            % (len(parts), total / 10000.0))
 
-        prev = BOOK[i - 1] if i > 0 else None
-        nxt = BOOK[i + 1] if i + 1 < len(BOOK) else None
+    out_html = fill(
+        TEMPLATE,
+        title="全书 · 在线阅读 | 面向经管专业的智能体通识",
+        desc=html.escape(desc, quote=True),
+        state="共 %d 篇 · 约 %.1f 万字" % (len(parts), total / 10000.0),
+        tree=build_tree(parts),
+        parts="\n\n".join(build_part(p) for p in parts),
+    )
 
-        prev_html = ('<a href="%s.html"><span aria-hidden="true">←</span> %s</a>'
-                     % (prev["slug"], html.escape(prev["name"]))) if prev \
-            else '<a href="index.html"><span aria-hidden="true">←</span> 返回首页</a>'
+    dst = os.path.join(OUT, "read.html")
+    with open(dst, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(out_html)
+    print("\nread.html   共 %d 字  %.0f KB" % (total, os.path.getsize(dst) / 1024.0))
 
-        next_html = ('<a class="nx" href="%s.html">%s · %s <span aria-hidden="true">→</span></a>'
-                     % (nxt["slug"], html.escape(nxt["name"]),
-                        html.escape(nxt["short"]))) if nxt \
-            else '<a class="nx disabled" href="#" aria-disabled="true">全书十二章　完</a>'
-
-        if nxt:
-            endk = "本篇完" if item["num"] in ("00", "—") else "本章完"
-            endp = ('接下来是%s《%s》。回到<a href="index.html">书页首页</a>可以查看全书目录。'
-                    % (html.escape(nxt["name"]), html.escape(nxt["short"])))
-        else:
-            endk = "全书完"
-            endp = ('十二章正文到此处结束。全书配套的课件、案例与作业会陆续放到'
-                    '<a href="resources.html">课程资源</a>页。')
-
-        words = int(round(nchar / 100.0)) * 100
-        mins = max(1, int(round(nchar / 400.0)))
-
-        title_h1 = page_h1(item, h1_raw) if h1_raw else item["short"]
-        desc = "%s《%s》全文。%s" % (item["name"], plain(h1_raw),
-                                    "王益国著，中国海洋大学管理学院。")
-
-        out_html = fill(
-            TEMPLATE,
-            title=head_title(item, plain(h1_raw) or item["short"]),
-            desc=html.escape(desc, quote=True),
-            state="%s · 已成稿" % item["name"],
-            toc_block=toc_block,
-            books=build_books_list(item["slug"]),
-            name=html.escape(item["name"]),
-            h1=title_h1,
-            words=words,
-            mins=mins,
-            body=body,
-            endk=endk,
-            endp=endp,
-            prev=prev_html,
-            next=next_html,
-        )
-
-        dst = os.path.join(OUT, item["slug"] + ".html")
-        with open(dst, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(out_html)
-
-        total += 1
-        print("%-14s %6d 字  %2d 节  %5.1f KB  %s"
-              % (item["slug"], nchar, len(toc),
-                 os.path.getsize(dst) / 1024.0, plain(h1_raw)[:26]))
-
-    print("\n共生成 %d 个页面。" % total)
+    for p in parts:
+        it = p["item"]
+        stub = fill(STUB, name=html.escape(it["name"]), slug=it["slug"],
+                    pid="p-" + it["slug"])
+        with open(os.path.join(OUT, it["slug"] + ".html"), "w",
+                  encoding="utf-8", newline="\n") as fh:
+            fh.write(stub)
+    print("旧地址跳转桩 %d 个。" % len(parts))
 
 
 if __name__ == "__main__":

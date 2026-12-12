@@ -16,10 +16,12 @@
 index.html            首页：门面（书名 + 一句主张 + 书封 + 铁律 + 十二章清单 + 资源预告 + 作者）
 book.html             全书脉络：坐标图 / 五步分工 / 商业证据 / 四象限
 resources.html        课程资源：课件 / 案例 / 作业 / 平台（接口页）
-preface.html          引言（整篇无小标题，侧栏不出「本篇小节」）
-guide.html            编写说明与阅读指南
-chapter-01..12.html   十二章阅读页（左侧小节目录 + 右侧正文，共约 13 万字）
-build.py              书稿构建脚本：Markdown → 上面 14 个阅读页
+read.html             全书阅读页：十三章全稿一页到底，左侧可展开的章节目录树（约 13.5 万字）
+preface.html          旧地址跳转桩 → read.html#p-preface
+guide.html            旧地址跳转桩 → read.html#p-guide
+chapter-01..12.html   旧地址跳转桩 → read.html#p-chapter-NN
+build.py              书稿构建脚本：Markdown → read.html + 14 个跳转桩
+assets/reader.js      阅读页脚本：目录树展开 / 滚动同步 / 进度条 / 插图放大
 assets/fig/*.svg      前三章配图，15 张 16:9 矢量图（1280×720）
 assets/system.css     设计系统（变量、字体、顶栏、通用组件、阅读页版式、插图）
 assets/site.css       三种新页面的专属版式（首页 / 全书 / 资源），不含设计系统
@@ -27,7 +29,7 @@ assets/favicon.svg    Logo 图标
 direction-approved.md 设计方向决策记录
 ```
 
-**阅读页全部由 `build.py` 生成，不要手改。** 手改会在下次构建时被覆盖。
+**`read.html` 与 14 个跳转桩全部由 `build.py` 生成，不要手改。** 手改会在下次构建时被覆盖。
 
 **分工原则**：`system.css` 只管设计系统与阅读页，`site.css` 只管首页/全书/资源三种版式。改版式时按此边界改，阅读页不必回归测试。
 
@@ -63,12 +65,12 @@ direction-approved.md 设计方向决策记录
 
 ```bash
 cd agent-book-site
-python build.py          # 重新生成 14 个阅读页
+python build.py          # 重新生成 read.html 与 14 个跳转桩
 ```
 
 `build.py` 里有两张表决定产出：
 
-**`BOOK`** —— 顺序即阅读顺序。每项含源文件名、输出 `slug`、侧栏编号、篇名、侧栏短名。加一章就在这里加一行，导航、侧栏「全书」列表、上下页链接会一起更新。
+**`BOOK`** —— 顺序即阅读顺序。每项含源文件名、`slug`、侧栏编号、篇名、侧栏短名。加一章就在这里加一行，侧栏目录树、锚点前缀、篇序会一起更新。
 
 **`FIG`** —— 图挂在哪。两种锚点：
 
@@ -90,7 +92,9 @@ python build.py          # 重新生成 14 个阅读页
 | `## 配套在线实践练习（EXP-0N）` | `.doc-note` 框，`EXP-0N` 进小标签 |
 | `### 参考文献` 下连续的 `[n] …` 段落 | 合并成一个 `.refs` 悬挂缩进列表 |
 
-**锚点命名**：`1.1.1` → `s-111`；`开篇导引` → `s-intro`；`本章小结` → `s-sum`；`参考文献` → `s-ref-l`（其余见 `FIXED_ID`）。侧栏条目自动取「编号 + 冒号前的标题」，超 18 字截断。
+**锚点命名**：`1.1.1` → `s-111`；`开篇导引` → `s-intro`；`本章小结` → `s-sum`；`参考文献` → `s-ref-l`（其余见 `FIXED_ID`）。**输出时统一加篇目前缀**——`chapter-01-s-111`、`preface-s-full`——因为全书画在一页，各篇自带的 `s-intro` / `s-sum` 会撞 id。`FIG` 表里仍写不带前缀的短锚点，前缀在渲染时补。
+
+**侧栏条目**：节取「编号 + 冒号前标题」，超 20 字截断；小节超 17 字截断。编号单独成一列（`1.2.3` 与标题分开排），标题里不再重复编号。
 
 **插图版式**：图是 1280×720 整版图，正文栏 706px 装不住它按 1280 设计的字号。桌面端让 `.fig` 向两侧各破 48px（到 796px，左侧栏间 56px gap 兜得住），窄屏回落满栏；图下一条「点击放大」，点开进 `.figbox` 按视口铺满——矢量图放到整屏仍然锐利。
 
@@ -162,19 +166,23 @@ pyftsubset LXGWWenKai-Regular.ttf --text-file=chars.txt \
 
 **课程资源 `resources.html`**：接口页。页头 + 整理说明条 + 2×2 资源卡（`.res-grid`）。
 
-**阅读页 `preface` / `guide` / `chapter-01..12`**：同一个模板生成，两栏。
+**阅读页 `read.html`**：全书一页到底，左侧是可展开的目录树，两栏。
 
 | 区域 | 类名 | 行为 |
 |---|---|---|
-| 顶栏 | `.rd-top` | 书标 + 阅读进度线 + 篇名状态；窄屏出现「目录」按钮 |
-| 左栏 | `.rd-side` | 粘顶常驻，独立滚动；三段：本篇小节 → 全书十四篇 → 快捷键 |
-| 小节清单 | `.rd-out` | 由标题自动生成，h2 一级、h3 加 `.lv3`；滚动自动高亮；只有一条时整块不输出 |
-| 全书 | `.rd-chap` | 十四篇全部是 `<a class="rd-chap-i">`，当前篇加 `on` |
-| 正文 | `.rd-main` | 706px；顶栏偏移 78px，标题用 `scroll-margin-top:84px` |
-| 插图 | `.fig` | 桌面端向两侧各破 48px（796px 宽）；点击进 `.figbox` 按视口铺满 |
+| 顶栏 | `.rd-top` | 书标 + 全书阅读进度线 + 当前篇名；窄屏出现「目录」按钮 |
+| 左栏 | `.rd-side` | 粘顶常驻，独立滚动；目录树 + 快捷键提示 |
+| 目录树 | `.sb` / `.sb-part` | 十四篇各一行，带箭头；点开只展开这一篇（节 `.sb-sub` → 小节 `.sb-sub2`）。手风琴式，当前篇由脚本自动展开，其余收起 |
+| 章名行 | `.sb-hd` | `编号 + 短名 + 箭头`；当前篇 `.on` 加赭橙底、编号转赭橙、箭头 `-90°` 旋转成朝下 |
+| 正文 | `.rd-main` | 706px；每篇一个 `<article class="part" id="p-<slug>">` |
+| 篇首 | `.part-hd` | 赭橙短发线 + 篇名小标 + 大标题 + 字数时长；上一篇之后有一条通栏细线切章 |
+| 篇末 | `.part-end` | 细线夹一行「第 N 章　完」 |
+| 插图 | `.fig` | 桌面端向两侧各破 48px（802px 宽，距侧栏 8px）；点击进 `.figbox` 按视口铺满 |
 | 抽屉遮罩 | `.rd-scrim` | ≤1024px 时启用，点遮罩 / Esc / 点小节均收起 |
 
 键盘：`J` 下一节、`K` 上一节、`Esc` 收起目录；插图可 Tab 聚焦后回车放大。
+
+**为什么是一页而不是十四章**：分页时侧栏只能显示当前章的小节，读到哪里要重新找位置，章与章之间也得整页重载。合成一页后目录树是完整的，点章展开、点小节直接滚过去，浏览器 Ctrl+F 能搜全书，打印也天然是整本。
 
 **站点导航固定为四项**：首页 / 全书 / 课程资源 / 开始阅读。新增页面时同步改四个页面的 `.nav` 与页脚 `.foot-meta`，否则会出现断链。
 
@@ -197,7 +205,8 @@ python -m http.server 8000
 ## 排版验证的九个坑
 
 **1. 别用截图判断滚动位置**
-headless 里滚动后截图会全白（sticky 元素不重绘）。改用注入脚本 + `--dump-dom` 读 `window.scrollY` 和 `getBoundingClientRect().top`。
+URL 里带 `#片段` 直接截图会得到一张纯白图——不是 sticky 不重绘，任何高度的页面都一样（已用最小用例复现）。绕法是写个外层探针页，把目标页塞进同源 iframe，由外层算好位置再 `contentWindow.scrollTo`。
+另外 `html{scroll-behavior:smooth}` 在 `--virtual-time-budget` 下动画不推进，外层 `scrollTo` 会停在半路（只滚了 90px），探针里要先把 `documentElement.style.scrollBehavior` 临时改成 `auto`。
 
 **2. `scroll-behavior` 会污染 `behavior:'auto'`**
 `html` 上设了 `smooth` 后，`scrollTo({behavior:'auto'})` 依然是平滑滚动，而首屏的平滑会被浏览器丢弃。带锚点直达必须先临时把 `documentElement.style.scrollBehavior` 置为 `auto`。
