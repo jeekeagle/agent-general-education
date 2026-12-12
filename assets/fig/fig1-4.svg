@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s4-shadow" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <marker id="s4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="24" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="41.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 1 章 第 4 图</text>
+            <text x="64" y="84" font-size="26" font-weight="700" fill="#0F172A">图 1-4 生产率 J 曲线：通用技术落地的先蹲后跳规律</text>
+            <text x="64" y="110" font-size="14" fill="#64748B">理解企业引入智能体初期账面效率短暂下滑的经济学成因，建立长期投入耐心</text>
+            <line x1="64" y1="128" x2="1216" y2="128" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 主坐标系卡片 (y=150 to 562) -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="150" width="1152" height="412" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+            <!-- 原有基准水平虚线 -->
+            <line x1="168" y1="382" x2="1156" y2="382" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>
+            <text x="154" y="387" text-anchor="end" font-size="12.5" fill="#64748B">原有基准线</text>
+
+            <!-- 坐标轴 -->
+            <line x1="168" y1="504" x2="168" y2="188" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#s4-arrow)"/>
+            <line x1="168" y1="504" x2="1164" y2="504" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#s4-arrow)"/>
+            <text x="154" y="198" text-anchor="end" font-size="14" font-weight="700" fill="#1E3A5F">账面效率</text>
+            <text x="1164" y="534" text-anchor="end" font-size="14" font-weight="700" fill="#1E3A5F">时间演进</text>
+
+            <!-- 低谷淡红阴影 -->
+            <path d="M 192 382 C 290 382, 340 472, 466 468 C 566 464, 622 414, 678 382 Z" fill="#FEF2F2"/>
+
+            <!-- 平滑深海蓝 J 曲线 -->
+            <path d="M 192 382 C 290 382, 340 472, 466 468 C 588 464, 686 364, 824 274 C 928 208, 1026 196, 1118 188" fill="none" stroke="#004B87" stroke-width="4.2" stroke-linecap="round"/>
+
+            <!-- 三个关键节点 -->
+            <circle cx="458" cy="468" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="678" cy="382" r="7" fill="#1E3A5F" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="964" cy="212" r="7" fill="#004B87" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="678" y="364" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E3A5F">盈亏平衡拐点</text>
+
+            <!-- 标注卡片 1：前期低谷（红色卡片） -->
+            <line x1="406" y1="312" x2="454" y2="458" stroke="#FCA5A5" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <rect x="228" y="192" width="356" height="120" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6" filter="url(#s4-shadow)"/>
+            <rect x="248" y="210" width="96" height="22" rx="11" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+            <text x="296" y="225" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">前期低谷 · 先蹲</text>
+            <text x="248" y="254" font-size="15.5" font-weight="700" fill="#0F172A">前期投入与磨合低谷</text>
+            <text x="248" y="278" font-size="13" fill="#475569">
+              <tspan x="248" dy="0">流程重构、文档清理、员工培训与试错成本</tspan>
+              <tspan x="248" dy="20">集中发生，短期账面效率反而短暂下滑</tspan>
+            </text>
+
+            <!-- 标注卡片 2：复利跃升（深海蓝卡片） -->
+            <line x1="922" y1="362" x2="962" y2="222" stroke="#004B87" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <rect x="742" y="362" width="388" height="120" rx="10" fill="#FFFFFF" stroke="#004B87" stroke-width="1.6" filter="url(#s4-shadow)"/>
+            <rect x="762" y="380" width="96" height="22" rx="11" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1"/>
+            <text x="810" y="395" text-anchor="middle" font-size="11.5" font-weight="700" fill="#004B87">复利跃升 · 后跳</text>
+            <text x="762" y="424" font-size="15.5" font-weight="700" fill="#0F172A">配套成熟后的复利跃升</text>
+            <text x="762" y="448" font-size="13" fill="#334155">
+              <tspan x="762" dy="0">任务规约、单一事实来源知识库与人机分工</tspan>
+              <tspan x="762" dy="20">全部理顺后，长尾覆盖与规模效率持续释放</tspan>
+            </text>
+          </g>
+
+          <!-- 底部文献与管理启示条 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="582" width="1152" height="60" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <rect x="88" y="598" width="174" height="28" rx="14" fill="#004B87"/>
+            <text x="175" y="616.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFFFFF">Brynjolfsson et al., 2021</text>
+            <text x="282" y="618" font-size="15.5" font-weight="600" fill="#0F172A">重大通用技术落地初期隐性改造成本先于收益发生，管理者切忌只盯首月报表而半路叫停。</text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="666" x2="1216" y2="666" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="694" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="694" text-anchor="end" font-size="12" fill="#64748B">第 1 章 管理的坐标 · 图 1-4</text>
+          </g>
+        </svg>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-2-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s25-shadow" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="22" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="39.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 2 章 第 5 图</text>
+            <text x="64" y="82" font-size="26" font-weight="700" fill="#0F172A">图 2-5 企业业务智能化准备度四维体检雷达与行动矩阵</text>
+            <text x="64" y="108" font-size="14" fill="#64748B">先体检、再立项：从数据、流程、接口与权责四个维度评估落地条件，避免盲目试错</text>
+            <line x1="64" y1="124" x2="1216" y2="124" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 左侧：四维精密雷达图面板 (x=64, y=148, w=560, h=426) -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="148" width="560" height="426" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s25-shadow)"/>
+
+            <!-- 雷达中心 cx=344, cy=352, 最大半径 R=130 (5分) -->
+            <!-- 4 层同心菱形刻度网格 (2, 3, 4, 5分 -> 52, 78, 104, 130) -->
+            <polygon points="344,222 474,352 344,482 214,352" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+            <polygon points="344,248 448,352 344,456 240,352" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+            <polygon points="344,274 422,352 344,430 266,352" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+            <polygon points="344,300 396,352 344,404 292,352" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+            <!-- 四条主轴 -->
+            <line x1="344" y1="222" x2="344" y2="482" stroke="#CBD5E1" stroke-width="1.2"/>
+            <line x1="214" y1="352" x2="474" y2="352" stroke="#CBD5E1" stroke-width="1.2"/>
+
+            <!-- 刻度数字 -->
+            <text x="350" y="234" font-size="10.5" fill="#94A3B8">5</text>
+            <text x="350" y="260" font-size="10.5" fill="#94A3B8">4</text>
+            <text x="350" y="286" font-size="10.5" fill="#94A3B8">3</text>
+            <text x="350" y="312" font-size="10.5" fill="#94A3B8">2</text>
+
+            <!-- 曲线 1：就绪标杆线（4.5分 -> r=117，青绿色虚线） -->
+            <polygon points="344,235 461,352 344,469 227,352" fill="#0F766E" fill-opacity="0.10" stroke="#0F766E" stroke-width="2" stroke-dasharray="6,4"/>
+            <circle cx="344" cy="235" r="4" fill="#0F766E"/>
+            <circle cx="461" cy="352" r="4" fill="#0F766E"/>
+            <circle cx="344" cy="469" r="4" fill="#0F766E"/>
+            <circle cx="227" cy="352" r="4" fill="#0F766E"/>
+
+            <!-- 曲线 2：典型短板企业（数据2.1->55, 流程2.6->68, 接口1.7->44, 权责3.3->86，红色实线） -->
+            <polygon points="344,297 412,352 344,396 258,352" fill="#B91C1C" fill-opacity="0.16" stroke="#B91C1C" stroke-width="2.2"/>
+            <circle cx="344" cy="297" r="4.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="412" cy="352" r="4.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="344" cy="396" r="4.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="258" cy="352" r="4.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+            <!-- 四个维度主轴标注 -->
+            <text x="344" y="198" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">1. 数据洁净与唯一性</text>
+            <text x="484" y="348" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">2. 流程标准化</text>
+            <text x="484" y="366" text-anchor="start" font-size="12" fill="#64748B">规则清晰程度</text>
+            <text x="344" y="508" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">3. 系统接口开放度</text>
+            <text x="204" y="348" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A">4. 权责与审批</text>
+            <text x="204" y="366" text-anchor="end" font-size="12" fill="#64748B">组织配合清晰度</text>
+
+            <!-- 雷达图例 -->
+            <line x1="126" y1="546" x2="156" y2="546" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="5,3"/>
+            <text x="164" y="550.5" font-size="12.5" font-weight="600" fill="#0F766E">就绪标杆线（4.5 分）</text>
+            <line x1="340" y1="546" x2="370" y2="546" stroke="#B91C1C" stroke-width="2.4"/>
+            <text x="378" y="550.5" font-size="12.5" font-weight="600" fill="#B91C1C">典型短板企业（数据/接口偏弱）</text>
+          </g>
+
+          <!-- 右侧：红黄绿三灯诊断行动卡片 (x=648, w=568) -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <!-- 绿灯卡片 -->
+            <rect x="648" y="148" width="568" height="130" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6" filter="url(#s25-shadow)"/>
+            <rect x="648" y="148" width="10" height="130" rx="4" fill="#0F766E"/>
+            <rect x="678" y="168" width="166" height="28" rx="14" fill="#0F766E"/>
+            <text x="761" y="186.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">16–20 分 · 绿灯就绪区</text>
+            <text x="678" y="224" font-size="14.5" font-weight="700" fill="#0F172A">推荐动作：稳步启动业务试点</text>
+            <text x="678" y="250" font-size="13.5" fill="#334155">直接启动单智能体或固定工作流业务试点，配齐最小权限与安全护栏。</text>
+
+            <!-- 黄灯卡片 -->
+            <rect x="648" y="296" width="568" height="130" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6" filter="url(#s25-shadow)"/>
+            <rect x="648" y="296" width="10" height="130" rx="4" fill="#B45309"/>
+            <rect x="678" y="316" width="166" height="28" rx="14" fill="#B45309"/>
+            <text x="761" y="334.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">10–15 分 · 黄灯补课区</text>
+            <text x="678" y="372" font-size="14.5" font-weight="700" fill="#0F172A">推荐动作：局部清理、人工把关</text>
+            <text x="678" y="398" font-size="13.5" fill="#334155">先清理历史文档、确立单一事实来源，局部用对话助手或副驾驶提效。</text>
+
+            <!-- 红灯卡片 -->
+            <rect x="648" y="444" width="568" height="130" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6" filter="url(#s25-shadow)"/>
+            <rect x="648" y="444" width="10" height="130" rx="4" fill="#B91C1C"/>
+            <rect x="678" y="464" width="174" height="28" rx="14" fill="#B91C1C"/>
+            <text x="765" y="482.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">10 分以下 · 红灯暂缓区</text>
+            <text x="678" y="520" font-size="14.5" font-weight="700" fill="#0F172A">推荐动作：坚决暂缓盲目采购</text>
+            <text x="678" y="546" font-size="13.5" fill="#334155">暂缓上线复杂智能体，优先补齐信息化留痕与跨部门数字化流程地基。</text>
+          </g>
+
+          <!-- 底部升华横幅 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="592" width="1152" height="52" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="640" y="623" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">
+              对应 EXP-02 实战工具：把有限预算精准花在最薄弱的短板维度上，拒绝为了追热点而硬上系统。
+            </text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="664" x2="1216" y2="664" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="692" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="692" text-anchor="end" font-size="12" fill="#64748B">第 2 章 企业的演进 · 图 2-5</text>
+          </g>
+        </svg>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四章 · 第 4 章 能力边界与可信使用 | 面向经管专业的智能体通识</title>
+<meta name="description" content="第四章《第 4 章 能力边界与可信使用》全文。王益国著，中国海洋大学管理学院。">
+<meta name="author" content="王益国">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/wenkai-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+</head>
+<body>
+
+<header class="rd-top">
+  <div class="rd-top-in">
+    <a class="rd-brand" href="index.html">
+      <svg class="rd-brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M7 5v29h29" stroke="#17191D" stroke-width="2.4" stroke-linecap="square"/>
+        <circle cx="15" cy="26" r="2.8" fill="#17191D"/>
+        <circle cx="22.5" cy="20.5" r="2.8" fill="#17191D"/>
+        <circle cx="31" cy="13.5" r="3.8" fill="#C2410C"/>
+      </svg>
+      <span class="rd-brand-txt">面向经管专业的智能体通识</span>
+    </a>
+    <div class="rd-progress"><i id="progressBar"></i></div>
+    <div class="rd-top-r">
+      <span class="rd-state">第四章 · 已成稿</span>
+      <button class="rd-menu" id="rdMenu" type="button" aria-label="打开目录" aria-expanded="false">
+        <em aria-hidden="true"></em> 目录
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="rd" id="rd">
+
+  <aside class="rd-side" id="rdSide" aria-label="全书目录">
+    <div class="rd-side-h">
+      <span>目 录</span>
+      <button class="rd-close" id="rdClose" type="button" aria-label="关闭目录">×</button>
+    </div>
+
+    <div class="rd-lbl">本篇小节</div>
+    <ul class="rd-out" id="rdOut">
+<li><a href="#s-intro">开篇导引</a></li>
+<li><a href="#s-41">4.1 为什么会一本正经地犯错</a></li>
+<li class="lv3"><a href="#s-411">4.1.1 幻觉的本质</a></li>
+<li class="lv3"><a href="#s-412">4.1.2 真实司法判例</a></li>
+<li class="lv3"><a href="#s-413">4.1.3 长文本里的盲区</a></li>
+<li><a href="#s-42">4.2 为什么演示像天才、实战常翻车</a></li>
+<li class="lv3"><a href="#s-421">4.2.1 单轮问答与多步执行的落差</a></li>
+<li class="lv3"><a href="#s-422">4.2.2 一道简单的乘法账</a></li>
+<li class="lv3"><a href="#s-423">4.2.3 用管理常识跨过可靠性鸿沟</a></li>
+<li><a href="#s-43">4.3 从防出错到用得稳</a></li>
+<li class="lv3"><a href="#s-431">4.3.1 硬币的另一面</a></li>
+<li class="lv3"><a href="#s-432">4.3.2 实用管理工具</a></li>
+<li class="lv3"><a href="#s-433">4.3.3 落地把关机制</a></li>
+<li class="lv3"><a href="#s-434">4.3.4 承上启下</a></li>
+<li><a href="#s-sum">本章小结</a></li>
+<li><a href="#s-ref">延伸阅读与参考文献</a></li>
+<li class="lv3"><a href="#s-ref-r">延伸阅读推荐</a></li>
+<li class="lv3"><a href="#s-ref-l">参考文献</a></li>
+<li><a href="#s-ask">思考与讨论题</a></li>
+    </ul>
+
+    <div class="rd-lbl" style="margin-top:30px;">全书</div>
+    <ul class="rd-chap">
+<li><a class="rd-chap-i" href="preface.html"><i>00</i><b>当机器开始分担思考</b></a></li>
+<li><a class="rd-chap-i" href="guide.html"><i>—</i><b>本书怎么教、怎么读</b></a></li>
+<li><a class="rd-chap-i" href="chapter-01.html"><i>01</i><b>管理的坐标</b></a></li>
+<li><a class="rd-chap-i" href="chapter-02.html"><i>02</i><b>企业的演进</b></a></li>
+<li><a class="rd-chap-i" href="chapter-03.html"><i>03</i><b>穿透技术本质</b></a></li>
+<li><a class="rd-chap-i on" href="chapter-04.html" aria-current="page"><i>04</i><b>能力边界与可信使用</b></a></li>
+<li><a class="rd-chap-i" href="chapter-05.html"><i>05</i><b>单智能体的构造</b></a></li>
+<li><a class="rd-chap-i" href="chapter-06.html"><i>06</i><b>从单体到协同</b></a></li>
+<li><a class="rd-chap-i" href="chapter-07.html"><i>07</i><b>目标设定与任务委托</b></a></li>
+<li><a class="rd-chap-i" href="chapter-08.html"><i>08</i><b>上下文与知识治理</b></a></li>
+<li><a class="rd-chap-i" href="chapter-09.html"><i>09</i><b>验收、评估与安全护栏</b></a></li>
+<li><a class="rd-chap-i" href="chapter-10.html"><i>10</i><b>职能部门落地（一）</b></a></li>
+<li><a class="rd-chap-i" href="chapter-11.html"><i>11</i><b>职能部门落地（二）</b></a></li>
+<li><a class="rd-chap-i" href="chapter-12.html"><i>12</i><b>企业级治理与实战</b></a></li>
+    </ul>
+
+    <div class="rd-keys">
+      <kbd>J</kbd><kbd>K</kbd> 上下节　<kbd>Esc</kbd> 收起目录
+    </div>
+  </aside>
+
+  <div class="rd-scrim" id="rdScrim" hidden></div>
+
+  <main class="rd-main">
+    <nav class="rd-crumb" aria-label="位置">
+      <a href="index.html">首页</a><s>／</s><a href="book.html">全书脉络</a><s>／</s><span>第四章</span>
+    </nav>
+
+    <article class="doc">
+
+  <div class="doc-head">
+    <h1>能力边界与可信使用</h1>
+    <div class="doc-meta">
+      <span class="m-book">《面向经管专业的智能体通识》</span>
+      <span class="m-facts"><i>约 11700 字</i><i>阅读约 29 分钟</i></span>
+    </div>
+  </div>
+
+<div class="doc-note">
+<div class="doc-note-k">本章学习目标</div>
+<p style="font-family:inherit;font-size:15px;color:var(--ink-2);margin-bottom:12px;">学完本章后，你应该能够：</p>
+
+<ol><li>结合概率推理与有损压缩机理，说清大语言模型为什么会产生幻觉，以及为什么在阅读超长文档时容易漏掉中间页码的关键信息。</li><li>用简单的乘法算术账解释多步骤任务的误差放大规律，理解为什么单轮问答表现惊艳的系统在复杂流程中却容易出错，并掌握阻断误差传递的管理办法。</li><li>辩证认识幻觉与创造力的同源关系，摆脱对人工智能的盲目信任或全盘排斥，建立按任务属性匹配使用方式的成熟心态。</li><li>运用分级可信使用四象限表与日常五步核查清单，为自己的专业学习或企业具体岗位制定安全、高效的人机核验规范。</li></ol>
+</div>
+
+<div class="doc-note" style="background:var(--paper-soft);">
+<div class="doc-note-k">本章核心概念</div>
+<div class="concepts" style="margin-bottom:0"><span>幻觉（Hallucination）</span><span>上下文窗口</span><span>长文本注意力衰减</span><span>误差放大效应</span><span>分级可信使用</span><span>交叉核验</span></div>
+</div>
+
+<h3 id="s-intro">开篇导引</h3>
+
+<h2 id="s-41">4.1 为什么会一本正经地犯错：幻觉与长文本遗漏</h2>
+
+<p>第 3 章我们已经拆解了大语言模型的底层运行方式：它不是拥有严谨逻辑的电子大脑，而是一个经过海量文本有损压缩的概率预测系统。看懂了这一层，你就能明白，它平时最让人头疼的两个毛病——一本正经地编造事实，以及读长文档时漏掉中间细节——并不是程序出了漏洞，而是由它的工作方式直接决定的。</p>
+
+<h3 id="s-411">4.1.1 幻觉的本质：顺着语感补全，而不是存心撒谎</h3>
+
+<p>在人工智能研究与管理实践中，模型生成看起来流畅合理、实际上却违背事实或凭空捏造内容的现象，被称为<strong>幻觉（Hallucination）</strong>（Ji et al., 2023）。</p>
+
+<p>用日常经验来理解幻觉，最容易产生的一个误解是把模型拟人化，以为它像一个爱面子的员工，不懂装懂、存心撒谎。事实上，模型脑子里根本没有真与假的事实核查表，也没有诚实或撒谎的动机。</p>
+
+<p>回顾第 3 章讲过的词元概率接龙：当你向模型提问时，它干的唯一一件事，就是计算在当前上文之后，接哪几个字最符合人类语言的统计规律。再结合特德·姜的有损压缩隐喻，模型把海量互联网文本压缩进参数里时，只记住了大致的轮廓和规律，早就丢掉了大量冷门、精确的细节。</p>
+
+<p>于是，当你问它一个它没有见过、或者被压缩模糊了的问题——比如某家非上市公司去年的具体营收，或者某位学者是否写过某篇冷门论文——它手里没有高清档案可查。但它经过长期训练，核心任务就是把话顺畅地接下去。于是，它会顺着语言习惯，把记忆里零碎的学者姓名、常见论文标题和真实期刊名无缝拼接在一起，生成一段语法完美、语气笃定、读起来毫无破绽的假信息。</p>
+
+<p>换句话说，<strong>模型产生幻觉，不是因为它偶尔失常，而是因为它在不知道答案的时候，依然忠实地执行了概率接龙的任务。</strong></p>
+
+<h3 id="s-412">4.1.2 真实司法判例：马塔诉阿维安卡航空案的警示</h3>
+
+<p>模型用极其自信的语气编造事实，在严肃的商业和法律场合会酿成多大的祸？2023 年发生在纽约联邦法院的一起真实案件——<strong>马塔诉阿维安卡航空案（*Mata v. Avianca, Inc.*）</strong>，给全球所有专业人士敲响了警钟（United States District Court for the Southern District of New York, 2023）。</p>
+
+<p>案情的经过发人深省。一位名叫史蒂文·施瓦茨（Steven A. Schwartz）、执业超过三十年的资深律师，代理一名乘客起诉哥伦比亚阿维安卡航空公司。在起草提交给联邦法院的法律辩护意见书时，为了寻找支持己方立场的过往司法判例，这位老律师尝试使用大语言模型帮自己做案例检索。</p>
+
+<p>模型响应得非常迅速，一口气给出了六个支持他观点的过往法院判例，里面不仅有完整的原告被告姓名、精确的案件编号、审理法院名称，还附上了大段措辞极其专业、引经据典的法官判决原文。</p>
+
+<p>客观地说，这位老律师一开始并不是完全没有防备之心。在把辩护状提交给法庭之前，他心里也有点犯嘀咕，于是专门在对话框里追问了模型一句：你刚才给我的这些案例，都是真实存在的吗？模型毫不犹豫、语气极其坚定地回复他说：是的，这些案例都是真实存在的，你可以在威科法律数据库和律商联讯等正规法律数据库里查到。看到模型答得如此笃定，老律师彻底放下了戒心，没有去外部数据库核对原文，便直接把这六个判例写进了正式的法庭文件。</p>
+
+<p>结果可想而知。对方律师和审理此案的联邦法官在专业法律数据库里翻了个底朝天，根本找不到这六个判例的任何踪影。经法庭质询，真相水落石出——六个判例全部是大语言模型顺着法律文书的语感凭空编造出来的。2023 年 6 月，主审法官裁定，施瓦茨及其同事和所在律所因未经核实向法庭提交虚假引文、且在发现疑点后未能及时纠正，合计被处以 5,000 美元罚款，并责令他们向名字被模型虚构引用的各位无辜法官发出书面致歉通知。</p>
+
+<p>这起真实的司法处罚案例，为每一位经管学生和职场人确立了两条不可动摇的使用铁律：</p>
+
+<p>第一，<strong>模型的自信语气与内容的真假毫无关系</strong>。人类说谎时往往会眼神闪烁、语气犹豫，但大语言模型无论是在复述一条公认的真理，还是在编造一个子虚乌有的判例，它的行文流畅度和笃定语气完全一模一样。绝不能凭它说得像模像样就轻信结论。</p>
+
+<p>第二，<strong>绝不能让同一个模型自己证明自己没有出错</strong>。这在管理学和企业内控中，对应的正是极其经典的<strong>不相容岗位分离原则</strong>——就像财务管理中绝不允许出纳既管现金又自己审计账目一样，你问一个刚编出假判例的模型刚才那段话是不是真的，它大概率只会顺着上文的语境继续自信地替自己圆谎。核验事实的唯一可靠办法，是跳出当前对话框，回到外部权威数据库或原始文件进行独立查证。</p>
+
+<h3 id="s-413">4.1.3 长文本里的盲区：上下文窗口与中间信息遗漏</h3>
+
+<p>读到这里，聪明的读者可能会立刻想到一个对策：既然模型靠模糊记忆容易编造事实，那我干脆不让它凭空背诵，而是把几十页的财报、合同或规章制度原文全部粘贴进对话框，让它照着原文读，这样总不会出错了吧？</p>
+
+<p>把原始材料直接交到模型手里，确实能大幅压低凭空编造的概率。但现实使用中，另一个隐蔽的短板很快就会暴露出来——<strong>读长文件时容易漏掉藏在中间的重点</strong>。</p>
+
+<p>要理解这个现象，先要认识一个日常使用中经常碰到的概念——<strong>上下文窗口（Context Window）</strong>。你可以把上下文窗口想象成模型面前那张办公桌的桌面大小。你发给它的背景资料、提问要求以及它刚刚回复的历史对话，都必须摊开摆在这张桌面上，它才能同时看见。桌面面积是有限的，一旦你塞进去的字数超过了桌面上限，最早放上去的资料就会被挤掉桌子，模型也就彻底忘了前面说过什么。</p>
+
+<p>近年来，各大厂商不断把这张桌面做大，很多模型已经宣称一次可以装下十几万甚至上百万字。那么，只要资料能全部摆上桌面，模型就能把每一页都看得同样仔细吗？</p>
+
+<p>斯坦福大学、加州大学伯克利分校等机构的研究团队发表了一项极具影响力的实证研究，给出了否定的答案。研究者在大量长文档里，把回答问题所需的关键信息分别藏在文档的开头、正中间和末尾三个位置，测试主流大语言模型的提取准确率。结果发现，模型对长文档的关注度呈现出一道明显的 U 形曲线：当关键信息位于文档开头或末尾时，模型的准确率很高；而当同一条信息被埋在文档正中间时，模型的准确率出现了大幅滑坡。研究者将这一现象命名为<strong>中间迷失（Lost in the Middle）</strong>，也就是<strong>长文本注意力衰减</strong>（Liu et al., 2024）。</p>
+
+<p>其实，这个规律用人类自己的阅读体验一想就懂。假设期末考试前，老师塞给你一本两百页的厚讲义，让你半小时内快速翻完并合上书背重点。绝大多数人记住的都是最先翻开的前二十页和临交卷前刚扫过的最后二十页，夹在正中间第 100 页的那条细微规定，十有八九会看漏。模型虽然阅读速度比人快得多，但在面对海量信息同时涌入时，同样会出现中间注意力稀释的问题。</p>
+
+<p>认清了桌面大小和中间盲区，我们在日常学习和企业办公中，立刻就能养成两条非常管用的防漏习惯：</p>
+
+<ul><li><strong>把最核心的要求和红线放在开头或结尾</strong>。当你给智能体交代一项包含大量背景材料的复杂任务时，千万不要把最关键的禁忌条件埋在几千字背景说明的正中间，而是单独拎出来放在最前面或最后一句加以强调。</li><li><strong>超长文档化整为零，分段读完再汇总</strong>。面对上百页的上市公司年报、招股书或大型标书，不要贪图省事一股脑全扔进对话框让它一句话总结，而是按章节拆分成几段，让它逐章提炼要点和关键数字，确认无遗漏后再做全局综合。</li></ul>
+
+<h2 id="s-42">4.2 为什么演示像天才、实战常翻车：多步任务的误差放大</h2>
+
+<p>解决了单次阅读和回答的问题后，我们把视线从普通对话框移向能够自主连续干活的智能体。在很多公开演示视频里，智能体看起来无所不能，可一旦真正部署到企业日常业务里，让它连续跑完一长串步骤，结果却常常不尽如人意。这背后的原因，不需要懂任何高深算法，用一道简单的中学乘法题就能算得明明白白。</p>
+
+<h3 id="s-421">4.2.1 单轮问答与多步执行的落差</h3>
+
+<p>平时自己在电脑上向大语言模型提一个孤立的小问题——比如帮我把这封英文客户邮件翻译成中文，或者把这段会议记录整理成三条要点——成功率通常非常高，十次里有九次以上都能让你满意。</p>
+
+<p>可一旦进入真实的业务流程，事情就很少是一步就能办完的。回顾第 1 章提到的采购异常处理，或者一家电商公司的客户售后退款流程，一件完整的工作往往由一连串环环相扣的步骤组成：第一步识别客户邮件里的订单号，第二步去订单系统查询发货与签收时间，第三步对照售后制度判断符不符合退货条件，第四步计算应退金额，第五步起草回复邮件，第六步登记进售后台账。</p>
+
+<p>每一步单独拿出来看，智能体似乎都能做得挺像样；但把这六步甚至十步串成一条全自动链条，让它无人值守地一路跑到底，企业很快就会发现：隔三岔五就会冒出一单离谱的错账或答非所问的回复。</p>
+
+<h3 id="s-422">4.2.2 一道简单的乘法账：误差如何滚成雪球</h3>
+
+<p>为什么单步表现这么优秀，连起来跑却频频翻车？这是因为在串联流程中，只要后一步依赖前一步的结果，每一步哪怕只有极微小的失误率，也会像滚雪球一样不断累积放大——在系统可靠性分析中，这就是<strong>误差放大效应</strong>。</p>
+
+<p>我们可以用一道最朴素的乘法题来算一笔账。假设你部署了一套非常出色的智能体，它独立完成每一个步骤的准确率已经高达 <strong>95%</strong>（也就是说，平均每干 20 次小活，只失误 1 次，听起来已经相当靠谱）。现在，我们看看当它需要连续自主走完不同数量的步骤时，整件事从头到尾全部做对的概率还剩多少（见表 4-1）。</p>
+
+<div class="tbl-wrap">
+<div class="tbl-cap">表 4-1　多步骤串联任务的整体成功率测算（假设单步准确率为 95%）<span>TABLE 4-1</span></div>
+<table>
+<thead><tr>
+<th>连续执行的步骤数</th>
+<th>整体全部做对的概率计算</th>
+<th>最终成功率（约）</th>
+<th>直观业务感受（每办 100 件事）</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1 步</strong>（单轮问答）</td>
+<td>$95\%$</td>
+<td><strong>95.0%</strong></td>
+<td>约 95 件办妥，仅 5 件有小瑕疵，体验很惊艳</td>
+</tr>
+<tr>
+<td><strong>5 步</strong>（常规业务流程）</td>
+<td>$95\% \times 95\% \times \dots$（连乘 5 次）</td>
+<td><strong>77.4%</strong></td>
+<td>每 4 件里就有将近 1 件出错，开始需要频繁返工</td>
+</tr>
+<tr>
+<td><strong>10 步</strong>（复杂跨系统协同）</td>
+<td>$95\%$ 连乘 10 次</td>
+<td><strong>59.9%</strong></td>
+<td>接近一半的业务半路跑偏，基本无法直接投入商用</td>
+</tr>
+<tr>
+<td><strong>20 步</strong>（超长全自动链条）</td>
+<td>$95\%$ 连乘 20 次</td>
+<td><strong>35.8%</strong></td>
+<td>每 3 件里有 2 件翻车，人工善后成本远高于自己干</td>
+</tr>
+</tbody></table></div>
+
+<p>表 4-1 的这组数字，比任何技术报告都更能让管理者瞬间清醒。</p>
+
+<p>单步准确率 95%，在演示视频里录制一两次，几乎次次成功，看起来像个天才；可一旦放到需要连续跑 10 步的真实企业运营里，整体成功率直接跌破 60%。更麻烦的是，在真实业务中，第一步读错了一个订单号，第二步查出来的就是另一位陌生客户的物流记录，第三步算出来的退款金额自然全盘皆错——<strong>前一步的小误差，到了后面会被彻底放大成一场严重的业务事故。</strong></p>
+
+<p>即便将来大语言模型继续进步，把单步准确率提高到 98%，连续跑完 20 步的整体成功率依然只有约 66.8%。这就从根本上解释了，为什么在相当长的一段时间内，期望一个全自动智能体无人看管地跑完几十步复杂商业流程，是不切实际的幻想。</p>
+
+<h3 id="s-423">4.2.3 用管理常识跨过可靠性鸿沟</h3>
+
+<p>面对串联流程的误差放大，计算机工程师会在后台不断优化算法，而站在管理者的角度，我们根本不需要坐等技术达到 100% 完美——因为企业管理界早在百年前就已经解决过类似的问题。</p>
+
+<p>想一想现代制造业的汽车装配流水线。一条流水线上有上百道工序，哪怕每一道工序的合格率极高，工厂也绝不会等整辆车全部组装完毕、开下生产线之后，才做唯一一次终检。如果前面装底盘时漏拧了一颗螺丝，一直传到最后喷漆组装完才发现，整辆车都得返工拆解，成本高得惊人。工厂的办法非常简单实用：<strong>把长流水线拆成若干工段，在关键工序后面设立中间质检站，发现微小偏差当场拦下修正，绝不让次品流到下一道工序。</strong></p>
+
+<p>把工厂流水线的老智慧平移到智能体管理上，就得到了跨过可靠性鸿沟的三条朴素办法：</p>
+
+<ol><li><strong>把长链条主动拆短</strong>。在设计业务流程时，不要贪图省事让智能体一口气盲跑十几步。把大任务拆成 2 至 3 步的小段落，每完成一个小段落就产出清晰可见的阶段性成果。</li><li><strong>在关键节点设立人工复核关口</strong>。正如我们在第 1 章确立的人在回路原则，在信息提取完毕、准备进入正式计算或对外发送之前，安排人类负责人花半分钟看一眼阶段性结果。只要在关键节点把误差清零，后面步骤的准确率就会重新从起点算起，彻底打断滚雪球效应。</li><li><strong>把精确环节交还确定性软件</strong>。在一条十步流程里，往往只有两三步真正需要读自然语言和做灵活判断，剩下七八步都是查固定数据库、套公式算账和按固定格式填表。把这七八步老老实实交给准确率为 100% 的传统确定性软件去干，智能体只需承担最核心的那两三步，整条链条的整体可靠性就会瞬间跃升。</li></ol>
+
+<h2 id="s-43">4.3 从防出错到用得稳：分级可信使用与核验习惯</h2>
+
+<p>前面两节，我们毫不留情地揭开了大语言模型与智能体的短板：会一本正经地产生幻觉、读长文档会漏掉中间重点、多步串联会放大误差。如果读到这里就停下，你可能会觉得人工智能到处是坑，干脆敬而远之算了。</p>
+
+<p>其实，这正是管理学思辨最迷人的地方。看清短板不是为了因噎废食，而是为了把工具用在对的地方。</p>
+
+<h3 id="s-431">4.3.1 硬币的另一面：幻觉与创造力同源</h3>
+
+<p>一个很有意思的问题值得停下来想一想：既然幻觉给律师、企业客服和学生查文献惹了这么多麻烦，为什么顶尖的人工智能科学家不干脆写一段代码，把模型的胡思乱想彻底关死呢？</p>
+
+<p>答案在于，<strong>从底层概率生成的机理来看，幻觉和创造力本是同一枚硬币的两面。</strong></p>
+
+<p>大语言模型之所以能写出令人眼前一亮的营销文案、能把两个毫不相干的学科视角串联起来启发你的论文选题、能帮你在商业策划会上提出十种截然不同的破局点子，靠的恰恰是它不死守字面原话、敢于在概率空间里把远距离的概念重新组合的能力。</p>
+
+<p>如果强行把这种自由组合的弹性彻底锁死，模型就会退化成一台死板的复读机和关键词检索工具，失去它最宝贵的灵活性与启发价值。同一种底层机制，放错了地方叫<strong>幻觉</strong>，放对了地方就叫<strong>创造力</strong>：</p>
+
+<ul><li>当你让它核对采购合同里的违约金比例、查找国家税务总局的正式文号时，任何一点自由发挥都是极其危险的幻觉；</li><li>当你让它为一款新上市的青年群体茶饮构思二十个广告语，或者扮演一位挑剔的投资人，站在反方立场给你的商业计划书挑毛病时，它的发散联想恰恰是最好的创意引擎。</li></ul>
+
+<p>这和管理学里最经典的<strong>人岗匹配</strong>道理完全一致。一位成熟的管理者，绝不会要求财务审计人员像广告创意总监那样天马行空，也不会要求广告创意总监像财务审计人员那样一字不差地死守旧规。用人要<strong>用其所长、避其所短</strong>，用智能体也是同一个道理——<strong>关键不在于要求系统在所有场合都绝对不犯错，而在于使用者分清眼前这件事究竟需要严谨事实，还是需要发散启发。</strong></p>
+
+<h3 id="s-432">4.3.2 实用管理工具：分级可信使用四象限表</h3>
+
+<p>为了把人岗匹配的道理转化为日常学习与办公中拿来就能用的判断标尺，表 4-2 从<strong>事实精准度要求</strong>和<strong>发散创意需求</strong>两个维度，构建了一张<strong>分级可信使用四象限表</strong>。</p>
+
+<div class="tbl-wrap">
+<div class="tbl-cap">表 4-2　业务与学习任务分级可信使用四象限表<span>TABLE 4-2</span></div>
+<table>
+<thead><tr>
+<th>任务类型象限</th>
+<th>核心特征</th>
+<th>典型学习与企业场景</th>
+<th>推荐可信使用策略</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一象限：严防幻觉区</strong></td>
+<td>高事实要求 · 低创意需求</td>
+<td>文献出处与数据核对、采购合同条款审查、公司财务与考勤制度查询</td>
+<td><strong>严禁凭空提问</strong>；必须把唯一有效的原始文档交给系统照着读，且由人逐条回原文核验</td>
+</tr>
+<tr>
+<td><strong>第二象限：鼓励发散区</strong></td>
+<td>低事实要求 · 高创意需求</td>
+<td>营销活动头脑风暴、课程报告框架构思、模拟客户或评委提反对意见</td>
+<td><strong>放手大胆使用</strong>；鼓励系统多角度提供备选点子，不必纠结细枝末节，由人负责审美与取舍</td>
+</tr>
+<tr>
+<td><strong>第三象限：先查后写分段区</strong></td>
+<td>高事实要求 · 高创意需求</td>
+<td>深度行业研究报告、企业商业策划案、本科或研究生毕业论文文献综述</td>
+<td><strong>强制拆成两步走</strong>；第一步先由人或权威数据库锁定全部准确事实与数据，第二步再交由系统组织表达与润色，绝不让它边查边编</td>
+</tr>
+<tr>
+<td><strong>第四象限：高效提速区</strong></td>
+<td>低事实要求 · 低创意需求</td>
+<td>内部会议录音整理初稿、日常事务通知改写、非敏感文本格式转换</td>
+<td><strong>优先交由系统提效</strong>；大幅节省重复耗时，发出前花一两分钟快速浏览防范明显口误即可</td>
+</tr>
+</tbody></table></div>
+
+<p>请特别留意<strong>第三象限（先查后写分段区）</strong>。在大学学习和经管职场中，像行业研究报告、毕业论文综述和商业策划案这类高价值任务，既要求数据出处百分之百真实，又要求文章结构清晰、文笔有说服力。很多新手最容易犯的错误，就是丢给模型一个题目，让它一口气把查数据和写文章全包圆了——结果模型为了行文流畅，在字里行间悄悄掺进一堆编造的数据，让整篇报告彻底报废。只要学会把<strong>查准事实</strong>和<strong>组织文字</strong>硬拆成前后两步，你就能既保住专业信誉，又享受到极高的写作效率。</p>
+
+<h3 id="s-433">4.3.3 落地把关机制：日常五步核查清单</h3>
+
+<p>无论在校园里交作业，还是将来在企业里交方案，把对智能体的理性信任落到实处，最终靠的是日常习惯。下面这张<strong>智能体成果日常五步核查清单</strong>（见表 4-3），浓缩了前面四章所有的防坑经验，建议你在每次准备正式提交或对外发送智能体参与完成的成果前，花两三分钟逐条过一遍。</p>
+
+<div class="tbl-wrap">
+<div class="tbl-cap">表 4-3　智能体成果日常五步核查清单<span>TABLE 4-3</span></div>
+<table>
+<thead><tr>
+<th>核查步骤</th>
+<th>核心动作</th>
+<th>为什么要做这一步</th>
+<th>日常操作示例</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一步：查出处</strong></td>
+<td>凡涉及文献、法条、历史数据与专有名词，必回外部原始来源核对</td>
+<td>防止有损压缩与概率接龙凭空编造假判例、假论文或张冠李戴的数据</td>
+<td>切出对话框，在知网、权威数据库、政府官网或原合同里搜索确认原文存在</td>
+</tr>
+<tr>
+<td><strong>第二步：看中间</strong></td>
+<td>对超长文档生成的摘要或条款梳理，重点抽查原文档正中间页码</td>
+<td>弥补长文本注意力衰减带来的中间迷失盲区，防范漏掉隐藏限制条款</td>
+<td>打开五十页合同的目录，重点把中间涉及违约、免责和价格调整的章节亲自过一遍眼</td>
+</tr>
+<tr>
+<td><strong>第三步：算硬数</strong></td>
+<td>凡涉及金额加总、增长率、占比和财务指标，必用确定性工具复算</td>
+<td>概率推理不擅长多位数精确运算，必须坚持确定性的归确定性</td>
+<td>把智能体提取出的明细数字贴进电子表格，用求和与公式函数亲自跑一遍</td>
+</tr>
+<tr>
+<td><strong>第四步：换角度问</strong></td>
+<td>做交叉核验时，不顺着结论问对不对，而是要求它找反例与盲区</td>
+<td>避免模型顺着上文语境替自己圆谎，激发批判性思维检查逻辑漏洞</td>
+<td>改问：请你扮演挑剔的审计主管，指出刚才这份方案里最脆弱的三个前提假设</td>
+</tr>
+<tr>
+<td><strong>第五步：守隐私</strong></td>
+<td>粘贴材料前，先检查是否包含敏感隐私与未公开商业机密</td>
+<td>免费或未签约保密协议的公网对话框可能留存对话数据，引发合规风险</td>
+<td>上传前手动隐去真实姓名、身份证号、未公开财报底稿和客户联系方式</td>
+</tr>
+</tbody></table></div>
+
+<p>这五步核查做起来并不费时间，却能帮你挡掉现实工作中九成以上的人工智能翻车事故。更重要的是，当你坚持这么做一段时间后，你会发现自己自然而然地养成了资深管理者最核心的职业素养——<strong>不轻信二手结论、凡事溯源求证、对经手交付的每一个数字负责</strong>。</p>
+
+<h3 id="s-434">4.3.4 承上启下：从认识单个模型到拆解智能体构造</h3>
+
+<p>到这里，全书<strong>第二部分（技术原理与能力边界）</strong>的两章已经全部完成。第 3 章带你穿透了大语言模型的底层运行逻辑，看懂了词元概率接龙、有损压缩和三阶段培养过程；第 4 章则带你直面了它的能力边界，厘清了幻觉、长文本中间迷失和多步误差放大，并沉淀出分级可信使用四象限与五步核查清单。</p>
+
+<p>不过，把这两章的结论放在一起看，一个极富启发性的工程与管理问题也随之浮出水面：既然单个大语言模型记不住精确细节、读太长容易漏中间、连走多步容易放大误差，而且还不具备直接操作外部软件的能力，那么今天企业里真正能够查库存、核合同、跑流程的智能体，究竟是靠什么办法把这些天生短板补齐的呢？</p>
+
+<p>答案在于<strong>系统的外部构造</strong>。就像企业不会指望一名员工靠光秃秃的脑子记住全公司所有规章、手算所有账目，而是会给他配齐档案库、办公笔记本、工作流程表和软件权限一样，设计一个靠谱的智能体，靠的正是为大语言模型配齐四大核心部件。</p>
+
+<p>从下一章（第 5 章）开始，我们将正式步入全书的<strong>第三部分（内部构造与协作方式）</strong>，打开单个智能体的外壳，用管理学的眼光逐一拆解它的目标规划、记忆系统、外部知识库与外部工具调用。</p>
+
+<h2 id="s-sum">本章小结</h2>
+
+<ol><li><strong>幻觉与长文本中间迷失是概率推理系统的固有能力边界</strong>。模型并非存心撒谎，而是在有损压缩导致细节模糊时，依然顺着语言概率顺畅补全内容；在面对超长上下文窗口时，模型对开头和结尾关注度高，对正中间页码的关键信息容易出现注意力衰减。马塔诉阿维安卡航空案证明，模型的自信语气与真假无关，绝不能让同一个模型自证清白，必须坚持外部独立核验。</li><li><strong>多步骤串联任务存在显著的误差放大效应，不能盲目追求全流程无人值守</strong>。即便单步准确率高达 95%，连续自主执行 10 步后整体成功率也会跌破 60%。借鉴工厂流水线设立中检站的管理智慧，应通过拆短任务链条、在关键节点设人工复核关口、将精确计算交还确定性软件三种办法，跨过可靠性鸿沟。</li><li><strong>幻觉与创造力同源，理性使用的关键在于按任务属性分级匹配</strong>。同一套概率发散机制，在严谨事实核查中是危险的幻觉，在创意构思中则是宝贵的灵感源泉。使用者应借助分级可信使用四象限表，对严防幻觉、鼓励发散、先查后写和高效提速四类任务采取差异化策略。</li><li><strong>养成日常五步核查习惯，是把可信使用落到实处的最后一道防线</strong>。在正式交付智能体参与完成的成果前，坚持查出处、看中间、算硬数、换角度问与守隐私五步自检，既能防范绝大多数失误，也能锤炼管理者的独立判断与担当意识。</li></ol>
+
+<h2 id="s-ref">延伸阅读与参考文献</h2>
+
+<h3 id="s-ref-r">延伸阅读推荐</h3>
+
+<ol><li><strong>刘奈尔森（Nelson F. Liu）等：《中间迷失：语言模型如何使用长上下文》（*Lost in the Middle: How Language Models Use Long Contexts*）</strong>（2024）。这篇实证研究虽然来自计算机学界，但其实验设计非常直观，开篇的 U 形准确率曲线图即便不看公式也能一眼看懂，是理解长文档阅读盲区的经典材料。</li><li><strong>丹尼尔·卡尼曼（Daniel Kahneman）著：《思考，快与慢》（*Thinking, Fast and Slow*）</strong>（中信出版社，2012）。虽然写于大语言模型兴起之前，但书中关于人类直觉系统如何轻易被流畅表述说服、产生过度自信偏差的经典剖析，能帮助你深刻理解为什么连执业三十年的老律师也会轻信模型的自信回答。</li></ol>
+
+<h3 id="s-ref-l">参考文献</h3>
+
+<ul class="refs">
+
+<li data-n="[1]">JI Z, LEE N, FRIESKE R, et al. Survey of hallucination in natural language generation[J]. ACM Computing Surveys, 2023, 55(12): 1-38.</li>
+
+<li data-n="[2]">United States District Court for the Southern District of New York. Mata v. Avianca, Inc., No. 22-cv-1461 (PKC), Opinion and Order on Sanctions[EB/OL]. (2023-06-22). https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf.</li>
+
+<li data-n="[3]">LIU N F, LIN K, HEWITT J, et al. Lost in the middle: how language models use long contexts[J]. Transactions of the Association for Computational Linguistics, 2024, 12: 157-173.</li>
+
+<li data-n="[4]">DELL'ACQUA F, MCFOWLAND E, MOLLICK E R, et al. Navigating the jagged technological frontier: field experimental evidence of the effects of AI on knowledge worker productivity and quality[R]. Boston: Harvard Business School Working Paper, 2023.</li>
+
+<li data-n="[5]">KAHNEMAN D. Thinking, fast and slow[M]. New York: Farrar, Straus and Giroux, 2011.</li>
+
+<li data-n="[6]">KALAI A T, VEMPALA S S. Calibrated language models must hallucinate[C]//Proceedings of the 56th Annual ACM Symposium on Theory of Computing. New York: ACM, 2024: 160-171.</li>
+
+</ul>
+
+<h2 id="s-ask">思考与讨论题</h2>
+
+<ol><li>结合 4.1.2 节马塔诉阿维安卡航空案的经过，为什么连执业三十年的资深律师在心生疑虑之后，依然会被大语言模型一句笃定的回答骗过去？如果把这件事放进企业管理里，它与财务内控中的不相容岗位分离原则有什么相通之处？</li><li>结合 4.2.2 节表 4-1 的误差放大测算，假如你是一家连锁零售企业的运营主管，技术供应商向你推销一套全自动采购智能体，宣称其每一步操作的准确率高达 96%，可以一次性自动完成从读取销售预测、核对库存、比价选商、拟定合同到发起付款的 12 个连续步骤。请你用乘法算一下这套系统全流程全部做对的概率，并结合 4.2.3 节的三条办法，向供应商提出流程改造要求。</li><li>结合 4.3.1 节与表 4-2，举例说明在你本学期的专业课程学习中，哪一件作业属于第一象限（严防幻觉区），哪一件属于第二象限（鼓励发散区），哪一件属于第三象限（先查后写分段区）？针对第三象限的那项作业，你打算怎么把它硬拆成两步来做？</li><li>回顾表 4-3 的日常五步核查清单，结合你身边同学或实习同事使用人工智能的真实习惯，你觉得这五步里哪一步最容易被人忽视、最容易在不知不觉中闯祸？为什么？</li></ol>
+
+<h2 id="s-exp">配套在线实践练习</h2>
+<div class="doc-note">
+<div class="doc-note-k">EXP-04 · 无代码</div>
+
+<ul><li><strong>练习名称</strong>：为你选定的岗位设计一次能力边界测试与核验规矩（无代码）</li><li><strong>练习目标</strong>：继续围绕你在 <code>EXP-01</code> 至 <code>EXP-03</code> 中选定的同一家真实企业与岗位，亲手验证大语言模型的幻觉与长文本遗漏边界，并为该岗位制定分级可信使用策略与日常五步核查规范。</li><li><strong>准备材料</strong>：手边任意一款常用的大语言模型工具；一份与你选定岗位相关的真实公开长文档（例如该行业某家上市公司的年度报告节选、政府部门发布的行业监管政策文件，或公开的标准服务协议，建议长度在 15 页以上）。</li><li><strong>完成步骤</strong>：<ol><li><strong>亲手做两次边界测试</strong>：<ul><li><strong>长文本中间提取测试</strong>：把准备好的长文档输入模型，针对藏在文档正中间页码的一条具体数字或限制条款提问，同时请它做整份文档摘要，观察并记录它是否漏掉了中间关键信息。</li><li><strong>冷门出处追问测试</strong>：在不提供原文的情况下，就你选定岗位的细分领域，向模型追问 3 篇冷门学术论文或 3 条具体地方法规的原文编号，并像马塔案律师那样追问一句是否真实存在，随后自己去公开数据库或官网核对真假，记录核查结果。</li></ul></li><li><strong>岗位任务分级定位</strong>：对照表 4-2，把你在 <code>EXP-01</code> 中为该岗位梳理出的 5 项高频任务逐一归入分级可信使用四象限，明确写出每项任务该严防幻觉、鼓励发散、先查后写还是高效提速。</li><li><strong>阻断多步误差设计</strong>：从该岗位中挑出 1 项需要连续走 5 步以上的复合业务流程，说明如果全自动盲跑会在哪一步出现误差放大，并在流程中标出 2 个必须设立人工复核关口的具体节点。</li><li><strong>定制五步核验规范</strong>：对照表 4-3，结合该岗位的行业数据敏感特征（比如客户隐私、未公开报价或财务底稿），为该岗位写一份简明实用的日常五步核查操作规矩。</li></ol></li><li><strong>提交成果</strong>：一份包含真实截图或问答摘要的《能力边界测试记录表》，外加一篇不少于 800 字的《岗位智能体分级可信使用与核验规范方案》。</li></ul>
+
+</div>
+
+  <div class="doc-end">
+    <div class="doc-end-k">本章完</div>
+    <p>接下来是第五章《单智能体的构造》。回到<a href="index.html">书页首页</a>可以查看全书目录。</p>
+  </div>
+
+    <nav class="doc-nav">
+      <a href="chapter-03.html"><span aria-hidden="true">←</span> 第三章</a>
+      <a class="nx" href="chapter-05.html">第五章 · 单智能体的构造 <span aria-hidden="true">→</span></a>
+    </nav>
+
+    </article>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M7 5v29h29" stroke="#6B7079" stroke-width="2" stroke-linecap="square"/>
+        <circle cx="15" cy="26" r="2.6" fill="#6B7079"/>
+        <circle cx="22.5" cy="20.5" r="2.6" fill="#6B7079"/>
+        <circle cx="31" cy="13.5" r="3.2" fill="#C2410C"/>
+      </svg>
+      <span>《面向经管专业的智能体通识》</span>
+    </div>
+    <div class="foot-meta">
+      <span>第四章 · 王益国 著</span>
+      <a href="index.html">全部目录</a>
+    </div>
+  </div>
+</footer>
+
+<div class="figbox" id="figBox" hidden aria-label="放大查看插图" role="dialog">
+  <img id="figBoxImg" alt="">
+  <div class="figbox-hint">点击任意处关闭　·　Esc</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var bar = document.getElementById('progressBar');
+  function upd(){
+    if(!bar) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = Math.min(100, Math.max(0, p)) + '%';
+  }
+
+  var rd = document.getElementById('rd');
+  var menu = document.getElementById('rdMenu');
+  var close = document.getElementById('rdClose');
+  var scrim = document.getElementById('rdScrim');
+
+  function setDrawer(on){
+    if(!rd) return;
+    rd.classList.toggle('open', on);
+    if(scrim) scrim.hidden = !on;
+    if(menu) menu.setAttribute('aria-expanded', on ? 'true' : 'false');
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  if(menu) menu.addEventListener('click', function(){ setDrawer(!rd.classList.contains('open')); });
+  if(close) close.addEventListener('click', function(){ setDrawer(false); });
+  if(scrim) scrim.addEventListener('click', function(){ setDrawer(false); });
+
+  var links = [];
+  var nodes = [];
+  var outList = document.getElementById('rdOut');
+  if(outList){
+    links = [].slice.call(outList.querySelectorAll('a'));
+    nodes = links.map(function(a){
+      return document.getElementById(a.getAttribute('href').slice(1));
+    }).filter(Boolean);
+  }
+
+  var active = null;
+
+  function mark(idx){
+    var a = links[idx];
+    if(!a || a === active) return;
+    if(active) active.classList.remove('on');
+    a.classList.add('on');
+    active = a;
+    var side = document.getElementById('rdSide');
+    if(side && window.innerWidth > 1024){
+      var at = a.offsetTop, ah = a.offsetHeight;
+      var st = side.scrollTop, sh = side.clientHeight;
+      if(at - 90 < st) side.scrollTop = Math.max(0, at - 90);
+      else if(at + ah + 90 > st + sh) side.scrollTop = at + ah + 90 - sh;
+    }
+  }
+
+  function sync(){
+    upd();
+    if(!nodes.length) return;
+    var line = window.innerHeight * 0.28;
+    var idx = 0;
+    for(var i = 0; i < nodes.length; i++){
+      if(nodes[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+      idx = nodes.length - 1;
+    }
+    mark(idx);
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href');
+    if(!id || id.length < 2) return;
+    var t = document.getElementById(id.slice(1));
+    if(!t) return;
+    e.preventDefault();
+    var idx = links.indexOf(a);
+    if(idx >= 0) mark(idx);
+    var top = t.getBoundingClientRect().top + window.scrollY - 78;
+    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', id);
+    if(window.innerWidth <= 1024) setDrawer(false);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    var k = e.key.toLowerCase();
+    if(k !== 'j' && k !== 'k') return;
+    if(!nodes.length) return;
+    var i = links.indexOf(active);
+    if(i < 0) i = 0;
+    var next = k === 'j' ? Math.min(nodes.length - 1, i + 1) : Math.max(0, i - 1);
+    if(next === i) return;
+    e.preventDefault();
+    var href = links[next].getAttribute('href');
+    var t = document.getElementById(href.slice(1));
+    if(!t) return;
+    mark(next);
+    var top = t.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    history.replaceState(null, '', href);
+  });
+
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 1024 && rd && rd.classList.contains('open')) setDrawer(false);
+    sync();
+  });
+
+  function jump(id){
+    var t = document.getElementById(id);
+    if(!t) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    var top = t.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo(0, top);
+    root.style.scrollBehavior = prev;
+  }
+  window.addEventListener('load', function(){
+    if(location.hash.length > 1) jump(location.hash.slice(1));
+    sync();
+  });
+  if(location.hash.length > 1) jump(location.hash.slice(1));
+
+  /* 插图放大 */
+  var box = document.getElementById('figBox');
+  var boxImg = document.getElementById('figBoxImg');
+  function closeBox(){
+    if(!box) return;
+    box.hidden = true;
+    document.body.style.overflow = '';
+  }
+  if(box){
+    box.addEventListener('click', closeBox);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !box.hidden) closeBox();
+    });
+  }
+  document.addEventListener('click', function(e){
+    var fig = e.target.closest && e.target.closest('.fig');
+    if(!fig || !box || !boxImg) return;
+    boxImg.src = fig.getAttribute('data-src');
+    boxImg.alt = fig.getAttribute('data-alt') || '';
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList &&
+       e.target.classList.contains('fig')){
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  sync();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-2-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s22-shadow" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <marker id="s22-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+            </marker>
+            <marker id="s22-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004B87"/>
+            </marker>
+            <clipPath id="s22-clip-l"><rect x="64" y="148" width="500" height="426" rx="14"/></clipPath>
+            <clipPath id="s22-clip-r"><rect x="656" y="148" width="560" height="426" rx="14"/></clipPath>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="22" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="39.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 2 章 第 2 图</text>
+            <text x="64" y="82" font-size="26" font-weight="700" fill="#0F172A">图 2-2 软件交互范式跃迁：从人适应菜单到意图驱动协同</text>
+            <text x="64" y="108" font-size="14" fill="#64748B">对比传统多系统手工操作与智能体意图编排，看清人类从操作工向把关人的角色升级</text>
+            <line x1="64" y1="124" x2="1216" y2="124" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 左侧面板：传统模式（人找软件） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="148" width="500" height="426" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s22-shadow)"/>
+            <g clip-path="url(#s22-clip-l)">
+              <rect x="64" y="148" width="500" height="54" fill="#FEF2F2"/>
+              <line x1="64" y1="202" x2="564" y2="202" stroke="#FCA5A5" stroke-width="1.2"/>
+            </g>
+            <text x="88" y="181" font-size="16.5" font-weight="700" fill="#991B1B">传统模式：人找软件（操作负担重）</text>
+
+            <!-- 人类员工线框节点 -->
+            <rect x="86" y="302" width="114" height="126" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+            <g transform="translate(119, 320)" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round">
+              <circle cx="24" cy="15" r="10" fill="#E2E8F0"/>
+              <path d="M6 46c0-10 8-16 18-16s18 6 18 16" fill="#E2E8F0"/>
+            </g>
+            <text x="143" y="394" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">人类员工</text>
+            <text x="143" y="414" text-anchor="middle" font-size="11.5" fill="#64748B">学习菜单与路径</text>
+
+            <!-- 4 条交错虚线箭头 -->
+            <path d="M 200 338 C 248 338, 252 254, 310 254" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#s22-arr-red)"/>
+            <path d="M 200 356 C 248 356, 252 326, 310 326" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#s22-arr-red)"/>
+            <path d="M 200 374 C 248 374, 252 398, 310 398" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#s22-arr-red)"/>
+            <path d="M 200 392 C 248 392, 252 470, 310 470" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#s22-arr-red)"/>
+
+            <!-- 4 个迷你软件窗口线框图 -->
+            <!-- Window 1: ERP 表单 -->
+            <g transform="translate(316, 224)">
+              <rect x="0" y="0" width="224" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+              <line x1="0" y1="18" x2="224" y2="18" stroke="#E2E8F0" stroke-width="1"/>
+              <circle cx="12" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="21" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="30" cy="9" r="2.5" fill="#CBD5E1"/>
+              <text x="14" y="42" font-size="13.5" font-weight="600" fill="#1E293B">1. ERP 订单与库存表单</text>
+            </g>
+            <!-- Window 2: 邮件收件箱 -->
+            <g transform="translate(316, 296)">
+              <rect x="0" y="0" width="224" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+              <line x1="0" y1="18" x2="224" y2="18" stroke="#E2E8F0" stroke-width="1"/>
+              <circle cx="12" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="21" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="30" cy="9" r="2.5" fill="#CBD5E1"/>
+              <text x="14" y="42" font-size="13.5" font-weight="600" fill="#1E293B">2. 邮件收件箱与附件</text>
+            </g>
+            <!-- Window 3: Excel 台账 -->
+            <g transform="translate(316, 368)">
+              <rect x="0" y="0" width="224" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+              <line x1="0" y1="18" x2="224" y2="18" stroke="#E2E8F0" stroke-width="1"/>
+              <circle cx="12" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="21" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="30" cy="9" r="2.5" fill="#CBD5E1"/>
+              <text x="14" y="42" font-size="13.5" font-weight="600" fill="#1E293B">3. Excel 手工统计台账</text>
+            </g>
+            <!-- Window 4: OA 审批单 -->
+            <g transform="translate(316, 440)">
+              <rect x="0" y="0" width="224" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+              <line x1="0" y1="18" x2="224" y2="18" stroke="#E2E8F0" stroke-width="1"/>
+              <circle cx="12" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="21" cy="9" r="2.5" fill="#CBD5E1"/><circle cx="30" cy="9" r="2.5" fill="#CBD5E1"/>
+              <text x="14" y="42" font-size="13.5" font-weight="600" fill="#1E293B">4. OA 流程与审批单</text>
+            </g>
+
+            <!-- 底部痛点标注条 -->
+            <rect x="86" y="518" width="454" height="36" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.1"/>
+            <text x="313" y="541" text-anchor="middle" font-size="13" font-weight="600" fill="#B91C1C">频繁切换菜单 · 手工复制粘贴 · 易疲劳漏错</text>
+          </g>
+
+          <!-- 中间跃迁区 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="574" y1="360" x2="640" y2="360" stroke="#004B87" stroke-width="3.2" stroke-linecap="round" marker-end="url(#s22-arr-blue)"/>
+            <rect x="570" y="320" width="80" height="26" rx="13" fill="#004B87"/>
+            <text x="610" y="337.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">范式跃迁</text>
+          </g>
+
+          <!-- 右侧面板：智能体模式（意图驱动协同） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="656" y="148" width="560" height="426" rx="14" fill="#F0F5FA" stroke="#004B87" stroke-width="2" filter="url(#s22-shadow)"/>
+            <g clip-path="url(#s22-clip-r)">
+              <rect x="656" y="148" width="560" height="54" fill="#004B87"/>
+            </g>
+            <text x="680" y="181" font-size="16.5" font-weight="700" fill="#FFFFFF">智能体模式：意图驱动协同（聚焦决策）</text>
+
+            <!-- Step 1: 人类下达自然语言目标 -->
+            <rect x="676" y="294" width="102" height="132" rx="10" fill="#FFFFFF" stroke="#004B87" stroke-width="1.4"/>
+            <g transform="translate(707, 310)" stroke="#004B87" stroke-width="1.8" fill="none" stroke-linecap="round">
+              <circle cx="20" cy="12" r="8" fill="#CBE0F5"/>
+              <path d="M6 36c0-7.5 6-12 14-12s14 4.5 14 12" fill="#CBE0F5"/>
+            </g>
+            <text x="727" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">人类声明目标</text>
+            <text x="727" y="396" text-anchor="middle" font-size="11.5" fill="#475569">自然语言交代</text>
+            <text x="727" y="412" text-anchor="middle" font-size="11.5" fill="#475569">结果与约束</text>
+
+            <!-- 箭头 1 -> 2 -->
+            <line x1="778" y1="360" x2="798" y2="360" stroke="#004B87" stroke-width="2" marker-end="url(#s22-arr-blue)"/>
+
+            <!-- Step 2: 智能体编排中枢 -->
+            <rect x="804" y="274" width="122" height="172" rx="12" fill="#004B87"/>
+            <text x="865" y="314" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">智能体</text>
+            <text x="865" y="336" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">编排中枢</text>
+            <line x1="822" y1="354" x2="908" y2="354" stroke="#7FB3D5" stroke-width="1"/>
+            <text x="865" y="380" text-anchor="middle" font-size="12" fill="#DBEAFE">理解意图</text>
+            <text x="865" y="402" text-anchor="middle" font-size="12" fill="#DBEAFE">拆解步骤</text>
+            <text x="865" y="424" text-anchor="middle" font-size="12" fill="#DBEAFE">自动调工具</text>
+
+            <!-- 扇出实线 -> 4 个微型系统图标 -->
+            <path d="M 926 320 L 964 252" fill="none" stroke="#004B87" stroke-width="1.6" marker-end="url(#s22-arr-blue)"/>
+            <path d="M 926 346 L 964 322" fill="none" stroke="#004B87" stroke-width="1.6" marker-end="url(#s22-arr-blue)"/>
+            <path d="M 926 374 L 964 392" fill="none" stroke="#004B87" stroke-width="1.6" marker-end="url(#s22-arr-blue)"/>
+            <path d="M 926 400 L 964 462" fill="none" stroke="#004B87" stroke-width="1.6" marker-end="url(#s22-arr-blue)"/>
+
+            <!-- 4 个微型系统胶囊 -->
+            <rect x="970" y="230" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#7FB3D5" stroke-width="1.3"/>
+            <text x="1012" y="257" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">ERP 接口</text>
+            <rect x="970" y="300" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#7FB3D5" stroke-width="1.3"/>
+            <text x="1012" y="327" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">邮件读取</text>
+            <rect x="970" y="370" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#7FB3D5" stroke-width="1.3"/>
+            <text x="1012" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">表格核算</text>
+            <rect x="970" y="440" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#7FB3D5" stroke-width="1.3"/>
+            <text x="1012" y="467" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">OA 草稿</text>
+
+            <!-- 汇聚连线 -> 方案草稿 -->
+            <path d="M 1054 252 L 1084 294" fill="none" stroke="#004B87" stroke-width="1.4"/>
+            <path d="M 1054 322 L 1084 304" fill="none" stroke="#004B87" stroke-width="1.4"/>
+            <path d="M 1054 392 L 1084 316" fill="none" stroke="#004B87" stroke-width="1.4"/>
+            <path d="M 1054 462 L 1084 326" fill="none" stroke="#004B87" stroke-width="1.4"/>
+
+            <!-- 结构化方案草稿 -->
+            <rect x="1086" y="256" width="110" height="86" rx="10" fill="#FFFFFF" stroke="#004B87" stroke-width="1.5"/>
+            <text x="1141" y="294" text-anchor="middle" font-size="13.5" font-weight="700" fill="#004B87">结构化</text>
+            <text x="1141" y="316" text-anchor="middle" font-size="13.5" font-weight="700" fill="#004B87">方案草稿</text>
+
+            <!-- 向下箭头 -> 红色盾牌徽章人工确认 -->
+            <line x1="1141" y1="342" x2="1141" y2="370" stroke="#004B87" stroke-width="2" marker-end="url(#s22-arr-blue)"/>
+
+            <rect x="1086" y="376" width="110" height="106" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+            <g transform="translate(1125, 390)" stroke="#B91C1C" stroke-width="1.8" fill="none" stroke-linejoin="round">
+              <path d="M16 2l12 5v8c0 7-5 11.5-12 13.5-7-2-12-6.5-12-13.5V7l12-5z" fill="#FEE2E2"/>
+              <path d="M11 15l3.5 3.5L22 11" stroke-linecap="round"/>
+            </g>
+            <text x="1141" y="446" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B91C1C">人工确认放行</text>
+            <text x="1141" y="466" text-anchor="middle" font-size="11" fill="#7F1D1D">守住最终责权</text>
+
+            <!-- 底部优势标注条 -->
+            <rect x="676" y="518" width="520" height="36" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="936" y="541" text-anchor="middle" font-size="13" font-weight="600" fill="#004B87">系统承担跨软件跑腿与初稿生成 · 人类专注判断与审批</text>
+          </g>
+
+          <!-- 底部升华横幅 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="592" width="1152" height="52" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="640" y="623" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">
+              角色跃迁：从跨系统反复点鼠标的直接操作者，升级为定目标、设边界、做终审的人机协同管理者。
+            </text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="664" x2="1216" y2="664" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="692" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="692" text-anchor="end" font-size="12" fill="#64748B">第 2 章 企业的演进 · 图 2-2</text>
+          </g>
+        </svg>

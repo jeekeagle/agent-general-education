@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s2-shadow" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <clipPath id="s2-clip-l"><rect x="64" y="152" width="540" height="394" rx="14"/></clipPath>
+            <clipPath id="s2-clip-r"><rect x="676" y="152" width="540" height="394" rx="14"/></clipPath>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="24" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="41.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 1 章 第 2 图</text>
+            <text x="64" y="84" font-size="26" font-weight="700" fill="#0F172A">图 1-2 确定性规则与概率性推理的分界坐标</text>
+            <text x="64" y="110" font-size="14" fill="#64748B">区分传统确定性软件与概率性智能体的运行本质，确立人机分工的底层红线</text>
+            <line x1="64" y1="128" x2="1216" y2="128" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 左侧卡片：传统确定性软件 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="152" width="540" height="394" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s2-shadow)"/>
+            <g clip-path="url(#s2-clip-l)">
+              <rect x="64" y="152" width="540" height="78" fill="#1E3A5F"/>
+            </g>
+            <!-- 左侧图标：计算器/表格线框 -->
+            <g transform="translate(92, 169)" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <rect x="4" y="3" width="32" height="38" rx="4" fill="#FFFFFF" fill-opacity="0.14"/>
+              <rect x="10" y="9" width="20" height="8" rx="1.5" fill="#FFFFFF" fill-opacity="0.25"/>
+              <line x1="10" y1="24" x2="14" y2="24"/><line x1="20" y1="24" x2="24" y2="24"/><line x1="28" y1="24" x2="30" y2="24"/>
+              <line x1="10" y1="31" x2="14" y2="31"/><line x1="20" y1="31" x2="24" y2="31"/><line x1="28" y1="31" x2="30" y2="31"/>
+            </g>
+            <text x="148" y="188" font-size="20" font-weight="700" fill="#FFFFFF">传统确定性软件（确定性规则计算）</text>
+            <text x="148" y="211" font-size="13" fill="#CBD5E1">输入相同，输出必然 100% 一致</text>
+
+            <!-- 4 条结构化对照 -->
+            <rect x="90" y="252" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="108" y="276" font-size="13" font-weight="700" fill="#1E3A5F">运行机制</text>
+            <text x="108" y="298" font-size="14" fill="#334155">严格按预先写死的数学公式、代码与条件分支执行</text>
+
+            <rect x="90" y="322" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="108" y="346" font-size="13" font-weight="700" fill="#1E3A5F">核心优势</text>
+            <text x="108" y="368" font-size="14" fill="#334155">精确无误、100% 可复现，适合财务记账与库存扣减</text>
+
+            <rect x="90" y="392" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="108" y="416" font-size="13" font-weight="700" fill="#1E3A5F">能力短板</text>
+            <text x="108" y="438" font-size="14" fill="#334155">看不懂非标准自然语言，遇到规则外例外情形直接报错</text>
+
+            <rect x="90" y="462" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="108" y="486" font-size="13" font-weight="700" fill="#1E3A5F">典型载体</text>
+            <text x="108" y="508" font-size="14" fill="#334155">ERP 系统、财务软件、电子表格公式、RPA 自动化脚本</text>
+          </g>
+
+          <!-- 中央虚线分界与胶囊 -->
+          <line x1="640" y1="162" x2="640" y2="536" stroke="#004B87" stroke-width="2" stroke-dasharray="6,6"/>
+          <rect x="608" y="335" width="64" height="28" rx="14" fill="#004B87"/>
+          <text x="640" y="353.5" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">边界</text>
+
+          <!-- 右侧卡片：大语言模型与智能体 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="676" y="152" width="540" height="394" rx="14" fill="#F0F5FA" stroke="#004B87" stroke-width="1.8" filter="url(#s2-shadow)"/>
+            <g clip-path="url(#s2-clip-r)">
+              <rect x="676" y="152" width="540" height="78" fill="#004B87"/>
+            </g>
+            <!-- 右侧图标：神经网络/对话气泡线框 -->
+            <g transform="translate(702, 169)" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M6 10a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H19l-7 6v-6h-1a5 5 0 0 1-5-5V10z" fill="#FFFFFF" fill-opacity="0.14"/>
+              <circle cx="15" cy="17.5" r="2" fill="#FFFFFF"/>
+              <circle cx="22" cy="17.5" r="2" fill="#FFFFFF"/>
+              <circle cx="29" cy="17.5" r="2" fill="#FFFFFF"/>
+            </g>
+            <text x="758" y="188" font-size="20" font-weight="700" fill="#FFFFFF">大语言模型与智能体（概率性推理生成）</text>
+            <text x="758" y="211" font-size="13" fill="#BFDBFE">基于统计概率理解意图与组织语言</text>
+
+            <!-- 4 条结构化对照 -->
+            <rect x="702" y="252" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1"/>
+            <text x="720" y="276" font-size="13" font-weight="700" fill="#004B87">运行机制</text>
+            <text x="720" y="298" font-size="14" fill="#334155">结合上下文语义进行概率预测、多步规划与工具调度</text>
+
+            <rect x="702" y="322" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1"/>
+            <text x="720" y="346" font-size="13" font-weight="700" fill="#004B87">核心优势</text>
+            <text x="720" y="368" font-size="14" fill="#334155">读懂杂乱合同、客户邮件与制度文本，灵活应对非标需求</text>
+
+            <rect x="702" y="392" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1"/>
+            <text x="720" y="416" font-size="13" font-weight="700" fill="#004B87">能力短板</text>
+            <text x="720" y="438" font-size="14" fill="#334155">存在事实幻觉风险、不擅多位数心算、无法独立承担责任</text>
+
+            <rect x="702" y="462" width="488" height="60" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1"/>
+            <text x="720" y="486" font-size="13" font-weight="700" fill="#004B87">典型载体</text>
+            <text x="720" y="508" font-size="14" fill="#334155">独立对话助手、嵌入式副驾驶、多步骤业务智能体</text>
+          </g>
+
+          <!-- 底部警示红横幅 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="570" width="1152" height="72" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+            <rect x="90" y="591" width="146" height="30" rx="15" fill="#B91C1C"/>
+            <text x="163" y="610.5" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">不可逾越的管理底线</text>
+            <text x="256" y="612" font-size="16" font-weight="700" fill="#0F172A">确定性的归传统软件，概率性的归智能体；机器提供辅助与执行，人类承担最终法律与商业责任。</text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="666" x2="1216" y2="666" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="694" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="694" text-anchor="end" font-size="12" fill="#64748B">第 1 章 管理的坐标 · 图 1-2</text>
+          </g>
+        </svg>

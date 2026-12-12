@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-3-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s31-shadow" x="-5%" y="-5%" width="110%" height="114%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <marker id="s31-arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+            </marker>
+            <marker id="s31-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004B87"/>
+            </marker>
+            <clipPath id="s31-clip-l"><rect x="64" y="148" width="552" height="424" rx="14"/></clipPath>
+            <clipPath id="s31-clip-r"><rect x="664" y="148" width="552" height="424" rx="14"/></clipPath>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="22" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="39.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 3 章 第 1 图</text>
+            <text x="64" y="82" font-size="26" font-weight="700" fill="#0F172A">图 3-1 判别式与生成式人工智能的商业分工</text>
+            <text x="64" y="108" font-size="14" fill="#64748B">穿透技术家谱：区分“做选择题的精准风控”与“做问答题的非标协同”</text>
+            <line x1="64" y1="124" x2="1216" y2="124" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 左栏：判别式 AI -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="148" width="552" height="424" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s31-shadow)"/>
+            <g clip-path="url(#s31-clip-l)">
+              <rect x="64" y="148" width="552" height="58" fill="#1E3A5F"/>
+            </g>
+            <text x="88" y="183" font-size="18.5" font-weight="700" fill="#FFFFFF">判别式人工智能（Discriminative AI）</text>
+            <rect x="478" y="164" width="116" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.16"/>
+            <text x="536" y="181.5" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">擅长做选择题</text>
+
+            <!-- 机理可视化区：散点分布与斜向决策边界 -->
+            <rect x="88" y="222" width="504" height="170" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+            <!-- 左侧坐标系 -->
+            <line x1="122" y1="364" x2="346" y2="364" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="122" y1="364" x2="122" y2="244" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="122" y="238" font-size="10.5" fill="#64748B">特征 Y</text>
+            <text x="346" y="378" text-anchor="end" font-size="10.5" fill="#64748B">特征 X</text>
+
+            <!-- 决策边界斜线与区域底色 -->
+            <polygon points="124,246 250,246 124,334" fill="#FEF2F2"/>
+            <polygon points="250,246 344,246 344,362 124,362 124,334" fill="#F0FDFA"/>
+            <line x1="124" y1="334" x2="294" y2="246" stroke="#1E3A5F" stroke-width="2.4" stroke-dasharray="6,4"/>
+            <rect x="196" y="268" width="116" height="22" rx="11" fill="#1E3A5F"/>
+            <text x="254" y="283" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">决策边界线</text>
+
+            <!-- 高危违约散点（红） -->
+            <circle cx="148" cy="264" r="5" fill="#B91C1C"/>
+            <circle cx="174" cy="256" r="5" fill="#B91C1C"/>
+            <circle cx="164" cy="284" r="5" fill="#B91C1C"/>
+            <circle cx="198" cy="262" r="5" fill="#B91C1C"/>
+            <circle cx="142" cy="296" r="5" fill="#B91C1C"/>
+
+            <!-- 正常样本散点（青绿） -->
+            <circle cx="240" cy="316" r="5" fill="#0F766E"/>
+            <circle cx="272" cy="304" r="5" fill="#0F766E"/>
+            <circle cx="298" cy="332" r="5" fill="#0F766E"/>
+            <circle cx="262" cy="342" r="5" fill="#0F766E"/>
+            <circle cx="318" cy="294" r="5" fill="#0F766E"/>
+            <circle cx="212" cy="340" r="5" fill="#0F766E"/>
+
+            <!-- 向右输出箭头 -->
+            <line x1="358" y1="306" x2="392" y2="306" stroke="#1E3A5F" stroke-width="2" marker-end="url(#s31-arr-navy)"/>
+
+            <!-- 右侧离散输出标签 -->
+            <rect x="402" y="246" width="170" height="52" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+            <text x="487" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">离散分类标签</text>
+            <text x="487" y="288" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">违约 / 正常 · 欺诈拦截</text>
+
+            <rect x="402" y="314" width="170" height="52" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+            <text x="487" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">连续预测数值</text>
+            <text x="487" y="356" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">精准销量 / 违约概率</text>
+
+            <!-- 下方业务角色与经管场景 -->
+            <rect x="88" y="408" width="504" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+            <rect x="104" y="427" width="84" height="26" rx="6" fill="#EEF2F6"/>
+            <text x="146" y="444.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">业务角色</text>
+            <text x="204" y="445" font-size="14.5" font-weight="600" fill="#0F172A">贴标签、算概率、划清晰决策边界</text>
+
+            <rect x="88" y="484" width="504" height="68" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+            <rect x="104" y="505" width="84" height="26" rx="6" fill="#EEF2F6"/>
+            <text x="146" y="522.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">典型场景</text>
+            <text x="204" y="514" font-size="13.5" fill="#334155">
+              <tspan x="204" dy="0">信贷风控评分、信用卡异常交易拦截、</tspan>
+              <tspan x="204" dy="22">门店次日需求量预测、客户流失率预警</tspan>
+            </text>
+          </g>
+
+          <!-- 右栏：生成式 AI（深海蓝高亮） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="664" y="148" width="552" height="424" rx="14" fill="#F0F5FA" stroke="#004B87" stroke-width="2" filter="url(#s31-shadow)"/>
+            <g clip-path="url(#s31-clip-r)">
+              <rect x="664" y="148" width="552" height="58" fill="#004B87"/>
+            </g>
+            <text x="688" y="183" font-size="18.5" font-weight="700" fill="#FFFFFF">生成式人工智能（Generative AI）</text>
+            <rect x="1078" y="164" width="116" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.2"/>
+            <text x="1136" y="181.5" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">擅长做问答题</text>
+
+            <!-- 机理可视化区：输入词元 -> 概率波形织布机 -> 长文本/多模态输出 -->
+            <rect x="688" y="222" width="504" height="170" rx="10" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1.3"/>
+
+            <!-- 左侧输入词元堆叠 -->
+            <rect x="706" y="250" width="92" height="28" rx="6" fill="#F0F5FA" stroke="#7FB3D5" stroke-width="1.2"/>
+            <text x="752" y="269" text-anchor="middle" font-size="12" font-weight="600" fill="#004B87">合同文本</text>
+            <rect x="706" y="290" width="92" height="28" rx="6" fill="#F0F5FA" stroke="#7FB3D5" stroke-width="1.2"/>
+            <text x="752" y="309" text-anchor="middle" font-size="12" font-weight="600" fill="#004B87">业务指令</text>
+            <rect x="706" y="330" width="92" height="28" rx="6" fill="#F0F5FA" stroke="#7FB3D5" stroke-width="1.2"/>
+            <text x="752" y="349" text-anchor="middle" font-size="12" font-weight="600" fill="#004B87">客户邮件</text>
+
+            <line x1="804" y1="304" x2="834" y2="304" stroke="#004B87" stroke-width="2" marker-end="url(#s31-arr-blue)"/>
+
+            <!-- 中间概率波形织布机 -->
+            <rect x="842" y="246" width="146" height="118" rx="10" fill="#004B87"/>
+            <text x="915" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">概率波形生成引擎</text>
+            <!-- 内部双层正弦概率波 -->
+            <path d="M 858 314 Q 876 286, 894 314 T 930 314 T 968 314" fill="none" stroke="#93C5FD" stroke-width="2.2"/>
+            <path d="M 858 326 Q 880 348, 902 326 T 946 326 T 972 326" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <text x="915" y="352" text-anchor="middle" font-size="11" fill="#DBEAFE">语义理解 · 逐词织造</text>
+
+            <line x1="992" y1="304" x2="1022" y2="304" stroke="#004B87" stroke-width="2" marker-end="url(#s31-arr-blue)"/>
+
+            <!-- 右侧输出卡片 -->
+            <rect x="1030" y="246" width="144" height="118" rx="8" fill="#F0F5FA" stroke="#004B87" stroke-width="1.4"/>
+            <text x="1102" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#004B87">结构化新内容</text>
+            <line x1="1046" y1="286" x2="1158" y2="286" stroke="#BFD7ED" stroke-width="1"/>
+            <rect x="1046" y="298" width="112" height="10" rx="3" fill="#7FB3D5"/>
+            <rect x="1046" y="316" width="88" height="10" rx="3" fill="#BFD7ED"/>
+            <rect x="1046" y="334" width="102" height="10" rx="3" fill="#BFD7ED"/>
+
+            <!-- 下方业务角色与经管场景 -->
+            <rect x="688" y="408" width="504" height="64" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1.2"/>
+            <rect x="704" y="427" width="84" height="26" rx="6" fill="#E0EEF9"/>
+            <text x="746" y="444.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#004B87">业务角色</text>
+            <text x="804" y="445" font-size="14.5" font-weight="600" fill="#0F172A">理解语义、组织语言、跨任务柔性生成</text>
+
+            <rect x="688" y="484" width="504" height="68" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1.2"/>
+            <rect x="704" y="505" width="84" height="26" rx="6" fill="#E0EEF9"/>
+            <text x="746" y="522.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#004B87">典型场景</text>
+            <text x="804" y="514" font-size="13.5" fill="#334155">
+              <tspan x="804" dy="0">商业合同初审批注、营销多渠道文案起草、</tspan>
+              <tspan x="804" dy="22">非标客诉邮件解析、企业制度问答协同</tspan>
+            </text>
+          </g>
+
+          <!-- 底部通栏升华横幅 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="590" width="1152" height="54" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="640" y="622.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">
+              企业不是二选一：判别式 AI 守住精准预测与风控底线，生成式 AI 打通非标交互与内容协同。
+            </text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="664" x2="1216" y2="664" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="692" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="692" text-anchor="end" font-size="12" fill="#64748B">第 3 章 穿透技术本质 · 图 3-1</text>
+          </g>
+        </svg>

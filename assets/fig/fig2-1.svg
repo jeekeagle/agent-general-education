@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-2-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s21-shadow" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <filter id="s21-focus" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#004B87" flood-opacity="0.12"/>
+            </filter>
+            <marker id="s21-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004B87"/>
+            </marker>
+            <marker id="s21-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+            </marker>
+            <clipPath id="s21-clip-3"><rect x="852" y="150" width="364" height="424" rx="14"/></clipPath>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="22" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="39.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 2 章 第 1 图</text>
+            <text x="64" y="82" font-size="26" font-weight="700" fill="#0F172A">图 2-1 企业演进三阶段与数据角色跃迁（地基叠加阶梯模型）</text>
+            <text x="64" y="108" font-size="14" fill="#64748B">从数据记录、流程贯通到智能决策依据，厘清智能化转型必须补齐的前置地基</text>
+            <line x1="64" y1="124" x2="1216" y2="124" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 左上角：范式错配警示卡片 + 红色虚线警告箭头 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="150" width="372" height="148" rx="12" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="6,4"/>
+            <rect x="84" y="168" width="108" height="24" rx="12" fill="#B91C1C"/>
+            <text x="138" y="184.5" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">范式错配警示</text>
+            <!-- 警示三角图标 -->
+            <g transform="translate(388, 164)" stroke="#B91C1C" stroke-width="1.8" fill="none" stroke-linejoin="round">
+              <path d="M14 3L26 24H2L14 3z" fill="#FEE2E2"/>
+              <line x1="14" y1="10" x2="14" y2="17" stroke-linecap="round"/>
+              <circle cx="14" cy="21" r="1.1" fill="#B91C1C"/>
+            </g>
+            <text x="84" y="220" font-size="14.5" font-weight="700" fill="#991B1B">严禁跳过地基、悬空硬上智能体</text>
+            <text x="84" y="246" font-size="13" fill="#7F1D1D">
+              <tspan x="84" dy="0">跳过信息化与数字化直接部署智能体，如同在</tspan>
+              <tspan x="84" dy="22">悬空楼板上建高楼，最终沦为孤立聊天玩具</tspan>
+            </text>
+            <!-- 红色虚线警告箭头指向阶梯 3 悬空方向 -->
+            <path d="M 436 206 C 580 180, 710 176, 840 198" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#s21-arr-red)"/>
+            <rect x="576" y="164" width="144" height="24" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+            <text x="648" y="180.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B91C1C">无地基硬上 = 悬空建楼</text>
+          </g>
+
+          <!-- 三级叠加地基阶梯 -->
+          <!-- 阶梯 1：信息化（左下底座） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="346" width="372" height="228" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" filter="url(#s21-shadow)"/>
+            <rect x="86" y="368" width="96" height="28" rx="14" fill="#1E3A5F"/>
+            <text x="134" y="386.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">01 信息化</text>
+            <!-- 矢量台账数据库图标 -->
+            <g transform="translate(362, 362)" stroke="#1E3A5F" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="22" cy="11" rx="15" ry="5.5" fill="#DCE8F5"/>
+              <path d="M7 11v24c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#FFFFFF"/>
+              <path d="M7 20c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5"/>
+              <path d="M7 28c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5"/>
+            </g>
+            <text x="86" y="428" font-size="20" font-weight="700" fill="#0F172A">数据做记录</text>
+            <line x1="86" y1="442" x2="414" y2="442" stroke="#E2E8F0" stroke-width="1.2"/>
+            <circle cx="94" cy="468" r="3.2" fill="#1E3A5F"/>
+            <text x="108" y="473" font-size="14" fill="#334155">纸质单据电子化，建立结构化台账</text>
+            <circle cx="94" cy="498" r="3.2" fill="#1E3A5F"/>
+            <text x="108" y="503" font-size="14" fill="#334155">消除手工抄写误差，单点效率提升</text>
+            <circle cx="94" cy="528" r="3.2" fill="#1E3A5F"/>
+            <text x="108" y="533" font-size="14" fill="#334155">典型载体：独立财务软件、OA 与进销存</text>
+          </g>
+
+          <!-- 向上托举箭头 1 -> 2 -->
+          <path d="M 436 410 L 452 396" fill="none" stroke="#004B87" stroke-width="2.2" marker-end="url(#s21-arr-blue)"/>
+
+          <!-- 阶梯 2：数字化（中段承接） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="458" y="256" width="372" height="318" rx="14" fill="#F0F5FA" stroke="#7FB3D5" stroke-width="1.6" filter="url(#s21-shadow)"/>
+            <rect x="480" y="278" width="96" height="28" rx="14" fill="#004B87"/>
+            <text x="528" y="296.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">02 数字化</text>
+            <!-- 矢量互联节点流程图标 -->
+            <g transform="translate(754, 272)" stroke="#004B87" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="22" r="6" fill="#CBE0F5"/>
+              <circle cx="34" cy="10" r="6" fill="#FFFFFF"/>
+              <circle cx="34" cy="34" r="6" fill="#CBE0F5"/>
+              <line x1="15.5" y1="19" x2="28.5" y2="13"/>
+              <line x1="15.5" y1="25" x2="28.5" y2="31"/>
+              <line x1="34" y1="16" x2="34" y2="28"/>
+            </g>
+            <text x="480" y="338" font-size="20" font-weight="700" fill="#0F172A">数据跑流程</text>
+            <line x1="480" y1="352" x2="808" y2="352" stroke="#BFD7ED" stroke-width="1.2"/>
+            <circle cx="488" cy="382" r="3.2" fill="#004B87"/>
+            <text x="502" y="387" font-size="14" fill="#334155">打通跨系统服务接口，数据实时流动</text>
+            <circle cx="488" cy="416" r="3.2" fill="#004B87"/>
+            <text x="502" y="421" font-size="14" fill="#334155">全链路在线留痕，统一主数据编码口径</text>
+            <circle cx="488" cy="450" r="3.2" fill="#004B87"/>
+            <text x="502" y="455" font-size="14" fill="#334155">消除跨部门信息孤岛，经营状态可视</text>
+
+            <!-- 底部承托标识 -->
+            <rect x="480" y="510" width="328" height="42" rx="8" fill="#FFFFFF" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="644" y="536" text-anchor="middle" font-size="13" font-weight="600" fill="#004B87">承上启下：为智能体备齐干净数据与标准接口</text>
+          </g>
+
+          <!-- 向上托举箭头 2 -> 3 -->
+          <path d="M 830 318 L 846 304" fill="none" stroke="#004B87" stroke-width="2.4" marker-end="url(#s21-arr-blue)"/>
+
+          <!-- 阶梯 3：智能化（右上顶峰，深海蓝高亮） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="852" y="150" width="364" height="424" rx="14" fill="#F0F5FA" stroke="#004B87" stroke-width="2.2" filter="url(#s21-focus)"/>
+            <g clip-path="url(#s21-clip-3)">
+              <rect x="852" y="150" width="364" height="74" fill="#004B87"/>
+            </g>
+            <rect x="874" y="172" width="96" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.2"/>
+            <text x="922" y="190.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">03 智能化</text>
+            <!-- 矢量智能体规划决策图标 -->
+            <g transform="translate(1148, 166)" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="10" width="28" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.18"/>
+              <line x1="20" y1="4" x2="20" y2="10"/>
+              <circle cx="20" cy="3" r="2" fill="#FFFFFF"/>
+              <circle cx="15" cy="21" r="2" fill="#FFFFFF"/>
+              <circle cx="25" cy="21" r="2" fill="#FFFFFF"/>
+              <path d="M12 38h16"/>
+            </g>
+
+            <text x="874" y="264" font-size="22" font-weight="700" fill="#0F172A">数据作决策依据</text>
+            <text x="874" y="288" font-size="13" font-weight="600" fill="#004B87">非结构化理解 + 自主规划协同</text>
+            <line x1="874" y1="304" x2="1194" y2="304" stroke="#BFD7ED" stroke-width="1.2"/>
+
+            <circle cx="882" cy="336" r="3.5" fill="#004B87"/>
+            <text x="896" y="341" font-size="14" fill="#1E293B">读懂合同、邮件、制度等非标自然语言</text>
+            <circle cx="882" cy="374" r="3.5" fill="#004B87"/>
+            <text x="896" y="379" font-size="14" fill="#1E293B">自主拆解目标、查知识库并调用工具接口</text>
+            <circle cx="882" cy="412" r="3.5" fill="#004B87"/>
+            <text x="896" y="417" font-size="14" fill="#1E293B">人机协同应对复杂例外，输出结构化草稿</text>
+
+            <!-- 底部高亮小结卡 -->
+            <rect x="874" y="460" width="320" height="92" rx="10" fill="#FFFFFF" stroke="#004B87" stroke-width="1.4"/>
+            <text x="892" y="488" font-size="13" font-weight="700" fill="#004B87">务实落地策略（局部先行）</text>
+            <text x="892" y="512" font-size="13" fill="#334155">
+              <tspan x="892" dy="0">无需等全公司十年改造完毕；挑选高痛点</tspan>
+              <tspan x="892" dy="20">局部场景先补齐文档与接口，即可跑通</tspan>
+            </text>
+          </g>
+
+          <!-- 底部升华横幅 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="592" width="1152" height="52" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="640" y="623" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">
+              演进铁律：三阶段是层层托举的共存地基，而非推倒重来；先补齐数据与流程短板，再释放智能体价值。
+            </text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="664" x2="1216" y2="664" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="692" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="692" text-anchor="end" font-size="12" fill="#64748B">第 2 章 企业的演进 · 图 2-1</text>
+          </g>
+        </svg>

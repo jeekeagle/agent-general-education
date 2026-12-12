@@ -102,6 +102,32 @@ a.ch-row:hover .ch-t{color:var(--ochre)}
 }
 .chapters-head .link-more:hover{color:var(--ochre);border-color:var(--ochre-line)}
 
+/* 开卷两篇：引言与编写说明。不占章节编号，排在十二章清单之前。 */
+.ch-pre{
+  display:flex;align-items:baseline;flex-wrap:wrap;
+  gap:12px 30px;padding:0 0 22px;
+}
+.ch-pre-k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  color:var(--ink-4);flex:0 0 auto;
+}
+.ch-pre a{
+  display:inline-flex;align-items:baseline;gap:10px;
+  font-size:15.5px;color:var(--ink-2);text-decoration:none;
+  transition:color .2s;
+}
+.ch-pre a em{
+  font-style:normal;font-size:13px;color:var(--ink-4);
+  border-bottom:1px solid var(--paper-line);padding-bottom:1px;
+  transition:color .2s,border-color .2s;
+}
+.ch-pre a:hover{color:var(--ochre)}
+.ch-pre a:hover em{color:var(--ochre);border-color:var(--ochre-line)}
+@media (max-width:880px){
+  .ch-pre{flex-direction:column;align-items:flex-start;gap:10px}
+  .ch-pre a{flex-wrap:wrap;gap:4px 8px}
+}
+
 /* --------------------------------------------------------------------------
    即将开放（课程资源预告）
    四类资源竖栏，用细线分隔而非卡片阴影 —— 卡片一多就回到「产品页」观感。

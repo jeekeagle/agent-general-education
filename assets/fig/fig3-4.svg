@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-3-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s34-shadow" x="-5%" y="-5%" width="110%" height="114%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <linearGradient id="s34-bar-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#94A3B8"/>
+              <stop offset="50%" stop-color="#1E3A5F"/>
+              <stop offset="100%" stop-color="#004B87"/>
+            </linearGradient>
+            <marker id="s34-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004B87"/>
+            </marker>
+            <marker id="s34-arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="22" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="39.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 3 章 第 4 图</text>
+            <text x="64" y="82" font-size="26" font-weight="700" fill="#0F172A">图 3-4 对话助手、嵌入式副驾驶与自主智能体形态光谱</text>
+            <text x="64" y="108" font-size="14" fill="#64748B">从独立聊天窗口到跨系统自主闭环，看清三类产品形态的界面结构与接入深度</text>
+            <line x1="64" y1="124" x2="1216" y2="124" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- 顶部连续渐变自主度光谱标尺 (y=140 to 192) -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <text x="64" y="156" font-size="12.5" font-weight="700" fill="#475569">0% 自主度 · 人工强主导 · 零集成成本</text>
+            <text x="640" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A5F">50% 自主度 · 嵌入办公流 · 实时协同</text>
+            <text x="1216" y="156" text-anchor="end" font-size="12.5" font-weight="700" fill="#004B87">100% 自主度 · 跨系统执行 · 高风控要求</text>
+
+            <rect x="64" y="168" width="1152" height="12" rx="6" fill="url(#s34-bar-grad)"/>
+            <circle cx="242" cy="174" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2.5"/>
+            <circle cx="640" cy="174" r="7" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2.5"/>
+            <circle cx="1038" cy="174" r="7" fill="#FFFFFF" stroke="#004B87" stroke-width="2.5"/>
+          </g>
+
+          <!-- ==================== 卡片 1：独立对话助手 (Chatbot) ==================== -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="204" width="356" height="366" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s34-shadow)"/>
+
+            <!-- Mini-UI 线框原型区 -->
+            <rect x="86" y="224" width="312" height="160" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+            <!-- 左侧独立浏览器对话框 -->
+            <rect x="100" y="238" width="146" height="132" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+            <line x1="100" y1="256" x2="246" y2="256" stroke="#CBD5E1" stroke-width="1"/>
+            <circle cx="110" cy="247" r="2.2" fill="#94A3B8"/><circle cx="118" cy="247" r="2.2" fill="#94A3B8"/>
+            <rect x="110" y="266" width="84" height="18" rx="4" fill="#E2E8F0"/>
+            <rect x="148" y="292" width="88" height="22" rx="4" fill="#DCE8F5"/>
+            <rect x="110" y="322" width="96" height="16" rx="4" fill="#E2E8F0"/>
+            <rect x="110" y="346" width="126" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+
+            <!-- 双向虚线：人工复制粘贴 -->
+            <line x1="252" y1="294" x2="294" y2="294" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#s34-arr-gray)"/>
+            <line x1="294" y1="316" x2="252" y2="316" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#s34-arr-gray)"/>
+            <text x="273" y="284" text-anchor="middle" font-size="10" font-weight="600" fill="#64748B">复制粘贴</text>
+
+            <!-- 右侧外部办公文档 -->
+            <rect x="302" y="256" width="82" height="96" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+            <text x="343" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">本地文档</text>
+            <line x1="314" y1="302" x2="372" y2="302" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="314" y1="316" x2="366" y2="316" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="314" y1="330" x2="358" y2="330" stroke="#CBD5E1" stroke-width="2"/>
+
+            <!-- 卡片文案 -->
+            <rect x="86" y="402" width="102" height="24" rx="12" fill="#475569"/>
+            <text x="137" y="418.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">形态 01 · 独立</text>
+            <text x="86" y="454" font-size="19" font-weight="700" fill="#0F172A">独立对话助手（Chatbot）</text>
+            <text x="86" y="482" font-size="13.5" fill="#475569">
+              <tspan x="86" dy="0">脱离企业业务软件独立运行，由员工</tspan>
+              <tspan x="86" dy="22">手工粘贴背景、筛选并搬运结果</tspan>
+            </text>
+            <rect x="86" y="524" width="312" height="30" rx="6" fill="#EEF2F6"/>
+            <text x="242" y="543.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E3A5F">适用：个人写作、调研、灵感启发</text>
+          </g>
+
+          <!-- ==================== 卡片 2：嵌入式副驾驶 (Copilot) ==================== -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="462" y="204" width="356" height="366" rx="14" fill="#F8FAFC" stroke="#7FB3D5" stroke-width="1.6" filter="url(#s34-shadow)"/>
+
+            <!-- Mini-UI 线框原型区：左业务主界面 + 右深海蓝侧边栏 -->
+            <rect x="484" y="224" width="312" height="160" rx="10" fill="#FFFFFF" stroke="#7FB3D5" stroke-width="1.3"/>
+            <!-- 左侧主业务文档/表格 -->
+            <rect x="498" y="238" width="168" height="132" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+            <line x1="498" y1="258" x2="666" y2="258" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="510" y="252" font-size="10.5" font-weight="700" fill="#475569">当前业务软件 / 表格</text>
+            <rect x="510" y="268" width="144" height="16" rx="3" fill="#E2E8F0"/>
+            <rect x="510" y="292" width="144" height="16" rx="3" fill="#EEF2F6"/>
+            <rect x="510" y="316" width="144" height="16" rx="3" fill="#E2E8F0"/>
+            <rect x="510" y="340" width="96" height="16" rx="3" fill="#EEF2F6"/>
+
+            <!-- 右侧深海蓝高亮侧边栏 -->
+            <rect x="674" y="238" width="108" height="132" rx="6" fill="#F0F5FA" stroke="#004B87" stroke-width="1.5"/>
+            <rect x="674" y="238" width="108" height="22" rx="4" fill="#004B87"/>
+            <text x="728" y="253" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">副驾驶侧边栏</text>
+            <rect x="684" y="270" width="88" height="12" rx="3" fill="#BFD7ED"/>
+            <rect x="684" y="288" width="76" height="12" rx="3" fill="#BFD7ED"/>
+            <rect x="684" y="306" width="82" height="12" rx="3" fill="#BFD7ED"/>
+            <!-- 一键采纳按钮 -->
+            <rect x="686" y="334" width="84" height="24" rx="12" fill="#004B87"/>
+            <text x="728" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">一键采纳</text>
+
+            <!-- 卡片文案 -->
+            <rect x="484" y="402" width="102" height="24" rx="12" fill="#1E3A5F"/>
+            <text x="535" y="418.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">形态 02 · 嵌入</text>
+            <text x="484" y="454" font-size="19" font-weight="700" fill="#0F172A">嵌入式副驾驶（Copilot）</text>
+            <text x="484" y="482" font-size="13.5" fill="#475569">
+              <tspan x="484" dy="0">直接驻留办公或客服界面侧边栏，</tspan>
+              <tspan x="484" dy="22">读懂当前页上下文并推送参考草稿</tspan>
+            </text>
+            <rect x="484" y="524" width="312" height="30" rx="6" fill="#E0EEF9"/>
+            <text x="640" y="543.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">适用：客服辅助、办公起草、读当前页</text>
+          </g>
+
+          <!-- ==================== 卡片 3：自主智能体 (Agent，深海蓝高亮) ==================== -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="860" y="204" width="356" height="366" rx="14" fill="#F0F5FA" stroke="#004B87" stroke-width="2" filter="url(#s34-shadow)"/>
+
+            <!-- Mini-UI 线框原型区：目标 -> 循环规划 -> 知识库/API -> 红色审批关口 -->
+            <rect x="882" y="224" width="312" height="160" rx="10" fill="#FFFFFF" stroke="#004B87" stroke-width="1.3"/>
+
+            <!-- 目标输入 -->
+            <rect x="894" y="242" width="66" height="36" rx="6" fill="#EEF2F6" stroke="#1E3A5F" stroke-width="1.2"/>
+            <text x="927" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A5F">业务目标</text>
+
+            <line x1="960" y1="260" x2="982" y2="260" stroke="#004B87" stroke-width="1.8" marker-end="url(#s34-arr-blue)"/>
+
+            <!-- 循环规划节点 -->
+            <rect x="988" y="238" width="94" height="44" rx="8" fill="#004B87"/>
+            <text x="1035" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">自主规划</text>
+            <text x="1035" y="273" text-anchor="middle" font-size="10" fill="#DBEAFE">多步行动循环</text>
+
+            <!-- 向下调用知识库与 API -->
+            <line x1="1014" y1="282" x2="1014" y2="322" stroke="#004B87" stroke-width="1.5" marker-end="url(#s34-arr-blue)"/>
+            <line x1="1056" y1="282" x2="1056" y2="322" stroke="#004B87" stroke-width="1.5" marker-end="url(#s34-arr-blue)"/>
+
+            <rect x="966" y="328" width="62" height="36" rx="6" fill="#F0F5FA" stroke="#7FB3D5" stroke-width="1.2"/>
+            <text x="997" y="350" text-anchor="middle" font-size="10.5" font-weight="600" fill="#004B87">知识库</text>
+
+            <rect x="1036" y="328" width="66" height="36" rx="6" fill="#F0F5FA" stroke="#7FB3D5" stroke-width="1.2"/>
+            <text x="1069" y="350" text-anchor="middle" font-size="10.5" font-weight="600" fill="#004B87">API 工具</text>
+
+            <!-- 向右 -> 红色人工审批关口 -->
+            <line x1="1082" y1="260" x2="1108" y2="260" stroke="#004B87" stroke-width="1.8" marker-end="url(#s34-arr-blue)"/>
+            <rect x="1114" y="238" width="68" height="126" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+            <g transform="translate(1134, 254)" stroke="#B91C1C" stroke-width="1.6" fill="none">
+              <path d="M14 2l10 4.5v7c0 6-4 10-10 12-6-2-10-6-10-12v-7L14 2z" fill="#FEE2E2"/>
+              <path d="M10 13l3 3 5-5" stroke-linecap="round"/>
+            </g>
+            <text x="1148" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">人工审批</text>
+            <text x="1148" y="332" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">安全关口</text>
+
+            <!-- 卡片文案 -->
+            <rect x="882" y="402" width="102" height="24" rx="12" fill="#004B87"/>
+            <text x="933" y="418.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">形态 03 · 自主</text>
+            <text x="882" y="454" font-size="19" font-weight="700" fill="#004B87">自主智能体（Agent）</text>
+            <text x="882" y="482" font-size="13.5" fill="#334155">
+              <tspan x="882" dy="0">按目标自主拆解多步任务、跨系统查</tspan>
+              <tspan x="882" dy="22">证并起草单据，关键节点人工放行</tspan>
+            </text>
+            <rect x="882" y="524" width="312" height="30" rx="6" fill="#004B87"/>
+            <text x="1038" y="543.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFFFFF">适用：跨系统初审、长尾议价、需装护栏</text>
+          </g>
+
+          <!-- 底部横向对比摘要条 (y=588 to 644) -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="588" width="1152" height="56" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="242" y="621" text-anchor="middle" font-size="13.5" font-weight="700" fill="#475569">接入深度：无 · 人工全程介入 · 风控极低</text>
+            <line x1="440" y1="600" x2="440" y2="632" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="640" y="621" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A5F">接入深度：单软件 · 逐次一键采纳 · 风控适中</text>
+            <line x1="840" y1="600" x2="840" y2="632" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="1038" y="621" text-anchor="middle" font-size="13.5" font-weight="700" fill="#004B87">接入深度：跨系统 · 关键节点审批 · 风控高</text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="664" x2="1216" y2="664" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="692" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="692" text-anchor="end" font-size="12" fill="#64748B">第 3 章 穿透技术本质 · 图 3-4</text>
+          </g>
+        </svg>

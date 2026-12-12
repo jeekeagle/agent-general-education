@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+          <defs>
+            <filter id="s1-shadow" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <filter id="s1-shadow-focus" x="-6%" y="-6%" width="112%" height="116%">
+              <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#004B87" flood-opacity="0.12"/>
+            </filter>
+            <clipPath id="s1-clip-1"><rect x="64" y="154" width="356" height="404" rx="14"/></clipPath>
+            <clipPath id="s1-clip-2"><rect x="462" y="154" width="356" height="404" rx="14"/></clipPath>
+            <clipPath id="s1-clip-3"><rect x="860" y="154" width="356" height="404" rx="14"/></clipPath>
+          </defs>
+
+          <!-- 画布背景 -->
+          <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+          <!-- 统一页眉 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="24" width="286" height="26" rx="13" fill="#F0F5FA" stroke="#BFD7ED" stroke-width="1.2"/>
+            <text x="207" y="41.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#004B87">面向经管类专业的智能体通识 · 第 1 章 第 1 图</text>
+            <text x="64" y="84" font-size="26" font-weight="700" fill="#0F172A">图 1-1 三次能力外化：从体力、计算力到决策辅助力</text>
+            <text x="64" y="110" font-size="14" fill="#64748B">梳理工业革命、信息革命到智能时代的能力跃迁，明确经济管理重心的演进方向</text>
+            <line x1="64" y1="128" x2="1216" y2="128" stroke="#E2E8F0" stroke-width="1.5"/>
+          </g>
+
+          <!-- Card 1: 体力的外化 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="154" width="356" height="404" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s1-shadow)"/>
+            <g clip-path="url(#s1-clip-1)">
+              <rect x="64" y="154" width="356" height="74" fill="#EEF2F6"/>
+              <line x1="64" y1="228" x2="420" y2="228" stroke="#CBD5E1" stroke-width="1.2"/>
+            </g>
+            <rect x="86" y="173" width="44" height="36" rx="10" fill="#1E3A5F"/>
+            <text x="108" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">01</text>
+            <text x="144" y="191" font-size="20" font-weight="700" fill="#0F172A">体力的外化</text>
+            <text x="144" y="211" font-size="12.5" font-weight="500" fill="#64748B">工业革命 · 蒸汽机与电力</text>
+
+            <!-- 双色线框图标：齿轮 + 工厂 -->
+            <g stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(154, 260)">
+                <circle cx="26" cy="26" r="15" fill="#DCE8F5"/>
+                <circle cx="26" cy="26" r="6" fill="#FFFFFF"/>
+                <path d="M26 5v5M26 42v5M5 26h5M42 26h5M11 11l3.6 3.6M37.4 37.4l3.6 3.6M41 11l-3.6 3.6M14.6 37.4l-3.6 3.6" fill="none"/>
+              </g>
+              <g transform="translate(268, 260)">
+                <rect x="4" y="24" width="44" height="24" rx="2" fill="#DCE8F5"/>
+                <path d="M4 24l14-10v10l14-10v10l16-10v10" fill="#FFFFFF"/>
+                <rect x="36" y="6" width="8" height="14" rx="1" fill="#DCE8F5"/>
+                <rect x="12" y="33" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="23" y="33" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="34" y="33" width="6" height="6" fill="#FFFFFF"/>
+              </g>
+            </g>
+
+            <text x="242" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">肌肉力量延伸 → 机械动能替代</text>
+            <text x="242" y="396" text-anchor="middle" font-size="13.5" fill="#475569">
+              <tspan x="242" dy="0">机器接管高强度体力劳动，</tspan>
+              <tspan x="242" dy="24">催生现代工厂制度与泰勒制科学管理</tspan>
+            </text>
+
+            <rect x="84" y="492" width="316" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+            <text x="242" y="519" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3A5F">管理重心：标准化动作与物理生产效率</text>
+          </g>
+
+          <!-- 箭头 1 -> 2 -->
+          <line x1="426" y1="356" x2="450" y2="356" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="457,356 447,350 447,362" fill="#64748B"/>
+
+          <!-- Card 2: 计算力的外化 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="462" y="154" width="356" height="404" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s1-shadow)"/>
+            <g clip-path="url(#s1-clip-2)">
+              <rect x="462" y="154" width="356" height="74" fill="#EEF2F6"/>
+              <line x1="462" y1="228" x2="818" y2="228" stroke="#CBD5E1" stroke-width="1.2"/>
+            </g>
+            <rect x="484" y="173" width="44" height="36" rx="10" fill="#1E3A5F"/>
+            <text x="506" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">02</text>
+            <text x="542" y="191" font-size="20" font-weight="700" fill="#0F172A">计算力的外化</text>
+            <text x="542" y="211" font-size="12.5" font-weight="500" fill="#64748B">信息革命 · 计算机与 ERP</text>
+
+            <!-- 双色线框图标：芯片 + 数据库 -->
+            <g stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(552, 260)">
+                <rect x="11" y="11" width="30" height="30" rx="4" fill="#DCE8F5"/>
+                <rect x="19" y="19" width="14" height="14" rx="2" fill="#FFFFFF"/>
+                <path d="M19 4v7M26 4v7M33 4v7M19 41v7M26 41v7M33 41v7M4 19h7M4 26h7M4 33h7M41 19h7M41 26h7M41 33h7" fill="none"/>
+              </g>
+              <g transform="translate(668, 260)">
+                <ellipse cx="24" cy="12" rx="16" ry="6" fill="#DCE8F5"/>
+                <path d="M8 12v28c0 3.3 7.2 6 16 6s16-2.7 16-6V12" fill="#FFFFFF"/>
+                <path d="M8 22c0 3.3 7.2 6 16 6s16-2.7 16-6" fill="none"/>
+                <path d="M8 31c0 3.3 7.2 6 16 6s16-2.7 16-6" fill="none"/>
+              </g>
+            </g>
+
+            <text x="640" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">人脑算力延伸 → 数字化逻辑计算</text>
+            <text x="640" y="396" text-anchor="middle" font-size="13.5" fill="#475569">
+              <tspan x="640" dy="0">软件接管海量记账、库存核算与报表，</tspan>
+              <tspan x="640" dy="24">依赖结构化数据与预先写死的确定规则</tspan>
+            </text>
+
+            <rect x="482" y="492" width="316" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+            <text x="640" y="519" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3A5F">管理重心：流程规范化、数据流转与确定性规则</text>
+          </g>
+
+          <!-- 箭头 2 -> 3（深海蓝强调） -->
+          <line x1="824" y1="356" x2="848" y2="356" stroke="#004B87" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="855,356 844,349 844,363" fill="#004B87"/>
+
+          <!-- Card 3: 决策辅助力的外化（深海蓝高亮） -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="860" y="154" width="356" height="404" rx="14" fill="#F0F5FA" stroke="#004B87" stroke-width="2" filter="url(#s1-shadow-focus)"/>
+            <g clip-path="url(#s1-clip-3)">
+              <rect x="860" y="154" width="356" height="74" fill="#004B87"/>
+            </g>
+            <rect x="882" y="173" width="44" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+            <text x="904" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">03</text>
+            <text x="940" y="191" font-size="20" font-weight="700" fill="#FFFFFF">决策辅助力的外化</text>
+            <text x="940" y="211" font-size="12.5" font-weight="500" fill="#BFDBFE">智能时代 · 大语言模型与智能体</text>
+
+            <!-- 双色线框图标：大脑节点 + 人机握手 -->
+            <g stroke="#004B87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(950, 260)">
+                <path d="M24 8c-7 0-12 5-12 11.5 0 2.8 1 5.2 2.6 7-1 1.7-1.6 3.7-1.6 6 0 5.5 4.5 9.5 10 9.5h1V8z" fill="#CBE0F5"/>
+                <line x1="24" y1="15" x2="38" y2="15"/>
+                <line x1="24" y1="25" x2="42" y2="25"/>
+                <line x1="24" y1="35" x2="37" y2="35"/>
+                <circle cx="40" cy="15" r="3.2" fill="#FFFFFF"/>
+                <circle cx="44" cy="25" r="3.2" fill="#CBE0F5"/>
+                <circle cx="39" cy="35" r="3.2" fill="#FFFFFF"/>
+              </g>
+              <g transform="translate(1066, 260)">
+                <path d="M4 22l10-9 8 5 10-6 12 9-6 9-13 6-11-4z" fill="#CBE0F5"/>
+                <path d="M22 18l-6 6c-1.5 1.5 0.5 4.2 2.8 2.6l5.5-4.8" fill="#FFFFFF"/>
+                <line x1="26" y1="26" x2="32" y2="31"/>
+                <line x1="22" y1="30" x2="28" y2="35"/>
+              </g>
+            </g>
+
+            <text x="1038" y="362" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">非标意图理解、多步规划与工具调用</text>
+            <text x="1038" y="396" text-anchor="middle" font-size="13.5" fill="#334155">
+              <tspan x="1038" dy="0">首次跨越非结构化自然语言门槛，</tspan>
+              <tspan x="1038" dy="24">在授权边界内自主查资料并起草方案</tspan>
+            </text>
+
+            <rect x="880" y="492" width="316" height="44" rx="10" fill="#FFFFFF" stroke="#7FB3D5" stroke-width="1.4"/>
+            <text x="1038" y="519" text-anchor="middle" font-size="13" font-weight="700" fill="#004B87">管理重心：任务规约、人机协同与最终责任兜底</text>
+          </g>
+
+          <!-- 底部升华横幅 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <rect x="64" y="582" width="1152" height="60" rx="10" fill="#EEF4FA" stroke="#BFD7ED" stroke-width="1.5"/>
+            <text x="640" y="618" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">
+              能力延伸（人推一步走一步）
+              <tspan fill="#004B87" font-weight="800">   →   </tspan>
+              能力外化（人定目标，系统自主拆解执行，人类承担最终法律与商业责任）
+            </text>
+          </g>
+
+          <!-- 统一页脚 -->
+          <g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+            <line x1="64" y1="666" x2="1216" y2="666" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="64" y="694" font-size="12" fill="#64748B">《面向经管类专业的智能体通识》</text>
+            <text x="1216" y="694" text-anchor="end" font-size="12" fill="#64748B">第 1 章 管理的坐标 · 图 1-1</text>
+          </g>
+        </svg>
