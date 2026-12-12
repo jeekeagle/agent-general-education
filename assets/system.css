@@ -3,6 +3,24 @@
    母题：管理的坐标 —— 三次能力外化，一条责任边界
    ========================================================================== */
 
+/* 霞鹜文楷 LXGW WenKai（SIL OFL 1.1）
+   自托管子集版：按站点用字 + GB2312 全字集裁切，6763 个简体常用字，
+   覆盖后续章节写作；缺字自动回落到系统楷体/宋体。 */
+@font-face{
+  font-family:"LXGW WenKai";
+  src:url("fonts/wenkai-regular.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"LXGW WenKai";
+  src:url("fonts/wenkai-bold.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+
 :root{
   /* 底色 */
   --paper:#FFFFFF;
@@ -20,27 +38,30 @@
   --ochre-soft:#FDF1EA;
   --ochre-line:#E8C4B2;
 
-  /* 字体 */
-  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","SimSun",serif;
-  --mono:"SF Mono","Cascadia Mono","JetBrains Mono","Consolas",monospace;
+  /* 字体：全站统一霞鹜文楷，中英文由同一字体处理；
+     均保留系统楷体/宋体作为缺字与加载失败时的回落 */
+  --sans:"LXGW WenKai","霞鹜文楷","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  --serif:"LXGW WenKai","霞鹜文楷","Songti SC","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+  --mono:"LXGW WenKai","霞鹜文楷","SF Mono","Cascadia Mono","JetBrains Mono","Consolas",monospace;
 
   --w:1160px;
   --pad:44px;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+/* 注意：这里不能用 overflow-x:hidden —— 它会让 html 成为滚动容器，
+   使 .rd-side 的 position:sticky 整体失效（侧栏会跟着页面滚走）。
+   横向溢出改由各区块自身约束，见 .rd / .rd-main 的 min-width:0。 */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   background:var(--paper);
   color:var(--ink);
   font-family:var(--sans);
   font-size:16px;
   line-height:1.7;
-  -webkit-font-smoothing:antialiased;
+  /* 楷体笔画细，关闭灰度抗锯齿让横画更实；subpixel 在深色字上更清晰 */
+  -webkit-font-smoothing:subpixel-antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-  max-width:100vw;
 }
 img,svg{display:block;max-width:100%}
 a{color:inherit}
@@ -55,7 +76,11 @@ a{color:inherit}
 }
 .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 
-h1,h2,h3,h4{font-weight:900;letter-spacing:-.03em;line-height:1.22}
+/* 标题字重说明：霞鹜文楷只提供 400 / 700 两档实录字重。
+   若沿用原来的 900，浏览器会对楷体做合成加粗，把起收笔的笔锋填平，
+   字形反而退回黑体观感。因此标题统一用 700 的真实 Medium 字重，
+   粗细梯度靠字号与字距建立，不靠合成加粗。 */
+h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-height:1.22}
 
 /* ==========================================================================
    顶栏
@@ -74,7 +99,7 @@ h1,h2,h3,h4{font-weight:900;letter-spacing:-.03em;line-height:1.22}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
 .brand-logo{width:34px;height:34px;flex-shrink:0}
 .brand-txt{display:flex;flex-direction:column;line-height:1.25}
-.brand-txt b{font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand-txt b{font-size:15.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .brand-txt span{
   font-family:var(--mono);font-size:10px;letter-spacing:.12em;
   color:var(--ink-4);text-transform:uppercase;
@@ -180,7 +205,7 @@ h1.hero-h1 .muted{color:var(--ink-3)}
   padding-left:4px;margin-bottom:46px;position:relative;z-index:2;
 }
 .book-title{
-  font-size:25px;font-weight:900;line-height:1.44;
+  font-size:25px;font-weight:700;line-height:1.44;
   letter-spacing:-.02em;position:relative;z-index:2;
   padding-left:4px;margin-bottom:auto;
 }
@@ -259,7 +284,7 @@ h1.hero-h1 .muted{color:var(--ink-3)}
   font-family:var(--sans);font-size:11.5px;fill:var(--ink-4);
 }
 .ax-lbl-strong{font-family:var(--sans);font-size:12.5px;fill:var(--ink-2);font-weight:600}
-.ax-pt-lbl{font-family:var(--sans);font-size:13.5px;fill:var(--ink);font-weight:800}
+.ax-pt-lbl{font-family:var(--sans);font-size:13.5px;fill:var(--ink);font-weight:700}
 .ax-pt-sub{font-family:var(--mono);font-size:10.5px;fill:var(--ink-4);letter-spacing:.04em}
 .ax-boundary{stroke:var(--ochre);stroke-width:1.2;stroke-dasharray:6 5}
 .ax-boundary-lbl{font-family:var(--sans);font-size:11.5px;fill:var(--ochre);font-weight:700}
@@ -285,7 +310,7 @@ h1.hero-h1 .muted{color:var(--ink-3)}
   font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
   color:var(--ink-4);text-transform:uppercase;margin-bottom:12px;
 }
-.era-n{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:9px}
+.era-n{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:9px}
 .era:last-child .era-n{color:var(--ochre)}
 .era-p{
   font-family:var(--serif);font-size:14.5px;line-height:1.78;color:var(--ink-2);
@@ -347,7 +372,7 @@ h1.hero-h1 .muted{color:var(--ink-3)}
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
   color:var(--ink-4);text-transform:uppercase;margin-bottom:20px;
 }
-.creed-l{font-size:25px;font-weight:900;line-height:1.62;letter-spacing:-.03em}
+.creed-l{font-size:25px;font-weight:700;line-height:1.62;letter-spacing:-.03em}
 .creed-l em{font-style:normal;color:var(--ochre)}
 .creed-p{
   font-family:var(--serif);font-size:14.5px;line-height:1.85;color:var(--ink-2);
@@ -390,7 +415,7 @@ h1.hero-h1 .muted{color:var(--ink-3)}
   font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
   color:var(--ink-4);margin-bottom:9px;
 }
-.qc-n{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:9px}
+.qc-n{font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:9px}
 .qc.hot .qc-n{color:var(--ochre)}
 .qc-p{font-family:var(--serif);font-size:14px;line-height:1.78;color:var(--ink-2)}
 
@@ -409,7 +434,7 @@ a.toc-item:hover{background:var(--paper-soft)}
   color:var(--ink-4);white-space:nowrap;
 }
 .toc-item.on .toc-n{color:var(--ochre);font-weight:700}
-.toc-item.on .toc-t{color:var(--ochre);font-weight:800}
+.toc-item.on .toc-t{color:var(--ochre);font-weight:700}
 .toc-item.on .toc-s{color:var(--ochre)}
 .toc-item.on .toc-t::after{
   content:"可阅读";margin-left:8px;font-size:10px;font-weight:600;
@@ -438,7 +463,7 @@ a.toc-item:hover{background:var(--paper-soft)}
   width:88px;height:88px;border:1px solid var(--paper-line);border-radius:4px;
   display:grid;place-items:center;background:#fff;position:relative;
 }
-.author-mark span{font-size:30px;font-weight:900;letter-spacing:-.04em;color:var(--ochre)}
+.author-mark span{font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--ochre)}
 .author-mark::after{
   content:"";position:absolute;left:18px;right:18px;bottom:16px;height:1.5px;background:var(--ink);
 }
@@ -507,21 +532,27 @@ a.toc-item:hover{background:var(--paper-soft)}
 }
 .doc-meta{
   font-size:13.5px;color:var(--ink-3);
-  display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+  display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;
 }
 .doc-meta .m-book{flex-shrink:0}
+/* 字数与时长作为整体换行，组内不拆 */
 .doc-meta .m-facts{
-  display:inline-flex;align-items:center;gap:14px;flex-wrap:nowrap;
+  display:inline-flex;align-items:center;gap:6px 14px;
+  flex-wrap:wrap;min-width:0;
 }
 .doc-meta i{
   font-style:normal;font-family:var(--mono);font-size:10.5px;
   letter-spacing:.06em;color:var(--ink-4);
+  white-space:nowrap;
 }
 
 /* 正文排版 */
+/* 正文：楷体字面比黑体略小、笔画更细，字号上调 0.5px 并略放宽字距，
+   保证长段阅读时字形不粘连。行距保持 2.0 以上，楷体需要更多呼吸空间。 */
 .doc p{
   font-family:var(--serif);
-  font-size:17px;line-height:2.02;color:#25282D;
+  font-size:17.5px;line-height:2.05;color:#25282D;
+  letter-spacing:.012em;
   margin-bottom:1.35em;
   text-align:justify;
 }
@@ -537,7 +568,7 @@ a.toc-item:hover{background:var(--paper-soft)}
 }
 .doc h4{
   font-size:15px;letter-spacing:-.01em;margin:1.7em 0 .8em;
-  color:var(--ink-2);font-weight:800;
+  color:var(--ink-2);font-weight:700;
 }
 
 .doc blockquote{
@@ -733,7 +764,7 @@ td strong{font-weight:700;color:var(--ink);font-family:var(--sans);font-size:13.
 }
 .rd-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .rd-brand-logo{width:25px;height:25px;flex-shrink:0}
-.rd-brand-txt{font-size:14.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap}
+.rd-brand-txt{font-size:14.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
 .rd-progress{
   flex:1;max-width:460px;height:2px;background:var(--paper-line);
   border-radius:2px;overflow:hidden;
@@ -761,19 +792,39 @@ td strong{font-weight:700;color:var(--ink);font-family:var(--sans);font-size:13.
 .rd-menu em::after{top:4px}
 
 /* 两栏骨架 */
+/* 布局：flex。
+   侧栏 sticky 的常见陷阱：容器（.rd）的底边如果早于侧栏底边结束，
+   滚到页面末尾时侧栏会被容器"顶"上去，目录标题随之滚出视口。
+   这里的处理是把页脚也算进容器的可粘范围 —— 见 .rd::before 占位。 */
 .rd{
-  max-width:1108px;margin:0 auto;padding:0 var(--pad);
-  display:grid;grid-template-columns:264px minmax(0,1fr);
-  gap:56px;align-items:start;
+  max-width:1108px;margin:0 auto;
+  padding:0 var(--pad);
+  display:flex;align-items:flex-start;gap:56px;
 }
 
 /* 左：目录 */
+/* 侧栏常驻：sticky 在 62px 顶栏之下，独立滚动。
+   高度用 100dvh（移动端地址栏收起时不跳动），并留 16px 底边距，
+   避免滚到页面末尾时侧栏被顶出视口、目录标题看不见。
+   box-sizing 为 border-box，故 padding 已含在 max-height 内。 */
+/* 侧栏常驻（关键约束）。
+   sticky 元素的底边不能越过其容器底边，而 .rd 的底边正是页脚顶边。
+   页面滚到底时，页脚顶边位于 视口高-页脚高 处；若侧栏高度大到
+   62 + 高度 > 视口高-页脚高，浏览器就会把侧栏整体上推，目录标题被顶出屏幕。
+   所以高度预算必须扣掉顶栏(62)与页脚(约104)，保证任何滚动位置都能看到目录顶部。 */
 .rd-side{
-  position:sticky;top:62px;align-self:start;
-  max-height:calc(100vh - 62px);overflow-y:auto;overscroll-behavior:contain;
-  padding:32px 22px 48px 0;
+  position:sticky;top:62px;align-self:flex-start;
+  width:264px;flex:0 0 264px;
+  max-height:calc(100dvh - 62px - 104px);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:26px 22px 32px 0;
   border-right:1px solid var(--paper-line);
   scrollbar-width:thin;
+  scrollbar-gutter:stable;
+}
+/* 不支持 dvh 的旧浏览器回退 */
+@supports not (height:100dvh){
+  .rd-side{max-height:calc(100vh - 62px - 16px)}
 }
 .rd-side::-webkit-scrollbar{width:3px}
 .rd-side::-webkit-scrollbar-thumb{background:var(--paper-line);border-radius:3px}
@@ -781,7 +832,7 @@ td strong{font-weight:700;color:var(--ink);font-family:var(--sans);font-size:13.
   display:flex;align-items:center;justify-content:space-between;
   padding-bottom:13px;border-bottom:1px solid var(--ink);margin-bottom:20px;
 }
-.rd-side-h span{font-size:12.5px;font-weight:800;letter-spacing:.2em;color:var(--ink)}
+.rd-side-h span{font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--ink)}
 .rd-close{
   display:none;background:none;border:none;cursor:pointer;
   font-family:inherit;font-size:19px;line-height:1;color:var(--ink-3);padding:2px 4px;

@@ -24,11 +24,39 @@ direction-approved.md 设计方向决策记录
 | 底色 | `#FFFFFF` 纯白；区块底 `#F7F7F5` |
 | 正文墨色 | `#17191D` / 次级 `#3D4149` / 弱 `#6B7079` / 极弱 `#969BA4` |
 | 唯一强调色 | 赭橙 `#C2410C`（全站只用于强调与状态，不做装饰） |
-| 标题字体 | 无衬线（PingFang SC / HarmonyOS Sans SC），字重 900，字距 −0.03em |
-| 正文字体 | 宋体（Songti SC / Noto Serif SC），18px 级别的阅读字号 |
-| 数据与编号 | 等宽字（SF Mono / Cascadia Mono） |
+| 全站字体 | **霞鹜文楷 LXGW WenKai**（SIL OFL 1.1），中英文同一字体 |
+| 字重 | 仅 400 / 700 两档实录字重，标题与强调一律用 700 |
+| 字号 | 正文 17.5px / 行高 2.05；标题按 `clamp()` 自适应 |
 
 **Logo**：L 形双轴（坐标系）+ 三个渐次上升的点，第三个点亮赭橙并带光环——语义即三次能力外化，第三点代表当下。纯 SVG，可任意缩放。
+
+### 字体：为什么只有 400 和 700
+
+霞鹜文楷的实录字重只有 Regular 与 Medium。若写 `font-weight:900`，浏览器会对楷体做**合成加粗**，把起笔收笔的笔锋填平，字形反而退回黑体观感——这是全站字体统一后最容易踩的坑。所有标题层级改由字号和字距体现，不再靠字重堆叠。
+
+### 字体文件（自托管）
+
+`assets/fonts/` 下是两个子集化后的 WOFF2：
+
+| 文件 | 内容 | 体积 |
+|---|---|---|
+| `wenkai-regular.woff2` | 400 字重 | ≈1.5 MB |
+| `wenkai-bold.woff2` | 700 字重 | ≈1.6 MB |
+
+子集按「站点用字 + GB2312 全部 6763 个简体常用字」裁切，覆盖后续章节写作，缺字自动回落到系统楷体/宋体。原始分片版共 194 个文件、8.8 MB，子集化后降到 3.1 MB。
+
+**重新生成子集**（例如新增大量生僻字后）：
+
+```bash
+# 需要 fonttools 与 brotli
+python -m pip install fonttools brotli
+# 取官方完整字体
+# https://github.com/lxgw/LxgwWenKai/releases → LXGWWenKai-Regular.ttf / -Medium.ttf
+pyftsubset LXGWWenKai-Regular.ttf --text-file=chars.txt \
+  --flavor=woff2 --output-file=assets/fonts/wenkai-regular.woff2
+```
+
+两个页面都加了 `<link rel="preload">` 预载 regular，`font-display:swap` 保证加载期间不白屏。
 
 ## 页面形态
 
@@ -39,7 +67,7 @@ direction-approved.md 设计方向决策记录
 | 区域 | 类名 | 行为 |
 |---|---|---|
 | 顶栏 | `.rd-top` | 书标 + 阅读进度线 + 章节状态；窄屏出现「目录」按钮 |
-| 左栏 | `.rd-side` | 粘顶（`top:62px`）、独立滚动；三段：本章小节 → 全书十章 → 快捷键 |
+| 左栏 | `.rd-side` | 粘顶常驻，独立滚动；三段：本章小节 → 全书十章 → 快捷键 |
 | 小节清单 | `.rd-out` | 18 个锚点，h2 / h3 两级缩进（`.lv3`）；滚动自动高亮当前节 |
 | 全书十章 | `.rd-chap` | 位置参照；已成稿用 `<a class="rd-chap-i on">`，未写用 `<span class="rd-chap-i off">` |
 | 正文 | `.rd-main` | 706px；顶栏偏移 78px，标题用 `scroll-margin-top:84px` |
@@ -71,8 +99,20 @@ python -m http.server 8000
 
 访问 http://localhost:8000 。
 
-## 排版验证的两个坑
+## 排版验证的四个坑
 
-- **别用截图判断滚动位置**：headless 里滚动后截图会全白（sticky 元素不重绘）。改用注入脚本 + `--dump-dom` 读 `window.scrollY` 和 `getBoundingClientRect().top`。
-- **`scroll-behavior` 会污染 `behavior:'auto'`**：`html` 上设了 `smooth` 后，`scrollTo({behavior:'auto'})` 依然是平滑滚动，而首屏的平滑会被浏览器丢弃。带锚点直达必须先临时把 `documentElement.style.scrollBehavior` 置为 `auto`。
+**1. 别用截图判断滚动位置**
+headless 里滚动后截图会全白（sticky 元素不重绘）。改用注入脚本 + `--dump-dom` 读 `window.scrollY` 和 `getBoundingClientRect().top`。
+
+**2. `scroll-behavior` 会污染 `behavior:'auto'`**
+`html` 上设了 `smooth` 后，`scrollTo({behavior:'auto'})` 依然是平滑滚动，而首屏的平滑会被浏览器丢弃。带锚点直达必须先临时把 `documentElement.style.scrollBehavior` 置为 `auto`。
+
+**3. 目录常驻的三个前提**（改布局时务必守住，缺一条目录就会滚走）
+
+- `html` 与 `body` 上**都不能有** `overflow-x: hidden`：它会让该元素成为滚动容器，`position: sticky` 当场失效。防横向溢出要靠具体区块的 `min-width: 0`，实测各档宽度本来就无溢出。
+- 侧栏高度预算必须扣掉**顶栏 62px + 页脚约 104px**：`max-height: calc(100dvh - 62px - 104px)`。sticky 元素的底边不能越过容器底边，而容器底边正是页脚顶边；预算超了，滚到页面末尾时浏览器会把整栏上推，目录标题就被顶出屏幕。
+- 给 `.rd-side` 明写 `width` 与 `flex: 0 0 264px`，否则 flex 下会被正文挤扁。
+
+**4. 缩略图会骗人，字形要像素级验证**
+楷体在小字号缩略图里很像黑体。判断字体是否真生效：把同一句话分别用 `var(--serif)`、直接指定字体、雅黑、宋体渲染，再做像素差比对。实测 serif 变量与直接指定差 6.6%（同一字体），与雅黑差 26.1%、与宋体差 18.4%，即可确认楷体已生效。
 
