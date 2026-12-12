@@ -11,25 +11,90 @@
 </head>
 <body>
 
-<header class="reader-top">
-  <div class="reader-top-in">
-    <a class="reader-back" href="index.html">
-      <span aria-hidden="true">←</span> 返回书页
+<header class="rd-top">
+  <div class="rd-top-in">
+    <a class="rd-brand" href="index.html">
+      <svg class="rd-brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M7 5v29h29" stroke="#17191D" stroke-width="2.4" stroke-linecap="square"/>
+        <circle cx="15" cy="26" r="2.8" fill="#17191D"/>
+        <circle cx="22.5" cy="20.5" r="2.8" fill="#17191D"/>
+        <circle cx="31" cy="13.5" r="3.8" fill="#C2410C"/>
+      </svg>
+      <span class="rd-brand-txt">面向经管专业的智能体通识</span>
     </a>
-    <div class="reader-progress"><i id="progressBar"></i></div>
-    <span class="reader-tag">第一章 · 已成稿</span>
+    <div class="rd-progress"><i id="progressBar"></i></div>
+    <div class="rd-top-r">
+      <span class="rd-state">第一章 · 已成稿</span>
+      <button class="rd-menu" id="rdMenu" type="button" aria-label="打开目录" aria-expanded="false">
+        <em aria-hidden="true"></em> 目录
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="doc">
+<div class="rd" id="rd">
+
+  <aside class="rd-side" id="rdSide" aria-label="全书目录">
+    <div class="rd-side-h">
+      <span>目 录</span>
+      <button class="rd-close" id="rdClose" type="button" aria-label="关闭目录">×</button>
+    </div>
+
+    <div class="rd-lbl">本章小节</div>
+    <ul class="rd-out" id="rdOut">
+      <li><a href="#s-intro">开篇导引</a></li>
+      <li><a href="#s-11">1.1 从工具延伸到能力外化</a></li>
+      <li class="lv3"><a href="#s-111">1.1.1 能力延伸与能力外化的区别</a></li>
+      <li class="lv3"><a href="#s-112">1.1.2 确定性规则与概率性推理的分界</a></li>
+      <li class="lv3"><a href="#s-113">1.1.3 信息处理成本下降带来的变化</a></li>
+      <li><a href="#s-12">1.2 决策分工与权责边界</a></li>
+      <li class="lv3"><a href="#s-121">1.2.1 管理决策的五个基本环节</a></li>
+      <li class="lv3"><a href="#s-122">1.2.2 预测与判断的分离</a></li>
+      <li class="lv3"><a href="#s-123">1.2.3 沃尔玛的供应商自动议价</a></li>
+      <li><a href="#s-13">1.3 为什么技术投入难以立刻见效</a></li>
+      <li class="lv3"><a href="#s-131">1.3.1 从电动机普及到生产率 J 曲线</a></li>
+      <li class="lv3"><a href="#s-132">1.3.2 管理者工作重心的转变</a></li>
+      <li class="lv3"><a href="#s-133">1.3.3 岗位任务四象限分类</a></li>
+      <li class="lv3"><a href="#s-134">1.3.4 承上启下：走进企业演进基础</a></li>
+      <li><a href="#s-sum">本章小结</a></li>
+      <li><a href="#s-ref">延伸阅读与参考文献</a></li>
+      <li><a href="#s-ask">思考与讨论题</a></li>
+      <li><a href="#s-exp">配套在线实践练习</a></li>
+    </ul>
+
+    <div class="rd-lbl" style="margin-top:30px;">全书十章</div>
+    <ul class="rd-chap">
+      <li><a class="rd-chap-i on" href="chapter-01.html" aria-current="page"><i>01</i><b>管理的坐标</b></a></li>
+      <li><span class="rd-chap-i off"><i>02</i><b>企业演进基础</b></span></li>
+      <li><span class="rd-chap-i off"><i>03</i><b>大语言模型</b></span></li>
+      <li><span class="rd-chap-i off"><i>04</i><b>提示词设计</b></span></li>
+      <li><span class="rd-chap-i off"><i>05</i><b>知识库与记忆管理</b></span></li>
+      <li><span class="rd-chap-i off"><i>06</i><b>外部工具调用</b></span></li>
+      <li><span class="rd-chap-i off"><i>07</i><b>多智能体协作</b></span></li>
+      <li><span class="rd-chap-i off"><i>08</i><b>数据分析与商业决策</b></span></li>
+      <li><span class="rd-chap-i off"><i>09</i><b>风险、伦理与责任边界</b></span></li>
+      <li><span class="rd-chap-i off"><i>10</i><b>结课项目：人机改造方案</b></span></li>
+    </ul>
+
+    <div class="rd-keys">
+      <kbd>J</kbd><kbd>K</kbd> 上下节　<kbd>Esc</kbd> 收起目录
+    </div>
+  </aside>
+
+  <div class="rd-scrim" id="rdScrim" hidden></div>
+
+  <main class="rd-main">
+    <nav class="rd-crumb" aria-label="位置">
+      <a href="index.html">书页</a><s>／</s><a href="index.html#contents">全书目录</a><s>／</s><span>第一章</span>
+    </nav>
+
+    <article class="doc">
 
   <div class="doc-head">
-    <div class="doc-kicker">第一章</div>
     <h1>管理的坐标：<br>从体力、计算力到决策力的外化</h1>
     <div class="doc-meta">
-      <span>《面向经管专业的智能体通识》</span>
-      <i>约 12000 字</i>
-      <i>阅读约 30 分钟</i>
+      <span class="m-book">《面向经管专业的智能体通识》</span>
+      <span class="m-facts"><i>约 12000 字</i><i>阅读约 30 分钟</i></span>
     </div>
   </div>
 
@@ -60,7 +125,7 @@
   </div>
 
   <!-- 开篇导引 -->
-  <h2>开篇导引</h2>
+  <h2 id="s-intro">开篇导引</h2>
 
   <p>如果你最近在实习、写课程论文或参加社团活动时用过人工智能工具，大概会有一种很直观的感受：个人干活确实变快了。以前要花一整个下午整理的会议纪要、翻半天才能理出头绪的行业资料、对着空白屏幕发愁的邮件初稿，现在几分钟就能拿出一份像样的版本。</p>
 
@@ -75,11 +140,11 @@
   <p>面对隔几个月就翻新一次的技术名词和软件产品，经济管理学科的读者真正需要掌握的，不是某一款工具怎么点按钮，而是看懂这场变化的底层坐标。全书第一章只讲透一个核心观点：<strong>智能体不是又一款功能更强的办公软件，而是人类第一次把初级分析和执行的本事从个人大脑里分离出来，交给了可以独立干活的外部系统；驾驭这种新型数字劳动力，底层逻辑与管理人一脉相承——管理者的工作重心正从亲力亲为处理信息和流程，转向把目标说清楚、把分工排合理，并为最终结果负责。</strong></p>
 
   <!-- 1.1 -->
-  <h2>1.1 从工具延伸到能力外化：智能体改变了什么</h2>
+  <h2 id="s-11">1.1 从工具延伸到能力外化：智能体改变了什么</h2>
 
   <p>一提到智能体，很多人会下意识地把它当成电子表格、文档软件或者财务系统的升级版。如果只是把智能体当成更顺手的软件，我们很容易看走眼。要理解它为什么会深刻影响未来的企业和职场，得先弄明白一个简单却很管用的区分：顺手工具和独立帮手，到底差在哪里？</p>
 
-  <h3>1.1.1 能力延伸与能力外化的区别</h3>
+  <h3 id="s-111">1.1.1 能力延伸与能力外化的区别</h3>
 
   <p>人类很早就学会用工具来弥补自身体力或脑力的不足。但在商业和生产史上，人类借助外部工具提高效率，其实分成两个完全不同的层次：第一层叫<strong>能力延伸</strong>，第二层叫<strong>能力外化</strong>。</p>
 
@@ -97,7 +162,7 @@
 
   <p>回顾过去三百年，每一次真正改写商业格局的技术浪潮，本质上都不是把旧工具造得更精美，而是把人类身上的某一项稀缺能力规模化地外化了出去。</p>
 
-  <h3>1.1.2 确定性规则与概率性推理的分界</h3>
+  <h3 id="s-112">1.1.2 确定性规则与概率性推理的分界</h3>
 
   <p>沿着能力外化这条线索往回看，过去三百年里，人类生产力大致经历了三次大跨越：</p>
 
@@ -156,7 +221,7 @@
 
   <p>理解了这一点，你就能明白为什么企业不能用买财务软件的老办法去管智能体。买一套财务软件，验收时算对账就可以放心用十年；但用智能体，必须像管理一名能力很强、却可能会犯错的新助理一样，时刻给它划好边界、做好把关。</p>
 
-  <h3>1.1.3 信息处理成本下降带来的业务与能力变化</h3>
+  <h3 id="s-113">1.1.3 信息处理成本下降带来的业务与能力变化</h3>
 
   <p>聊完技术本身的变化，我们再来看一个和每个读者——尤其是正在读书或刚步入职场的年轻人——最切身相关的问题：智能体普及之后，对企业和个人的饭碗到底意味着什么？</p>
 
@@ -182,11 +247,11 @@
   <p>看清这一点，焦虑就会少很多。智能体并不是要消灭管理者的价值，而是在倒逼每一个职场人把精力从低价值的重复劳动里抽出来，尽早去练那几项机器替代不了的真本事。</p>
 
   <!-- 1.2 -->
-  <h2>1.2 决策分工与权责边界：智能体进入管理流程之后</h2>
+  <h2 id="s-12">1.2 决策分工与权责边界：智能体进入管理流程之后</h2>
 
   <p>明白了智能体的经济意义和概率特性之后，我们把镜头拉近到日常工作场景里：假如明天你的团队引入了智能体，一件完整的工作到底该怎么分？哪些步骤可以放心交给它，哪些环节绝对不能松手？</p>
 
-  <h3>1.2.1 管理决策的五个基本环节</h3>
+  <h3 id="s-121">1.2.1 管理决策的五个基本环节</h3>
 
   <p>现代管理决策理论的奠基人、诺贝尔经济学奖得主赫伯特·西蒙（Herbert A. Simon）在 1960 年出版的《管理决策新科学》中指出，管理的核心就是做决策。但现实中的人并不是无所不知的超级大脑，每个人的时间有限、注意力有限、一次能记住和算清楚的变量也有限——西蒙把这种现实局限称为<strong>有限理性（Bounded Rationality）</strong>。因为理性有限，我们平时做决定很少能把全天下的办法都找全再挑最好的，大多数时候只是在有限时间里找一个过得去的办法。</p>
 
@@ -208,7 +273,7 @@
 
   <p>而后面两步——<strong>权衡取舍、承担责任</strong>——则是人类管理者无论如何都不能让渡的底线。</p>
 
-  <h3>1.2.2 预测与判断的分离：为什么最终责任必须由人承担</h3>
+  <h3 id="s-122">1.2.2 预测与判断的分离：为什么最终责任必须由人承担</h3>
 
   <p>为什么不能让智能体替人做最终决定并承担责任？</p>
 
@@ -218,7 +283,7 @@
 
   <p>因此，在起草方案（第 3 步）和权衡取舍（第 4 步）之间，凡是涉及资金、合同、对外承诺和合规风险的业务，都必须加一道明确的人工把关节点——专业上称之为<strong>人在回路（Human-in-the-Loop，HITL）</strong>。用最通俗的话说，就是守住一条铁律：<strong>机器出主意，人拿主意，人负责任。</strong></p>
 
-  <h3>1.2.3 商业案例分析：沃尔玛的供应商自动议价实践</h3>
+  <h3 id="s-123">1.2.3 商业案例分析：沃尔玛的供应商自动议价实践</h3>
 
   <p>听完反面的司法教训，我们来看一个正面的世界级商业案例。很多人好奇：既然不能全权放手给机器，那在真实公司里，智能体到底怎么用才能真金白银地帮企业赚钱？</p>
 
@@ -252,13 +317,13 @@
   <p>沃尔玛的故事把前面两节的道理全都串起来了。你看，它没有用智能体去裁掉核心采购专家，而是用廉价的系统去覆盖了过去顾不上的 80% 长尾市场，赚到了纯增量利润；同时，它严格守住了人机分工的底线——人定规矩、机器干活、异常人接手。</p>
 
   <!-- 1.3 -->
-  <h2>1.3 为什么技术投入难以立刻见效：历史经验与岗位分工</h2>
+  <h2 id="s-13">1.3 为什么技术投入难以立刻见效：历史经验与岗位分工</h2>
 
   <p>看到沃尔玛这么成功的案例，你可能又会回到开篇那个疑问：既然智能体这么管用，为什么现实中大多数公司给员工买了大模型账号之后，整体业绩却迟迟没有起色？</p>
 
   <p>要解开这个谜题，我们不妨把时钟拨回一百多年前，去看看人类第一次把电力引进工厂时发生的一件怪事。</p>
 
-  <h3>1.3.1 从电动机普及到生产率 J 曲线</h3>
+  <h3 id="s-131">1.3.1 从电动机普及到生产率 J 曲线</h3>
 
   <p>1990 年，斯坦福大学经济史学家保罗·大卫（Paul David）在《美国经济评论》上发表了一篇非常著名的论文，考证了 19 世纪末美国工厂普及电动机的真实历史。</p>
 
@@ -276,7 +341,7 @@
 
   <p>听完电动机工厂的故事，今天很多公司的困境就一目了然了。如果一家公司只是给全员发一个聊天机器人账号，却把原本冗长的多层审批、互不通气的数据表格和旧的考核规矩原封不动地留着，那就好比用电动机换了蒸汽机，却舍不得拆天花板上的旧皮带。员工个人写周报快了十分钟，但在低效的跨部门沟通里又白白耗掉了半小时，公司整体自然看不到变化。</p>
 
-  <h3>1.3.2 管理者工作重心的转变</h3>
+  <h3 id="s-132">1.3.2 管理者工作重心的转变</h3>
 
   <p>既然不能只换工具不改做事方式，那么对企业里的管理者和即将进入职场的年轻人来说，最先需要调整的是什么？是自己在团队里的角色定位。</p>
 
@@ -320,7 +385,7 @@
 
   <p>你看，这恰恰印证了本书引言里提出的核心判断：哪怕是刚刚入职的年轻员工，管理生涯也被大大提前了。你必须尽早学会一种过去只有主管才需要练的本事——<strong>把一件模糊的事讲清楚、定好验收标准、挑出帮手交上来的毛病，并对最终结果负责。</strong></p>
 
-  <h3>1.3.3 岗位任务四象限分类与人机分工</h3>
+  <h3 id="s-133">1.3.3 岗位任务四象限分类与人机分工</h3>
 
   <p>讲了这么多道理，怎样才能把它们立刻用到自己身上？下面给你介绍一套非常实用的分析方法——<strong>岗位任务四象限分类法</strong>。</p>
 
@@ -385,14 +450,14 @@
 
   <p>有了这张表，原本听起来很宏大的智能化转型，一下子就变成了人人都能动手梳理的具体分工清单。</p>
 
-  <h3>1.3.4 承上启下：从管理坐标走进企业演进基础</h3>
+  <h3 id="s-134">1.3.4 承上启下：从管理坐标走进企业演进基础</h3>
 
   <p>到这里，我们确立了认识智能体的三个基本坐标：从顺手工具到能力外化的历史跃迁、确定性规则与概率性推理的分界，以及机器出主意、人担最终责的管理底线，并学会了用四象限表格拆解具体岗位的人机分工。</p>
 
   <p>站稳了这些坐标后，一个紧迫的现实问题随之而来：既然像沃尔玛这样的企业已经通过智能体在长尾业务上赚到了真金白银，为什么现实中很多企业照搬了领先公司的方案，在实际落地时却频频卡壳，甚至连基础数据都读取不到？要回答这个问题，我们必须走进企业内部，理清信息化、数字化与智能化之间的演进台阶，看清系统接口与组织协作对智能体的决定性影响。这正是第 2 章将要系统探讨的内容。</p>
 
   <!-- 本章小结 -->
-  <h2>本章小结</h2>
+  <h2 id="s-sum">本章小结</h2>
 
   <ol>
     <li><strong>智能体是能力外化的最新一步，而不仅仅是更顺手的工具</strong>。以前的工具离不开人实时操控；智能体可以在人类设定好目标和规矩后，独立完成查资料、理头绪和出草案等一系列工作，并能低成本复制、跨地域调用。</li>
@@ -402,16 +467,16 @@
   </ol>
 
   <!-- 延伸阅读 -->
-  <h2>延伸阅读与参考文献</h2>
+  <h2 id="s-ref">延伸阅读与参考文献</h2>
 
-  <h3>延伸阅读推荐</h3>
+  <h3 id="s-ref-r">延伸阅读推荐</h3>
 
   <ol>
     <li><strong>阿格拉瓦尔、甘斯、戈德法布著：《预测机器：人工智能的简单经济学》</strong>（中信出版集团，2018）。全书没有复杂数学公式，用非常通俗的经济学常识讲透了当预测变便宜后，商业和职场会发生哪些变化，非常适合作为本章的同步课外读物。</li>
     <li><strong>赫伯特·西蒙著：《管理行为》（第 4 版）</strong>（机械工业出版社，2013）。管理决策领域的经典名著，帮助你从源头理解有限理性和组织决策的基本逻辑。</li>
   </ol>
 
-  <h3>参考文献</h3>
+  <h3 id="s-ref-l">参考文献</h3>
 
   <ul class="refs">
     <li data-n="[1]">SOLOW R M. We'd better watch out[N]. New York Times Book Review, 1987-07-12: 36.</li>
@@ -427,7 +492,7 @@
   </ul>
 
   <!-- 思考题 -->
-  <h2>思考与讨论题</h2>
+  <h2 id="s-ask">思考与讨论题</h2>
 
   <ol>
     <li>回想你最近一次用人工智能工具写作业或处理实习任务的经历：它帮你省下了哪几步的时间？在最后提交前，你自己又做了哪些核对和修改？这对应了本章 1.2.1 节管理决策的哪几个环节？</li>
@@ -437,7 +502,7 @@
   </ol>
 
   <!-- 实践练习 -->
-  <h2>配套在线实践练习</h2>
+  <h2 id="s-exp">配套在线实践练习</h2>
 
   <div class="doc-note">
     <div class="doc-note-k">EXP-01 · 无代码</div>
@@ -468,12 +533,14 @@
     </p>
   </div>
 
-</main>
+    <nav class="doc-nav">
+      <a href="index.html"><span aria-hidden="true">←</span> 返回书页</a>
+      <a class="nx disabled" href="#" aria-disabled="true">第二章 · 写作中</a>
+    </nav>
 
-<nav class="doc-nav">
-  <a href="index.html"><span aria-hidden="true">←</span> 返回书页</a>
-  <a class="nx disabled" href="#" aria-disabled="true">第二章 · 写作中</a>
-</nav>
+    </article>
+  </main>
+</div>
 
 <footer class="foot">
   <div class="foot-in">
@@ -495,16 +562,148 @@
 
 <script>
 (function(){
+  'use strict';
+
+  /* 阅读进度 */
   var bar = document.getElementById('progressBar');
-  if(!bar) return;
   function upd(){
+    if(!bar) return;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     var p = h > 0 ? (window.scrollY / h) * 100 : 0;
     bar.style.width = Math.min(100, Math.max(0, p)) + '%';
   }
-  window.addEventListener('scroll', upd, {passive:true});
-  window.addEventListener('resize', upd);
-  upd();
+
+  /* 抽屉目录（窄屏） */
+  var rd = document.getElementById('rd');
+  var menu = document.getElementById('rdMenu');
+  var close = document.getElementById('rdClose');
+  var scrim = document.getElementById('rdScrim');
+
+  function setDrawer(on){
+    if(!rd) return;
+    rd.classList.toggle('open', on);
+    if(scrim) scrim.hidden = !on;
+    if(menu) menu.setAttribute('aria-expanded', on ? 'true' : 'false');
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  if(menu) menu.addEventListener('click', function(){ setDrawer(!rd.classList.contains('open')); });
+  if(close) close.addEventListener('click', function(){ setDrawer(false); });
+  if(scrim) scrim.addEventListener('click', function(){ setDrawer(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && rd && rd.classList.contains('open')) setDrawer(false);
+  });
+
+  /* 章内小节滚动高亮 */
+  var links = [];
+  var nodes = [];
+  var outList = document.getElementById('rdOut');
+  if(outList){
+    links = [].slice.call(outList.querySelectorAll('a'));
+    nodes = links.map(function(a){
+      return document.getElementById(a.getAttribute('href').slice(1));
+    }).filter(Boolean);
+  }
+
+  var active = null;
+
+  /* 立即把某一项设为高亮（不等滚动动画结束） */
+  function mark(idx){
+    var a = links[idx];
+    if(!a || a === active) return;
+    if(active) active.classList.remove('on');
+    a.classList.add('on');
+    active = a;
+    var side = document.getElementById('rdSide');
+    if(side && window.innerWidth > 1024){
+      var at = a.offsetTop, ah = a.offsetHeight;
+      var st = side.scrollTop, sh = side.clientHeight;
+      if(at - 90 < st) side.scrollTop = Math.max(0, at - 90);
+      else if(at + ah + 90 > st + sh) side.scrollTop = at + ah + 90 - sh;
+    }
+  }
+
+  function sync(){
+    upd();
+    if(!nodes.length) return;
+    var line = window.innerHeight * 0.28;
+    var idx = 0;
+    for(var i = 0; i < nodes.length; i++){
+      if(nodes[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    // 滚动到底部时锁定最后一节
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+      idx = nodes.length - 1;
+    }
+    mark(idx);
+  }
+
+  /* 目录内锚点：平滑滚动 + 移动端收起 */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href');
+    if(!id || id.length < 2) return;
+    var t = document.getElementById(id.slice(1));
+    if(!t) return;
+    e.preventDefault();
+    var idx = links.indexOf(a);
+    if(idx >= 0) mark(idx);
+    var top = t.getBoundingClientRect().top + window.scrollY - 78;
+    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', id);
+    if(window.innerWidth <= 1024) setDrawer(false);
+  });
+
+  /* 键盘：J / K 上下节，Esc 收起目录 */
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    var k = e.key.toLowerCase();
+    if(k !== 'j' && k !== 'k') return;
+    if(!nodes.length) return;
+    var i = links.indexOf(active);
+    if(i < 0) i = 0;
+    var next = k === 'j' ? Math.min(nodes.length - 1, i + 1) : Math.max(0, i - 1);
+    if(next === i) return;
+    e.preventDefault();
+    var href = links[next].getAttribute('href');
+    var id = href.slice(1);
+    var t = document.getElementById(id);
+    if(!t) return;
+    mark(next);
+    var top = t.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    history.replaceState(null, '', href);
+  });
+
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 1024 && rd && rd.classList.contains('open')) setDrawer(false);
+    sync();
+  });
+
+  /* 带锚点进入：首次定位不要动画，直接落位
+     注意：CSS 里 html{scroll-behavior:smooth} 会让 behavior:'auto' 也走平滑，
+     首屏平滑常被浏览器丢弃，所以这里临时把 scroll-behavior 关掉。 */
+  function jump(id){
+    var t = document.getElementById(id);
+    if(!t) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    var top = t.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo(0, top);
+    root.style.scrollBehavior = prev;
+  }
+  window.addEventListener('load', function(){
+    if(location.hash.length > 1) jump(location.hash.slice(1));
+    sync();
+  });
+  if(location.hash.length > 1) jump(location.hash.slice(1));
+
+  sync();
 })();
 </script>
 
