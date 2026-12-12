@@ -1,19 +1,52 @@
 # 《面向经管专业的智能体通识》官方网站
 
+作者：**王益国**（中国海洋大学管理学院）
+
 一本书的专属站点。设计母题取自第一章标题——**「管理的坐标」**，全站以一套坐标系贯穿：三次能力外化是同一条轴上的三个点，轴顶一条橙色虚线标出「责任边界：必须由人承担」。
 
 - 线上地址：https://jeekeagle.github.io/agent-general-education/
+- 全书脉络：https://jeekeagle.github.io/agent-general-education/book.html
+- 课程资源：https://jeekeagle.github.io/agent-general-education/resources.html
 - 第一章全文：https://jeekeagle.github.io/agent-general-education/chapter-01.html
 
 ## 文件结构
 
 ```
-index.html            首页：首屏 / 坐标图 / 五步分工 / 商业证据 / 四象限 / 目录 / 样章 / 作者
+index.html            首页：门面（书名 + 一句主张 + 书封 + 铁律 + 十章清单 + 资源预告 + 作者）
+book.html             全书脉络：坐标图 / 五步分工 / 商业证据 / 四象限
+resources.html         课程资源：课件 / 案例 / 作业 / 平台（接口页，当前为筹备中）
 chapter-01.html       第一章阅读页（左侧小节目录 + 右侧正文；全文约 1.2 万字，含三表、参考文献、思考题、实践练习）
-assets/system.css     全站设计系统（单一样式表，含阅读模式与窄屏抽屉）
+assets/system.css     设计系统（变量、字体、顶栏、通用组件、阅读页版式）
+assets/site.css       三种新页面的专属版式（首页 / 全书 / 资源），不含设计系统
 assets/favicon.svg    Logo 图标
 direction-approved.md 设计方向决策记录
 ```
+
+**分工原则**：`system.css` 只管设计系统与阅读页，`site.css` 只管首页/全书/资源三种版式。改版式时按此边界改，阅读页不必回归测试。
+
+## 首页为什么这么短
+
+旧版首页把全部论点与商业数据一次摊开（坐标图、五步分工、沃尔玛数据、四象限），读起来像产品落地页，而不像一本书的门口。现在首页只做一件事：**让人想翻开**。
+
+| 首页保留 | 迁往何处 / 理由 |
+|---|---|
+| 书名 + 一句主张 + 书封 | — |
+| 一句铁律（引文带） | 独占一屏留白，给视线一个停靠点 |
+| 十章清单 | 书的厚度感，单列长列表而非两列 |
+| 课程资源预告 | 接口位，四类资源标「筹备中」 |
+| 作者（王益国 / 中国海洋大学管理学院） | — |
+| ~~坐标图、五步分工、商业证据、四象限~~ | → `book.html`「全书脉络」 |
+
+## 课程资源的接口怎么用
+
+`resources.html` 按「真会有内容」的版式搭好，后续开放某项资源时**只需填链接与状态，不必重排版面**：
+
+1. 四张卡固定对应：课件 / 案例与材料 / 作业与项目 / 上课平台；
+2. 每张卡里有 `.res-list`（预告将来有哪些内容）与 `.res-foot`（状态位）；
+3. 资源就绪时，把 `.res-tag` 的「筹备中」改成 `<a class="res-link" href="...">下载 / 访问</a>`，并给卡片加 `class="res-card ready"`；
+4. 首页 `#resources` 的四栏同步改 `.up-state` 文案即可。
+
+新增一类资源时，复制一张 `.res-card` 并调整 `.res-grid` 的列数。
 
 阅读模式的两栏骨架参考自 `jeekeagle/zero-perspective-book` 的 `.bk-book` / `.bk-toc`，按本书设计语言重做（类名统一 `rd-*`），并补上参考实现没有的章内小节锚点与滚动高亮。
 
@@ -79,7 +112,11 @@ pyftsubset LXGWWenKai-Regular.ttf --text-file=chars.txt \
 
 ## 页面形态
 
-**首页 `index.html`**：首屏 / 坐标图 / 五步分工 / 商业证据 / 四象限 / 目录 / 样章 / 作者。
+**首页 `index.html`**：门面。四段——首屏（书名 + 一句主张 + 书封）/ 铁律引文 / 十章清单 / 资源预告 + 作者。
+
+**全书脉络 `book.html`**：承接论证内容。页头（面包屑 + 标题 + 页内跳转）、坐标图、五步分工、商业证据（深色）、四象限、样章入口。
+
+**课程资源 `resources.html`**：接口页。页头 + 筹备说明条 + 2×2 资源卡（`.res-grid`）+ 使用说明。
 
 **阅读页 `chapter-01.html`**：书稿阅读模式，两栏。
 
@@ -93,6 +130,8 @@ pyftsubset LXGWWenKai-Regular.ttf --text-file=chars.txt \
 | 抽屉遮罩 | `.rd-scrim` | ≤1024px 时启用，点遮罩 / Esc / 点小节均收起 |
 
 键盘：`J` 下一节、`K` 上一节、`Esc` 收起目录。
+
+**站点导航固定为四项**：首页 / 全书 / 课程资源 / 读第一章。新增页面时同步改四个页面的 `.nav` 与页脚 `.foot-meta`，否则会出现断链。
 
 ## 如何更新
 
@@ -118,7 +157,7 @@ python -m http.server 8000
 
 访问 http://localhost:8000 。
 
-## 排版验证的七个坑
+## 排版验证的九个坑
 
 **1. 别用截图判断滚动位置**
 headless 里滚动后截图会全白（sticky 元素不重绘）。改用注入脚本 + `--dump-dom` 读 `window.scrollY` 和 `getBoundingClientRect().top`。
@@ -154,4 +193,18 @@ curl -s https://jeekeagle.github.io/agent-general-education/assets/system.css \
 
 **7. `grep` 抓探针输出会命中脚本源码**
 `grep -o 'RESULT ...'` 会连页面里的 JS 源码字符串一起抓出来，看着像真实结果。正确做法：`--dump-dom` 落文件，再用正则取 `<pre>` 或 `<div id="rep">` 的内容。
+
+**8. headless 的窗口宽度有下限，不能直接验窄屏**
+`--window-size=390` 时 `window.innerWidth` 实际返回 **512**，截图却按 390 裁切 —— 看起来像"右侧文字被切掉"，其实是裁切假象，页面并没有溢出。窄屏验证要用 iframe 模拟：
+
+```html
+<iframe src="index.html" style="width:390px;height:3000px;border:0"></iframe>
+```
+
+再用 `--window-size=390,3000` 截。判断是否真溢出，看这两个数是否相等：`documentElement.scrollWidth` 与 `clientWidth`。
+
+**9. 提交已完成但 `git push` 全网络失败时的兜底**
+`github.com:443` 被阻断时（`api.github.com` 仍通），可用 Git Data API 重建提交并移动 ref：
+blob → tree（`base_tree` + 变更项）→ commit（沿用原 author/committer 时间与 message）→ `PATCH /git/refs/heads/main`。
+只要元数据完全一致，算出的 **SHA 与原提交逐位相同**，本地与远端不会分叉。脚本思路见 `.workbuddy/memory` 当日记录。
 
