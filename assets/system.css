@@ -204,8 +204,12 @@ h1.hero-h1 .muted{color:var(--ink-3)}
   display:flex;flex-direction:column;
   overflow:hidden;
 }
-/* 书封上的坐标图 —— 与 logo 同源 */
-.book-axis{position:absolute;left:0;right:0;bottom:0;height:52%;opacity:.9}
+/* 书封上的坐标图 —— 与 logo 同源。
+   必须整体抬离底部：svg 自身的横轴线若贴到 bottom:0，
+   会正好横穿下方的作者署名，看起来像删除线。
+   抬高到 58px 并压低高度，让轴线停在署名之上。
+   作者名若是真实人名（而非「本书写作组」），这个冲突会更刺眼。 */
+.book-axis{position:absolute;left:0;right:0;bottom:58px;height:36%;opacity:.9}
 .book-spine{
   position:absolute;left:0;top:0;bottom:0;width:7px;
   background:linear-gradient(90deg,rgba(23,25,29,.07),transparent);

@@ -1,0 +1,293 @@
+/* ==========================================================================
+   《面向经管专业的智能体通识》· 页面版式
+   与 system.css 的分工：
+   system.css 管设计系统（变量、字体、顶栏、通用组件、阅读页）；
+   本文件只管「首页 / 全书概览 / 课程资源」三种页面的专属版式。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   首页首屏（克制版）
+   与旧版差别：去掉底部四格数据条 —— 读者、体量、写法、进度这些是「说明书」
+   口气，摆在首屏会把书的调子压成产品页。首屏只留书名、一句主张、两个动作。
+   -------------------------------------------------------------------------- */
+.home-hero{padding:112px 0 0}
+.home-hero .hero-grid{
+  grid-template-columns:minmax(0,1.42fr) minmax(0,.86fr);
+  gap:clamp(36px,6vw,88px);
+  align-items:center;
+}
+.home-hero h1.hero-h1{
+  font-size:clamp(31px,4.1vw,54px);
+  line-height:1.24;letter-spacing:-.036em;
+  margin-bottom:30px;
+}
+.home-hero .hero-lede{font-size:18px;line-height:1.92;max-width:30em}
+
+/* 首屏底部不加分隔线：让书封与留白自己收尾，页面更开阔 */
+.home-hero{border-bottom:none}
+
+/* --------------------------------------------------------------------------
+   一句铁律（引文带）
+   「高级」在这里的做法是反过来的：不加任何装饰，只给足留白，
+   让一句话独占一屏宽度。上下细线只是给视线一个停靠点。
+   -------------------------------------------------------------------------- */
+.axiom{
+  border-top:1px solid var(--paper-line);
+  border-bottom:1px solid var(--paper-line);
+  padding:clamp(72px,9vw,124px) 0;
+  margin-top:clamp(64px,8vw,104px);
+  text-align:center;
+}
+.axiom q{
+  quotes:none;
+  display:block;
+  font-size:clamp(23px,3.1vw,38px);
+  font-weight:700;line-height:1.62;letter-spacing:-.03em;
+  color:var(--ink);
+  max-width:26em;margin:0 auto;
+}
+.axiom q em{font-style:normal;color:var(--ochre)}
+.axiom cite{
+  display:block;font-style:normal;
+  margin-top:26px;
+  font-family:var(--serif);font-size:14.5px;
+  color:var(--ink-4);letter-spacing:.02em;
+}
+
+/* --------------------------------------------------------------------------
+   章节清单（首页主栏）
+   单列长列表，不用两列 —— 两列会把十章压成一屏，失去「书有厚度」的暗示。
+   编号给足字宽与字距，行距放大，滚动时像在翻目录。
+   -------------------------------------------------------------------------- */
+.chapters{margin-top:8px}
+.ch-row{
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr) auto;
+  align-items:baseline;gap:clamp(14px,2vw,28px);
+  padding:24px 0;
+  border-bottom:1px solid var(--paper-line);
+  text-decoration:none;
+  transition:padding-left .22s ease,border-color .22s;
+}
+.ch-row:first-child{border-top:1px solid var(--paper-line)}
+a.ch-row:hover{padding-left:10px}
+a.ch-row:hover .ch-n{color:var(--ochre)}
+a.ch-row:hover .ch-t{color:var(--ochre)}
+.ch-n{
+  font-family:var(--mono);font-size:13px;font-weight:400;
+  color:var(--ink-4);letter-spacing:.06em;
+  transition:color .22s;
+}
+.ch-t{
+  font-size:17px;font-weight:600;letter-spacing:-.014em;line-height:1.55;
+  color:var(--ink);transition:color .22s;
+}
+.ch-s{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:var(--ink-4);white-space:nowrap;
+}
+.ch-row.on .ch-n{color:var(--ochre);font-weight:700}
+.ch-row.on .ch-s{color:var(--ochre)}
+.ch-row.dim .ch-t{color:var(--ink-3);font-weight:400}
+
+/* 章节清单右上的总入口 */
+.chapters-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;margin-bottom:34px;
+}
+.chapters-head .link-more{
+  font-size:14px;color:var(--ink-3);text-decoration:none;
+  border-bottom:1px solid var(--paper-line);padding-bottom:2px;
+  transition:color .18s,border-color .18s;
+}
+.chapters-head .link-more:hover{color:var(--ochre);border-color:var(--ochre-line)}
+
+/* --------------------------------------------------------------------------
+   即将开放（课程资源预告）
+   四类资源竖栏，用细线分隔而非卡片阴影 —— 卡片一多就回到「产品页」观感。
+   -------------------------------------------------------------------------- */
+.upcoming{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:2px solid var(--ink);
+  margin-top:44px;
+}
+.up-item{padding:30px 28px 34px 0;border-right:1px solid var(--paper-line);min-width:0}
+.up-item:last-child{border-right:none;padding-right:0}
+.up-item:not(:first-child){padding-left:28px}
+.up-k{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:var(--ochre);margin-bottom:12px;
+}
+.up-n{font-size:16.5px;font-weight:700;letter-spacing:-.014em;margin-bottom:10px;line-height:1.5}
+.up-p{font-family:var(--serif);font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+/* 未开放状态：一个安静的标记，不用橙色徽章抢注意力 */
+.up-state{
+  display:inline-block;margin-top:14px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  color:var(--ink-4);border:1px solid var(--paper-line);
+  border-radius:3px;padding:2px 8px;
+}
+
+/* --------------------------------------------------------------------------
+   作者（极简）
+   旧版用 88px 方框套一个「作」字，像名片模板。这里改成纯排版：
+   姓名 + 机构做一行，正文一段，用上方细线定位，不套框。
+   -------------------------------------------------------------------------- */
+.byline{
+  border-top:2px solid var(--ink);
+  padding-top:34px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+  gap:clamp(28px,5vw,72px);
+  align-items:start;
+}
+.byline-name h3{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.024em;margin-bottom:10px}
+.byline-aff{
+  font-family:var(--serif);font-size:15px;color:var(--ink-3);
+  line-height:1.75;
+}
+.byline-body{font-family:var(--serif);font-size:16.5px;line-height:1.92;color:var(--ink-2);max-width:36em}
+.byline-body p+p{margin-top:15px}
+.byline-body strong{color:var(--ink);font-weight:700}
+
+/* --------------------------------------------------------------------------
+   全页通用：区块间距放大
+   首页的呼吸感主要来自垂直留白，所以单独给一档更大的间距。
+   -------------------------------------------------------------------------- */
+.sec-lg{padding:clamp(76px,9vw,124px) 0}
+.sec-lg + .sec-lg{border-top:1px solid var(--paper-line)}
+
+/* 章节导语（小一号的区块头，用于目录、资源这类不需要大标题的区） */
+.mini-head{max-width:44em;margin-bottom:8px}
+.mini-head .eyebrow{margin-bottom:12px}
+.mini-head h2{font-size:clamp(23px,2.7vw,31px);letter-spacing:-.028em;margin-bottom:14px}
+.mini-head p{font-family:var(--serif);font-size:16px;line-height:1.86;color:var(--ink-2)}
+.mini-head strong{color:var(--ink);font-weight:700}
+
+/* --------------------------------------------------------------------------
+   全书概览页（book.html）
+   承接从首页移下来的论证段落：坐标图 / 五步分工 / 商业证据 / 四象限。
+   这些是「书里讲什么」，适合独立成页，不该挤在首页。
+   -------------------------------------------------------------------------- */
+.book-hero{padding:96px 0 0;border-bottom:1px solid var(--paper-line)}
+.book-hero h1{
+  font-size:clamp(27px,3.5vw,42px);
+  letter-spacing:-.032em;line-height:1.3;
+  max-width:22em;margin-bottom:22px;
+}
+.book-hero .lede{
+  font-family:var(--serif);font-size:17px;line-height:1.9;
+  color:var(--ink-2);max-width:34em;
+}
+.book-crumb{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+  color:var(--ink-4);margin-bottom:26px;
+}
+.book-crumb a{color:var(--ink-3);text-decoration:none}
+.book-crumb a:hover{color:var(--ochre)}
+
+/* 概览页的分节目录（页内跳转），横向一行，克制 */
+.book-jump{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-top:38px;padding-bottom:8px;
+}
+.book-jump a{
+  font-size:14px;color:var(--ink-2);text-decoration:none;
+  padding:8px 15px;border:1px solid var(--paper-line);border-radius:999px;
+  transition:border-color .18s,color .18s,background .18s;
+  white-space:nowrap;
+}
+.book-jump a:hover{border-color:var(--ink);color:var(--ink);background:var(--paper-soft)}
+
+/* --------------------------------------------------------------------------
+   课程资源页（resources.html）
+   这是给后续开放课件、材料、上课平台留的接口。当前为「筹备中」状态，
+   但版式按「真会有内容」来搭，后续填链接即可，不用重排版面。
+   -------------------------------------------------------------------------- */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-line);border:1px solid var(--paper-line);border-radius:3px;overflow:hidden}
+.res-card{background:#fff;padding:34px 32px 38px;display:flex;flex-direction:column;min-height:230px}
+.res-card.ready{background:var(--paper-soft)}
+.res-k{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:var(--ochre);margin-bottom:14px;
+}
+.res-card h3{font-size:20px;letter-spacing:-.02em;margin-bottom:12px;line-height:1.45}
+.res-card p{font-family:var(--serif);font-size:15px;line-height:1.84;color:var(--ink-2);margin-bottom:20px}
+/* 清单：预告「将来会有什么」，让占位页也有信息量 */
+.res-list{list-style:none;margin:0 0 22px;padding:0}
+.res-list li{
+  position:relative;padding-left:16px;
+  font-size:14.5px;line-height:1.85;color:var(--ink-2);
+}
+.res-list li::before{
+  content:"";position:absolute;left:0;top:.72em;
+  width:5px;height:1px;background:var(--ink-4);
+}
+.res-foot{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.res-tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  color:var(--ink-4);border:1px solid var(--paper-line);
+  border-radius:3px;padding:3px 9px;
+}
+.res-tag.on{color:var(--ochre);border-color:var(--ochre-line);background:var(--ochre-soft)}
+.res-link{font-size:14.5px;font-weight:600;color:var(--ochre);text-decoration:none}
+.res-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* 资源页顶部的「筹备说明」条 */
+.res-note{
+  border:1px solid var(--paper-line);border-left:3px solid var(--ochre);
+  border-radius:0 4px 4px 0;background:#fff;
+  padding:22px 26px;margin-top:36px;
+  font-size:14.5px;line-height:1.8;color:var(--ink-2);
+}
+.res-note b{color:var(--ink);font-weight:700}
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+@media (max-width:1024px){
+  .home-hero .hero-grid{grid-template-columns:1fr;gap:48px}
+  .home-hero .hero-grid .cover-col{order:-1}
+  .byline{grid-template-columns:1fr;gap:22px}
+  .res-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .home-hero{padding-top:56px}
+  .upcoming{grid-template-columns:1fr 1fr}
+  .up-item{padding:24px 20px 28px 0;border-bottom:1px solid var(--paper-line)}
+  .up-item:nth-child(2n){border-right:none;padding-right:0}
+  .up-item:nth-child(3),.up-item:nth-child(4){border-bottom:none}
+  .up-item:not(:first-child){padding-left:0}
+  .up-item:nth-child(2n){padding-left:20px}
+  .ch-row{grid-template-columns:46px minmax(0,1fr);row-gap:6px}
+  .ch-s{grid-column:2;font-size:10.5px}
+  .axiom{padding:64px 0}
+  .res-card{padding:28px 24px 30px;min-height:0}
+}
+@media (max-width:560px){
+  .upcoming{grid-template-columns:1fr}
+  .up-item{border-right:none;padding-left:0;padding-right:0}
+  .up-item:nth-child(3){border-bottom:1px solid var(--paper-line)}
+  .up-item:nth-child(2n){padding-left:0}
+  .home-hero h1.hero-h1{font-size:28px;line-height:1.32}
+  /* 窄屏放开折行：标题靠 <br> 手动断行，keep-all 会让超宽的行不换行直接溢出。
+     放开后只在某行确实放不下时才自动补断，不影响设计意图。 */
+  h1.hero-h1{word-break:normal}
+  .ch-t{font-size:15.5px}
+
+  /* 书封在窄屏会被压到 180px 宽，内边距 26px 后文字区只剩 128px，
+     「面向经管专业的」在 20px 下需要 140px —— 于是被拆出孤字「的」。
+     这里同时缩小标题字号与内边距，并给足宽度，让七个字落在同一行。 */
+  .book{max-width:196px;padding:24px 20px}
+  .book-title{font-size:18px;line-height:1.5}
+  .book-top{margin-bottom:30px}
+}
+
+/* --------------------------------------------------------------------------
+   打印：这些版式在纸上没有意义的部分去掉
+   -------------------------------------------------------------------------- */
+@media print{
+  .book-jump,.chapters-head .link-more,.res-foot{display:none}
+  .axiom{padding:32px 0;break-inside:avoid}
+  .res-card,.up-item{break-inside:avoid}
+}
