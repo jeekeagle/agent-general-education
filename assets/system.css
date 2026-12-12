@@ -887,3 +887,52 @@ a.rd-chap-i:hover i{color:var(--ink-3)}
   .rd-main .doc h2{font-size:20.5px;margin-top:2.1em}
   .rd-main .doc h3{font-size:17px}
 }
+
+/* ==========================================================================
+   打印（教材讲义：去掉导航与目录，只留正文，避免表格跨页断裂）
+   ========================================================================== */
+@media print{
+  :root{--ink:#000;--ink-2:#222;--ink-3:#333}
+
+  html,body{background:#fff !important}
+  body{font-size:11pt}
+
+  /* 界面元素一律不出现在纸上 */
+  .rd-top,.rd-side,.rd-scrim,.foot,.doc-nav,.rd-crumb,.rd-keys,
+  .rd-menu,.rd-close,.nav,.scroll-hint{display:none !important}
+
+  .rd{display:block;max-width:none;margin:0;padding:0;gap:0}
+  .rd-main{max-width:none;padding:0;margin:0}
+  .rd-main .doc{max-width:none;padding:0}
+
+  /* 正文可读性 */
+  .rd-main .doc p{
+    font-size:10.8pt;line-height:1.72;text-align:justify;
+    orphans:3;widows:3;
+  }
+  .rd-main .doc h1{font-size:19pt;page-break-after:avoid}
+  .rd-main .doc h2{
+    font-size:13.5pt;page-break-after:avoid;break-after:avoid;
+    margin:1.5em 0 .6em;
+  }
+  .rd-main .doc h3{font-size:11.5pt;page-break-after:avoid;break-after:avoid}
+
+  /* 标题不落在页尾、表格与提示框不跨页 */
+  .doc-head{page-break-after:avoid}
+  .doc-note,.doc-end{page-break-inside:avoid;break-inside:avoid}
+  table{page-break-inside:avoid;break-inside:avoid;font-size:9.6pt}
+  .tbl-wrap{overflow:visible !important;page-break-inside:avoid}
+  .tbl-cap{page-break-after:avoid}
+  tr,li{page-break-inside:avoid}
+
+  /* 引用与列表的底色在纸上省墨 */
+  .doc blockquote{background:transparent !important;border-left:2px solid #666}
+  .doc-note{background:transparent !important;border:1px solid #bbb}
+
+  /* 链接不显示 URL，但保留语义色 */
+  a{text-decoration:none !important;color:#000 !important}
+  img,svg{max-width:100% !important}
+
+  /* 打印时展开所有被折叠内容（防动画/透明度导致空页） */
+  .reveal{animation:none !important;opacity:1 !important;transform:none !important}
+}
