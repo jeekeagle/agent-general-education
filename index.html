@@ -1,237 +1,465 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>面向经管专业的智能体通识 · 一本正在写作中的书</title>
-  <meta name="description" content="《面向经管专业的智能体通识》—— 为经济管理专业学生写的智能体入门书：不讲代码堆砌，只讲判断、方法与商业场景中的真实应用。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314263c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d8b56a' font-family='serif' font-weight='bold'%3E智%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面向经管专业的智能体通识</title>
+<meta name="description" content="《面向经管专业的智能体通识》——用管理学的眼光驾驭全新的数字劳动力。从体力、计算力到决策力的三次外化，看清智能体在商业史中的坐标。第一章已成稿，可在站内阅读。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/system.css">
 </head>
 <body>
 
-  <!-- 导航 -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">智</span>
-        智能体通识
+<!-- ===== 顶栏 ===== -->
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M7 5v29h29" stroke="#17191D" stroke-width="2" stroke-linecap="square"/>
+        <circle cx="15" cy="26" r="2.6" fill="#17191D"/>
+        <circle cx="22.5" cy="20.5" r="2.6" fill="#17191D"/>
+        <circle cx="31" cy="13.5" r="3.6" fill="#C2410C"/>
+        <circle cx="31" cy="13.5" r="6.6" stroke="#C2410C" stroke-width="1.2" opacity=".32"/>
+      </svg>
+      <span class="brand-txt">
+        <b>智能体通识</b>
+        <span>Agents · for Management</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#coordinate">坐标</a>
+      <a href="#division">人机分工</a>
+      <a href="#evidence">商业证据</a>
+      <a href="#contents">目录</a>
+      <a href="#author">作者</a>
+      <a class="nav-read" href="chapter-01.html">读第一章</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <i>通识读本</i>
+          <i>·</i>
+          <i>写作中</i>
+          <i>·</i>
+          <i>第一章已成稿</i>
+        </div>
+
+        <h1 class="hero-h1">
+          智能体不是更顺手的软件，<br>
+          <span class="l2">而是<span class="accent">决策力</span>的第一次<span class="accent">外化</span>。</span>
+        </h1>
+
+        <p class="hero-lede">
+          过去三百年，人类把体力、计算力相继交给了机器。这一次，轮到初级分析与执行的本事离开我们的大脑。
+          这本书不教你写代码——它用管理学的老道理，<strong>教你驾驭一种全新的数字劳动力</strong>。
+          管理智能体与管理人，底层逻辑本质相通。
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="chapter-01.html">
+            开始读第一章
+            <span class="btn-arrow">→</span>
+          </a>
+          <a class="btn btn-outline" href="#contents">查看全书目录</a>
+        </div>
+      </div>
+
+      <!-- 书封 -->
+      <div class="cover-col reveal">
+        <div class="book">
+          <span class="book-spine"></span>
+          <svg class="book-axis" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path d="M30 20v150h150" stroke="#C2410C" stroke-width="1" opacity=".35" fill="none"/>
+            <path d="M30 170h150" stroke="#17191D" stroke-width="1" opacity=".18"/>
+            <circle cx="68" cy="140" r="2" fill="#17191D" opacity=".45"/>
+            <circle cx="108" cy="112" r="2" fill="#17191D" opacity=".45"/>
+            <circle cx="152" cy="76" r="3" fill="#C2410C" opacity=".8"/>
+            <path d="M68 140 Q88 126 106 113" stroke="#17191D" stroke-width=".8" fill="none" stroke-dasharray="2 3" opacity=".3"/>
+            <path d="M110 111 Q132 94 150 78" stroke="#17191D" stroke-width=".8" fill="none" stroke-dasharray="2 3" opacity=".3"/>
+          </svg>
+          <div class="book-top">通识读本 · 2026</div>
+          <div class="book-title">面向经管专业的<br><em>智能体</em>通识</div>
+          <div class="book-rule"></div>
+          <div class="book-author">本书写作组</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据条 -->
+    <div class="hero-facts">
+      <div class="fact">
+        <div class="fact-k">读者</div>
+        <div class="fact-v">经济与管理专业本科生</div>
+      </div>
+      <div class="fact">
+        <div class="fact-k">体量</div>
+        <div class="fact-v">十章 <small>+ 附录与案例库</small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-k">写法</div>
+        <div class="fact-v">零代码门槛 <small>案例贯穿</small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-k">进度</div>
+        <div class="fact-v">引言与第一章 <small>已完稿</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 坐标图 ===== -->
+<section class="axis-block" id="coordinate">
+  <div class="wrap">
+    <div class="axis-head reveal">
+      <div class="eyebrow">全书的坐标</div>
+      <h2>每一次改写商业格局的浪潮，<br>都不是把旧工具造得更精美</h2>
+      <p>
+        而是把人类身上某项稀缺能力<strong>规模化地外化</strong>出去。前两次外化的系统按确定性规则运行，
+        这一次不同——它靠概率推理，所以能读懂人话，也所以会一本正经地犯错。
+        <strong>这就是全书最重要的一条分界线。</strong>
+      </p>
+    </div>
+
+    <figure class="figure reveal">
+      <div class="figure-cap">
+        <b>图 0-1　人类生产力的三次能力外化</b>
+        <span>Axis of Externalization</span>
+      </div>
+      <div class="figure-scroll">
+      <svg class="axis-svg" viewBox="0 0 980 330" role="img" aria-label="三次能力外化坐标图：横轴由确定性规则指向概率性推理，纵轴为系统自主度，顶部橙色虚线标识责任边界">
+        <!-- 网格 -->
+        <g>
+          <line class="ax-grid" x1="78" y1="70" x2="940" y2="70"/>
+          <line class="ax-grid" x1="78" y1="130" x2="940" y2="130"/>
+          <line class="ax-grid" x1="78" y1="190" x2="940" y2="190"/>
+          <line class="ax-grid" x1="78" y1="250" x2="940" y2="250"/>
+        </g>
+
+        <!-- 责任边界 -->
+        <line class="ax-boundary" x1="78" y1="92" x2="940" y2="92"/>
+        <text class="ax-boundary-lbl" x="82" y="76">责任边界：最终必须由人承担</text>
+
+        <!-- 坐标轴 -->
+        <path class="ax-line" d="M78 28 V282"/>
+        <path class="ax-line" d="M78 282 H940"/>
+        <path class="ax-tick" d="M74 28 h8 M92 282 v8"/>
+        <text class="ax-lbl-strong" x="40" y="160" transform="rotate(-90 40 160)" text-anchor="middle">系统自主度</text>
+        <text class="ax-lbl" x="470" y="312" text-anchor="middle">从确定性规则　→　概率性推理</text>
+        <text class="ax-lbl" x="78" y="312" text-anchor="middle">确定性</text>
+        <text class="ax-lbl" x="940" y="312" text-anchor="middle">概率性</text>
+
+        <!-- 连接弧 -->
+        <path class="ax-arc" d="M182 244 Q310 228 452 210"/>
+        <path class="ax-arc" d="M468 208 Q610 188 748 152"/>
+
+        <!-- 三点 -->
+        <g>
+          <circle class="ax-dot" cx="180" cy="252" r="4.5"/>
+          <text class="ax-pt-lbl" x="180" y="232" text-anchor="middle">体力外化</text>
+          <text class="ax-pt-sub" x="180" y="272" text-anchor="middle">蒸汽机 · 电力 · 机床</text>
+        </g>
+        <g>
+          <circle class="ax-dot" cx="460" cy="216" r="4.5"/>
+          <text class="ax-pt-lbl" x="460" y="196" text-anchor="middle">计算力外化</text>
+          <text class="ax-pt-sub" x="460" y="236" text-anchor="middle">计算机 · 互联网 · ERP</text>
+        </g>
+        <g>
+          <circle class="ax-halo" cx="756" cy="144" r="13"/>
+          <circle class="ax-dot-now" cx="756" cy="144" r="6"/>
+          <text class="ax-pt-lbl" x="756" y="122" text-anchor="middle" fill="#C2410C">决策力外化</text>
+          <text class="ax-pt-sub" x="756" y="164" text-anchor="middle">大模型 · 智能体</text>
+        </g>
+      </svg>
+      </div>
+      <span class="scroll-hint">横向滑动查看完整图表 →</span>
+    </figure>
+
+    <!-- 三段 -->
+    <div class="eras reveal">
+      <div class="era">
+        <div class="era-k">十八世纪末 · 工业时代</div>
+        <div class="era-n">体力外化</div>
+        <p class="era-p">蒸汽机与电力把繁重体力从人手剥离，催生现代工厂、流水线与早期的科学管理。</p>
+        <span class="era-tag">确定性 · 物理与机械定律</span>
+      </div>
+      <div class="era">
+        <div class="era-k">二十世纪中 · 信息时代</div>
+        <div class="era-n">计算力外化</div>
+        <p class="era-p">计算机与 ERP 把记账、存储、运算交给软件。规则写死，算一万遍结果都一样。</p>
+        <span class="era-tag">确定性 · 写死的规则与公式</span>
+      </div>
+      <div class="era">
+        <div class="era-k">现在 · 智能时代</div>
+        <div class="era-n">决策力外化</div>
+        <p class="era-p">大模型与智能体第一次跨过非结构化信息的门槛：直接扔进去一份合同，它就能读懂、梳理、出方案。</p>
+        <span class="era-tag">概率性 · 会推理，也会一本正经地错</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五步分工 ===== -->
+<section class="sec" id="division">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">人机边界</div>
+      <h2>把一项决策拆成五步，<br>人机分工的界线自己就浮出来了</h2>
+      <p>
+        西蒙说，管理的核心就是做决策，而人的理性是<strong>有限</strong>的。
+        前三步是人类精力最容易耗尽、最容易被有限理性拖累的区间，也恰恰是智能体最能帮上大忙的地方；
+        后两步，一步都不能让。
+      </p>
+    </div>
+
+    <div class="split-5">
+      <div class="reveal">
+        <div class="steps">
+          <div class="step machine">
+            <span class="step-i">01</span><span class="step-n">收集信息</span><span class="step-b">机器</span>
+          </div>
+          <div class="step machine">
+            <span class="step-i">02</span><span class="step-n">分析预测</span><span class="step-b">机器</span>
+          </div>
+          <div class="step machine">
+            <span class="step-i">03</span><span class="step-n">起草方案</span><span class="step-b">机器</span>
+          </div>
+          <div class="step human">
+            <span class="step-i">04</span><span class="step-n">权衡取舍</span><span class="step-b">人</span>
+          </div>
+          <div class="step human">
+            <span class="step-i">05</span><span class="step-n">承担责任</span><span class="step-b">人</span>
+          </div>
+        </div>
+        <p class="hitl">
+          在第三步与第四步之间，凡是涉及<b>资金、合同、对外承诺和合规风险</b>的业务，
+          都必须加一道明确的人工把关节点，专业上称为<b>人在回路（HITL）</b>。
+        </p>
+      </div>
+
+      <div class="creed reveal">
+        <div class="creed-k">全书铁律</div>
+        <div class="creed-l">机器出主意，<br>人拿主意，<br><em>人负责任。</em></div>
+        <p class="creed-p">
+          前三步本质上属于<strong>预测</strong>，根据已有信息推断未知、生成选项；
+          后两步本质上属于<strong>判断</strong>，决定在不同结果之间我们究竟更在乎什么。
+          系统感受不到失去一个十年老客户有多痛，也不具备法律人格，不可能替公司去赔钱。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 商业证据 ===== -->
+<section class="dark" id="evidence">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">商业证据</div>
+      <h2>光买软件、不改做事方式，<br>整体效率不会自己长出来</h2>
+      <p>
+        沃尔玛没有用智能体去裁掉核心采购专家，而是用它覆盖了过去根本顾不上的 80% 长尾市场，
+        <strong>赚到了纯增量利润</strong>——人定规矩、机器干活、异常人接手。
+      </p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-n">68<small>%</small></div>
+        <div class="stat-l">长尾供应商谈判成交比例<br>立项时的预期只有 20%</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">3<small>%</small></div>
+        <div class="stat-l">长尾采购成本平均节省<br>付款账期同步更合理</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">数天</div>
+        <div class="stat-l">单笔谈判耗时<br>从人工拉锯的数周压缩而来</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">75<small>%</small></div>
+        <div class="stat-l">供应商更愿意与系统谈<br>而非与真人谈</div>
+      </div>
+    </div>
+    <p class="src">SOURCE / Van Hoek, DeWitt, Lacity et al. How Walmart Automated Supplier Negotiations. Harvard Business Review, 2022-11-08</p>
+  </div>
+</section>
+
+<!-- ===== 四象限 ===== -->
+<section class="sec sec-soft" id="quadrant">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">可操作的方法</div>
+      <h2>不要问岗位会不会被取代，<br>要问岗位里的任务怎么被重新切分</h2>
+      <p>
+        把岗位的高频任务列出来，用两个问题分进四个格子：这件事的规矩能不能写死？
+        如果出了错，后果严不严重？
+      </p>
+    </div>
+
+    <div class="quad reveal">
+      <div class="qc hot">
+        <div class="qc-k">灵活复杂 · 容错低</div>
+        <div class="qc-n">Q1　机器初筛 + 人工把关</div>
+        <p class="qc-p">让智能体先读一遍、标出风险点或写出初稿，但必须由专业人员复核签字才能生效。例如合同条款初审。</p>
+      </div>
+      <div class="qc hot">
+        <div class="qc-k">灵活复杂 · 容错较高</div>
+        <div class="qc-n">Q2　优先交给智能体</div>
+        <p class="qc-p">提前由人定好规矩和底线，交给智能体自主推进，人负责抽查结果、处理异常。例如小额耗材比价。</p>
+      </div>
+      <div class="qc">
+        <div class="qc-k">规矩写死 · 容错低</div>
+        <div class="qc-n">Q3　继续交给传统软件</div>
+        <p class="qc-p">这类事千万别交给会犯错的大模型去猜，老老实实用 ERP、表格公式精准执行。例如订单入库对账。</p>
+      </div>
+      <div class="qc">
+        <div class="qc-k">权衡利弊 · 承担重大责任</div>
+        <div class="qc-n">Q4　必须由人主导</div>
+        <p class="qc-p">涉及长期合作信任、复杂利益谈判和重大法律后果，系统只能在会前帮忙查资料。例如核心大宗谈判。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 目录 ===== -->
+<section class="sec" id="contents">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">全书结构</div>
+      <h2>十章，一条主线</h2>
+      <p>
+        技术工具每过几个月就会翻新一次。这本书不教你点某个软件的按钮，
+        而是想让你带走三样穿越技术周期的本事：<strong>算得清账的清醒、把模糊业务拆成清晰规矩的设计力、守住风险并承担责任的担当。</strong>
+      </p>
+    </div>
+
+    <div class="toc reveal">
+      <a class="toc-item on" href="chapter-01.html">
+        <span class="toc-n">01</span>
+        <span class="toc-t">管理的坐标：从体力、计算力到决策力的外化</span>
+        <span class="toc-s">已成稿</span>
       </a>
-      <nav class="nav-links">
-        <a href="#about">关于本书</a>
-        <a href="#features">本书特色</a>
-        <a href="#toc">目录</a>
-        <a href="#author">关于作者</a>
-        <a href="chapter-01.html">阅读样章</a>
-      </nav>
+      <div class="toc-item">
+        <span class="toc-n">02</span>
+        <span class="toc-t">企业演进基础：信息化、数字化与智能化</span>
+        <span class="toc-s">写作中</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">03</span>
+        <span class="toc-t">大语言模型：概率推理的原理与局限</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">04</span>
+        <span class="toc-t">提示词设计：目标设定与任务委托</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">05</span>
+        <span class="toc-t">知识库与记忆管理：企业制度与档案治理</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">06</span>
+        <span class="toc-t">外部工具调用：岗位授权与内部控制</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">07</span>
+        <span class="toc-t">多智能体协作：组织分工与绩效考核</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">08</span>
+        <span class="toc-t">数据分析与商业决策的实战路径</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">09</span>
+        <span class="toc-t">风险、伦理与责任边界</span>
+        <span class="toc-s">拟定</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-n">10</span>
+        <span class="toc-t">结课项目：一家公司的人机改造方案</span>
+        <span class="toc-s">拟定</span>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
+<!-- ===== 样章 ===== -->
+<section class="sec sec-soft" id="sample">
+  <div class="wrap">
+    <div class="banner reveal">
+      <div class="banner-l">
+        <div class="banner-k">现在可读</div>
+        <h3>第一章《管理的坐标》已完稿<br>约一万字，含三张对照表与配套练习</h3>
+        <p>
+          从一个实习生整理数据的日常场景讲起，到加拿大航空的司法判例、沃尔玛的自动议价实践，
+          再到电动机普及与生产率 J 曲线——读完这一章，你会拿到一副看智能体的坐标。
+        </p>
+      </div>
+      <a class="btn btn-solid" href="chapter-01.html">
+        进入阅读
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 作者 ===== -->
+<section class="sec" id="author">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">关于作者</div>
+      <h2>为什么写这本书</h2>
+    </div>
+    <div class="author reveal">
+      <div class="author-mark"><span>作</span></div>
       <div>
-        <span class="kicker">一本正在写作中的书</span>
-        <h1 class="book-title">面向经管专业的<br><span class="em">智能体通识</span></h1>
-        <p class="hero-lead">
-          智能体正在从技术圈走向每一个行业。这本书写给经济与管理专业的你——
-          不从代码开始，而从判断开始：理解智能体是什么、能做什么、不能做什么，
-          以及它如何改变分析、决策与组织的方式。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#toc">查看目录</a>
-          <a class="btn btn-ghost" href="chapter-01.html">阅读样章 →</a>
-        </div>
-        <div class="hero-meta">
-          <span>作者 <strong>本书写作组</strong></span>
-          <span>状态 <strong>写作中 · 持续更新</strong></span>
-          <span>体量 <strong>十章 + 附录</strong></span>
-        </div>
-      </div>
-      <div class="cover-stage">
-        <div class="book-cover">
-          <span class="cover-spine-text">智能体通识</span>
-          <span class="cover-tag">通识读本</span>
-          <div class="cover-title">面向经管专业的<br><span>智能体</span>通识</div>
-          <div class="cover-rule"></div>
-          <div class="cover-author">本书写作组 著</div>
-          <div class="cover-bottom">AGENTS · FOR · BUSINESS</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 关于本书 -->
-  <section class="section" id="about">
-    <div class="container split">
-      <div class="section-head reveal">
-        <div class="section-label">关于本书</div>
-        <h2 class="section-title">写给<br>经管人的<br>智能体读本</h2>
-      </div>
-      <div class="about-text reveal">
+        <h3>本书写作组</h3>
+        <div class="author-role">高校教师 · 智能体教育实践者</div>
         <p>
-          过去两年，智能体（Agent）从实验室的概念，变成了新闻里的产品、课堂上的话题，
-          也正在变成商业组织中真实运转的一环。对经管专业的学生来说，问题已经不是
-          "要不要了解智能体"，而是<strong>如何建立一个足够准确、又不过度技术化的认知框架</strong>。
+          作者在高校讲授智能体相关课程，面向经济与管理专业的本科生。在课堂上反复验证过一件事：
+          经管学生缺的从来不是工具教程——教程遍地都是——缺的是一套能把智能体放进自己知识体系的通识框架。
         </p>
         <p>
-          这本书不假设你写过一行代码。它从"智能体是什么"讲起，拆解它的感知、规划、
-          行动与记忆，再进入它真正的用武之地：数据分析、商业决策、组织协作与市场模拟。
-          每一章都围绕商业场景展开，最后落到<strong>人的判断</strong>——智能体替我们做了什么，
-          又有哪些事必须留给人来做。
-        </p>
-        <p>
-          读完这本书，你未必能造一个智能体，但你能够<strong>判断它、使用它、审视它</strong>，
-          并在自己的专业领域里，把它变成顺手的工具。
+          这本书就是把这门课，写成一册可以独立阅读的书。它不假设你写过一行代码，
+          但要求你愿意认真想清楚：哪些事该交给机器，哪些事必须自己扛。
         </p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 本书特色 -->
-  <section class="section section-alt" id="features">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-label">本书特色</div>
-        <h2 class="section-title">四个坚持</h2>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <span class="feature-num">壹</span>
-          <h3>为经管学生而写</h3>
-          <p>案例来自商业与管理场景，语言沿用经管熟悉的框架——成本、激励、组织与市场，不绕道计算机术语。</p>
-        </div>
-        <div class="feature-card reveal">
-          <span class="feature-num">贰</span>
-          <h3>不以代码为前提</h3>
-          <p>全书以理解与判断为主线，动手环节只用现成工具完成。想深入技术，附录给出了继续学习的路径。</p>
-        </div>
-        <div class="feature-card reveal">
-          <span class="feature-num">叁</span>
-          <h3>从判断到落地</h3>
-          <p>每一章收束于同一个问题：这一章的智能体，替人做了什么？人又应该保留什么？答案构成全书的骨架。</p>
-        </div>
-        <div class="feature-card reveal">
-          <span class="feature-num">肆</span>
-          <h3>诚实面对局限</h3>
-          <p>不吹捧也不恐吓。智能体会出错、会幻觉、会被误用——书里把这些写清楚，因为用的人需要知道边界。</p>
-        </div>
-      </div>
+<!-- ===== 页脚 ===== -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M7 5v29h29" stroke="#6B7079" stroke-width="2" stroke-linecap="square"/>
+        <circle cx="15" cy="26" r="2.6" fill="#6B7079"/>
+        <circle cx="22.5" cy="20.5" r="2.6" fill="#6B7079"/>
+        <circle cx="31" cy="13.5" r="3.2" fill="#C2410C"/>
+      </svg>
+      <span>《面向经管专业的智能体通识》</span>
     </div>
-  </section>
-
-  <!-- 目录 -->
-  <section class="section" id="toc">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-label">目录</div>
-        <h2 class="section-title">全书结构</h2>
-      </div>
-      <p class="toc-note reveal">※ 以下为拟定目录，写作过程中可能调整；标注「样章」的章节可先行阅读。</p>
-      <div class="toc-list reveal">
-        <a class="toc-item is-sample" href="chapter-01.html">
-          <span class="toc-num">01</span>
-          <span class="toc-title">智能体是什么：从工具到协作者</span>
-          <span class="status status-sample">样章可读</span>
-        </a>
-        <div class="toc-item">
-          <span class="toc-num">02</span>
-          <span class="toc-title">大语言模型：智能体的"大脑"</span>
-          <span class="status status-doing">写作中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">03</span>
-          <span class="toc-title">感知、规划、行动、记忆：智能体如何工作</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">04</span>
-          <span class="toc-title">与智能体对话：提示词的基本功</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">05</span>
-          <span class="toc-title">数据分析的新工具箱</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">06</span>
-          <span class="toc-title">从报表到洞察：智能体与商业决策</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">07</span>
-          <span class="toc-title">组织与市场：工作方式的重塑</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">08</span>
-          <span class="toc-title">多智能体协作：用智能体模拟一家公司</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">09</span>
-          <span class="toc-title">伦理、风险与治理</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">10</span>
-          <span class="toc-title">动手搭建你的第一个智能体</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-        <div class="toc-item">
-          <span class="toc-num">附</span>
-          <span class="toc-title">提示词模板与案例库</span>
-          <span class="status status-plan">规划中</span>
-        </div>
-      </div>
+    <div class="foot-meta">
+      <span>写作中 · 持续更新</span>
+      <span>© 2026</span>
+      <a href="chapter-01.html">第一章</a>
+      <a href="https://github.com/jeekeagle/agent-general-education" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- 样章横幅 -->
-  <section class="section section-alt" id="sample">
-    <div class="container">
-      <div class="sample-banner reveal">
-        <div>
-          <h2>第一章现已开放试读<br>「智能体是什么：从工具到协作者」</h2>
-          <p>了解这本书的写法与口吻，从第一章开始最合适。</p>
-        </div>
-        <a class="btn btn-gold" href="chapter-01.html">阅读样章 →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 关于作者 -->
-  <section class="section" id="author">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-label">关于作者</div>
-        <h2 class="section-title">为什么写这本书</h2>
-      </div>
-      <div class="author-card reveal">
-        <div class="author-avatar">作</div>
-        <div class="author-bio">
-          <h3>本书写作组</h3>
-          <div class="author-role">高校教师 · 智能体教育实践者</div>
-          <p>
-            作者在高校讲授智能体相关课程，面向经济与管理专业的本科生。
-            在课堂上反复验证过一件事：经管学生缺的不是工具教程——教程遍地都是——
-            缺的是一套能把智能体放进自己知识体系的通识框架。这本书就是把这门课，
-            写成一本可以独立阅读的书。
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 页脚 -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 《面向经管专业的智能体通识》· 写作中，内容持续更新</span>
-      <span><a href="https://github.com/jeekeagle" target="_blank" rel="noopener">GitHub</a> · 本站由 GitHub Pages 托管</span>
-    </div>
-  </footer>
-
-  <script src="assets/main.js"></script>
 </body>
 </html>
