@@ -141,13 +141,16 @@ headless 里滚动后截图会全白（sticky 元素不重绘）。改用注入�
 - `--screenshot` 要写**绝对路径**（如 `%TEMP%`），写相对路径会 `拒绝访问 (0x5)`。
 - 截图 URL 必须补全 `file:///` 绝对 URI，只写文件名会 `ERR_NAME_NOT_RESOLVED`。
 
-**6. 线上验证用 `curl` 不用截图**
-沙箱代理对 `github.io` 不通，直接截图会挂死几分钟。验证上线只需比对字节数与关键规则是否出现：
+**6. 线上验证：`curl` 验内容，截图必加 `--no-proxy-server`**
+
+`curl` 比对字节数与关键规则是否出现，最快：
 
 ```bash
 curl -s https://jeekeagle.github.io/agent-general-education/assets/system.css \
   | grep -c -- '--code:ui-monospace'
 ```
+
+要截图看真实渲染，headless Chrome 必须加 **`--no-proxy-server`**。Chrome 默认继承环境的 `http_proxy`，走沙箱代理连 `github.io` 会被拖到 4 分钟以上且不落盘；加了这个 flag 后同一张 1400×3200 截图 8 秒完成。本地 `file:///` 不受影响。
 
 **7. `grep` 抓探针输出会命中脚本源码**
 `grep -o 'RESULT ...'` 会连页面里的 JS 源码字符串一起抓出来，看着像真实结果。正确做法：`--dump-dom` 落文件，再用正则取 `<pre>` 或 `<div id="rep">` 的内容。
